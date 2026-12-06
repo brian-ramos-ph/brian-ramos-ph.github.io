@@ -3,6 +3,12 @@
 .re-spk { font-size: 17px; opacity: 0.55; }
 .re-hear { font-size: 22px !important; padding: 14px 26px !important; min-height: 60px; }
 
+/* a soft glow on the thing to tap first */
+.re-hint { -webkit-animation: re-glow 1.3s ease-in-out infinite; animation: re-glow 1.3s ease-in-out infinite; }
+@-webkit-keyframes re-glow { 0%, 100% { -webkit-box-shadow: 0 0 0 0 rgba(255,182,41,0); } 50% { -webkit-box-shadow: 0 0 0 12px rgba(255,182,41,0.55); } }
+@keyframes re-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,182,41,0); } 50% { box-shadow: 0 0 0 12px rgba(255,182,41,0.55); } }
+.re-pic.re-hint { border-radius: 24px; }
+
 /* the path with the hero on it */
 .re-track { position: relative; height: 72px; margin: 2px 24px 8px; border-bottom: 6px dotted #9cc7df; }
 .re-go { position: absolute; bottom: -4px; left: 0; -webkit-transition: left 0.7s; transition: left 0.7s; }
@@ -36,7 +42,7 @@
 /* sorting */
 .btn.re-card { font-size: 46px; min-width: 220px; min-height: 90px; background: #fffdf2; border: 3px solid #e2b27c; }
 .re-bins { padding: 4px 0; }
-.btn.re-bin { min-width: 250px; min-height: 120px; margin: 8px 12px; padding: 12px; vertical-align: top; background: #fff3cf; border: 4px solid #d6a62f; }
+.btn.re-bin { min-width: 210px; min-height: 120px; margin: 8px 10px; padding: 12px; vertical-align: top; background: #fff3cf; border: 4px solid #d6a62f; }
 .re-bin b { display: block; font-size: 38px; }
 .re-got { display: block; font-size: 20px; font-weight: normal; max-width: 240px; margin: 0 auto; color: #24804a; }
 
