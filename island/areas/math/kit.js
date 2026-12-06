@@ -353,7 +353,7 @@
       var q = I.shuffle(def.items), at = 0, got = {}, i;
       for (i = 0; i < def.bins.length; i++) { got[def.bins[i].id] = ''; }
       function draw() {
-        var b, s = '<div class="mk-hand">' + (at < q.length ? '<span class="mk-now" id="mkNow" data-bin="' + q[at].bin + '">' + art(q[at].art) + '</span>' : '&nbsp;') + '</div><div class="mk-bins">';
+        var b, s = (at < q.length ? '<div class="mk-hand"><span class="mk-now" id="mkNow" data-bin="' + q[at].bin + '">' + art(q[at].art) + '</span></div>' : '') + '<div class="mk-bins">';
         for (i = 0; i < def.bins.length; i++) {
           b = def.bins[i];
           s += '<button class="mk-bin" data-act="bin" data-id="' + b.id + '"><span class="mk-binl">' + (b.art || '') + ' ' + h(b.label) + '</span><span class="mk-binc">' + got[b.id] + '</span></button>';
@@ -815,9 +815,9 @@
       function row(id) { for (var k = 0; k < def.rows.length; k++) { if (def.rows[k].id === id) { return def.rows[k]; } } return null; }
       for (i = 0; i < def.rows.length; i++) { c[def.rows[i].id] = 0; }
       function draw() {
-        var r, s = '<div class="mk-hand">';
-        if (at < def.sales.length) { s += '<span class="mk-cap">' + h(T.bought) + '</span> <span class="mk-now" id="mkNow" data-bin="' + def.sales[at] + '">' + art(row(def.sales[at]).art) + '</span> <span class="mk-left">' + (at + 1) + ' / ' + def.sales.length + '</span>'; }
-        s += '</div><div class="mk-table">';
+        var r, s = '';
+        if (at < def.sales.length) { s += '<div class="mk-hand"><span class="mk-cap">' + h(T.bought) + '</span> <span class="mk-now" id="mkNow" data-bin="' + def.sales[at] + '">' + art(row(def.sales[at]).art) + '</span> <span class="mk-left">' + (at + 1) + ' / ' + def.sales.length + '</span></div>'; }
+        s += '<div class="mk-table">';
         for (i = 0; i < def.rows.length; i++) {
           r = def.rows[i];
           s += '<button class="mk-row" data-act="row" data-id="' + r.id + '"><span class="mk-rl">' + art(r.art) + ' ' + h(r.label) + '</span><span class="mk-rm">' + tallyMarks(c[r.id]) + '</span></button>';
