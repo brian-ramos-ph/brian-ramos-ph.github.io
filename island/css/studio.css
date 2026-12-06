@@ -111,7 +111,7 @@
 #fbox polygon { cursor: pointer; }
 
 /* colors beside the canvas, and a tighter layout, on wide but short screens (an iPad on its side) */
-.sidepal { padding: 4px 0; }
+.sidepal { display: block; padding: 4px 0; }
 .dancers.inl { display: inline-block; vertical-align: middle; margin-left: 24px; }
 @media (orientation: landscape) and (max-height: 820px) {
   .side { white-space: nowrap; }
@@ -151,3 +151,17 @@
 .stp.pickst { width: 66px; height: 66px; }
 .spic g { cursor: pointer; }
 .ico.tiny { font-size: 24px; }
+
+/* show night */
+.stagebox { position: relative; display: inline-block; line-height: 0; border-left: 14px solid #b3202a; border-right: 14px solid #b3202a; border-radius: 8px; }
+.stagebox .view { border-radius: 0; border-width: 0 0 8px; border-color: #7a4a22; }
+.actors { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; }
+.actors > span { display: inline-block; margin: 0 8px; vertical-align: bottom; -webkit-transition: -webkit-transform 0.12s; transition: transform 0.12s; }
+.actors > span.lit { -webkit-transform: translateY(-14px); transform: translateY(-14px); }
+.lbl { font-size: 17px; font-weight: bold; color: #5b7284; }
+.btn.go[disabled] { opacity: 0.4; }
+.card.ordc { position: relative; font-family: inherit; font-size: 21px; color: #24323d; min-height: 190px; }
+.otx { display: block; line-height: 1.25; }
+.num { position: absolute; left: 6px; top: 2px; font-size: 30px; color: #24804a; }
+.pfig.bowed { -webkit-transform: rotate(18deg) translateY(10px); transform: rotate(18deg) translateY(10px); }
+.stagebox .view { max-width: none; }
