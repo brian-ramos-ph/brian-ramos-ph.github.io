@@ -286,7 +286,12 @@
         g.fb(v || def.win || I.L.great, true);
         byId('mkNext').className = 'btn big go';
       };
-      g.on = api.on;
+      // Until the first tap, the things that can be tapped gently pulse.
+      g.on = function (name, fn) {
+        api.on(name, function (b, ev) { var m = byId('mkMain'); if (m && m.className !== 'mk-main') { m.className = 'mk-main'; } fn(b, ev); });
+      };
+      // A small picture of the goal, so the task can be read from numbers and pictures.
+      g.goal = function (html) { if (def.goal !== false) { byId('mkGoal').innerHTML = '<span class="mk-goalc">' + (def.goal || html) + '</span>'; } };
       // A question answered on the cash register keys.
       g.ask = function (q, cb) {
         var v = '', i, s;
@@ -321,10 +326,11 @@
       api.on('mknext', function () { if (g.over) { api.done(); } });
       el.innerHTML = '<div class="mk"><div class="mk-top"><span class="mk-face">' + (c[1] ? K.em(c[1]) : I.art.tala) + '</span>' +
         '<div class="mk-say"><b class="who">' + c[0] + '</b>' + g.line(def.text) + '<div id="mkQ"></div></div></div>' +
-        '<div class="mk-play"><div class="mk-main" id="mkMain"></div><div class="mk-side hidden" id="mkSide"></div></div>' +
+        '<div class="mk-goal" id="mkGoal"></div><div class="mk-play"><div class="mk-main mk-fresh" id="mkMain"></div><div class="mk-side hidden" id="mkSide"></div></div>' +
         '<div class="mk-fb" id="mkFb"></div>' +
         '<div class="row"><button class="btn big go hidden" id="mkNext" data-act="mknext">' + h(I.L.next) + ' &#9654;</button></div></div>';
       setup(g, def);
+      K.say(def.text);
     } };
   }
 
@@ -402,8 +408,9 @@
   // { wants: [{item, n, pile}], from, to, go }
   K.count = function (def) {
     return game('count', def, function (g) {
-      var w = def.wants, have = [], i;
-      for (i = 0; i < w.length; i++) { have[i] = 0; }
+      var w = def.wants, have = [], i, chip = '';
+      for (i = 0; i < w.length; i++) { have[i] = 0; chip += (i ? ' + ' : '') + K.item(w[i].item) + ' &times; <b>' + w[i].n + '</b>'; }
+      if (!def.secret) { g.goal(chip + ' &#10140;'); }
       function pile(act, i, n) {
         return '<div class="mk-pile">' + rep('<button class="mk-it" data-act="' + act + '" data-i="' + i + '">' + K.item(w[i].item) + '</button>', n) + '</div>';
       }
@@ -465,6 +472,7 @@
   K.take = function (def) {
     return game('take', def, function (g) {
       var sh = { h: def.h || 0, t: def.t || 0, o: def.o || 0 }, gv = { h: 0, t: 0, o: 0 }, start = val(sh);
+      g.goal(K.item(def.item) + ' &times; <b>' + def.n + '</b> &#10140;');
       function draw() {
         var s = '<div class="mk-cols"><div class="mk-col"><div class="mk-cap">' + h(def.from || T.shelf) + '</div>' + units(sh, def.item, 'give');
         if (!g.locked) {
@@ -525,6 +533,7 @@
   K.build = function (def) {
     return game('build', def, function (g) {
       var st = { h: 0, t: 0, o: 0 }, us = def.units || [10, 1], key = { 100: 'h', 10: 't', 1: 'o' }, max = { h: 9, t: 19, o: 19 };
+      g.goal(K.item(def.item) + ' &times; <b>' + def.n + '</b>');
       function draw() {
         var s = '<div class="mk-cols"><div class="mk-col mk-into"><div class="mk-cap">' + h(def.to || T.basket) + '</div>' + units(st, def.item, 'rem') + '</div></div>', i;
         if (!g.locked) {
@@ -553,6 +562,7 @@
     return game('make', def, function (g) {
       var skin = def.skin || 'money', target = def.paid ? def.paid - def.price : def.target, put = [], U = 1;
       if (skin === 'plank') { U = Math.min(40, Math.floor(520 / target)); }
+      if (skin !== 'money') { g.goal('= <b>' + target + (skin === 'sack' ? ' kg' : '') + '</b>'); }
       function piece(v) {
         if (skin === 'plank') { return '<span class="mk-plank ' + (def.kind || '') + '" style="width:' + (v * U) + 'px">' + v + '</span>'; }
         if (skin === 'sack') { return '<span class="mk-sackw">' + v + ' kg</span>'; }
@@ -599,6 +609,7 @@
     return game('groups', def, function (g) {
       var p = [], pile = def.share || 0, n = def.plates, i;
       for (i = 0; i < n; i++) { p[i] = 0; }
+      if (!def.share) { g.goal('<span class="mk-ring"></span> = ' + K.item(def.item) + ' &times; <b>' + def.each + '</b>'); }
       function draw() {
         var s = '';
         if (def.share) { s += '<div class="mk-pile mk-heap">' + (pile ? rep('<span class="mk-it">' + K.item(def.item) + '</span>', pile) : '<i>' + h(T.more) + '</i>') + '</div>'; }
@@ -643,6 +654,7 @@
   // { shape: 'round' | 'bar', parts: 2 | 4 (round) or any (bar), need, kind: css color class }
   K.cut = function (def) {
     return game('cut', def, function (g) {
+      if (def.frac) { g.goal('<span class="mk-frac"><b>' + def.frac[0] + '</b><b>' + def.frac[1] + '</b></span>'); }
       var sel = [], n = def.parts, cls = 'mk-cake ' + (def.shape || 'round') + ' p' + n + ' ' + (def.kind || '');
       function draw() {
         var a = '', b = '', i;
@@ -749,6 +761,7 @@
         if (p !== def.saw) { g.miss(def.hint || T.saw); return; }
         cutDone = true; g.locked = true; draw(); g.finish(null, def.len - def.saw);
       });
+      if (def.saw) { g.goal('&#9986; <b>' + def.saw + '</b>'); }
       draw();
       if (!def.saw) { g.finish(null, def.len); }
     });
@@ -890,6 +903,7 @@
   K.hop = function (def) {
     return game('hop', def, function (g) {
       var pos = def.start, goal = def.start + def.delta, jumps = def.jumps || [-1, 1];
+      g.goal('&#127968; <b>' + def.start + '</b> ' + (def.delta < 0 ? '&#9664; &#8722;' : '&#9654; +') + '<b>' + Math.abs(def.delta) + '</b>');
       function draw() {
         var lo = Math.max(0, pos - 4), i, n, d = pos - def.start, s = '<div class="mk-street">';
         for (i = 0; i < 9; i++) {
@@ -932,6 +946,31 @@
     });
   };
 
+  // Count money or packed goods by tapping each piece. The running total is shown and said.
+  // { vals: [10, 5, 1, 1], money: true }   or   { vals: [10, 10, 1, 1, 1], item }
+  K.till = function (def) {
+    return game('till', def, function (g) {
+      var got = [], sum = 0, i;
+      function piece(v) { return def.money ? K.money(v) : unit(v === 100 ? 'h' : (v === 10 ? 't' : 'o'), def.item); }
+      function draw() {
+        var a = '', b = '';
+        for (i = 0; i < def.vals.length; i++) {
+          if (got[i]) { b += '<span class="mk-pc">' + piece(def.vals[i]) + '</span>'; }
+          else { a += '<button class="mk-pc" data-act="coin" data-i="' + i + '">' + piece(def.vals[i]) + '</button>'; }
+        }
+        g.main('<div class="mk-pile mk-heap">' + a + '</div><div class="mk-counter">' + b + '</div><div class="mk-sum">' + (def.money ? '&#8369;' : '') + sum + '</div>');
+      }
+      g.on('coin', function (b) {
+        var k = +b.getAttribute('data-i');
+        if (got[k]) { return; }
+        got[k] = true; sum += def.vals[k]; draw();
+        for (i = 0; i < def.vals.length; i++) { if (!got[i]) { sayNum(sum); return; } }
+        g.finish(null, sum);
+      });
+      draw();
+    });
+  };
+
   // Look at a picture, then answer def.ask on the keys. { art: html }
   K.look = function (def) {
     return game('look', def, function (g) {
@@ -944,6 +983,7 @@
   K.array = function (def) {
     return game('array', def, function (g) {
       var r = def.rows || 1, c = def.cols || 1;
+      g.goal(K.item(def.item) + ' &times; <b>' + def.total + '</b>');
       function ctl(k, label) {
         return '<div class="mk-arrows"><button class="btn mk-arr" data-act="dim" data-k="' + k + '" data-d="-1">&#8722;</button><span class="mk-arl">' + h(label) + '</span>' +
           '<button class="btn mk-arr" data-act="dim" data-k="' + k + '" data-d="1">+</button></div>';
