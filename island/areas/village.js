@@ -294,7 +294,7 @@
     return scene(function (el, api) {
       var seen = [], nseen = 0, cur = -1, mode = 0, msg = '';
       function draw() {
-        var i, p, h = top(o, 90) + bubble(T(mode ? (o.ask || o.prompt) : o.prompt), '&#128173; ' + E(T(mode ? TX.choose : TX.imagine))) + '<div class="v-paths">';
+        var i, p, h = (mode === 2 ? '' : top(o, 90)) + bubble(T(mode ? (o.ask || o.prompt) : o.prompt), '&#128173; ' + E(T(mode ? TX.choose : TX.imagine))) + '<div class="v-paths' + (o.paths.length > 2 ? ' v-p3' : '') + '">';
         for (i = 0; i < o.paths.length; i++) {
           p = o.paths[i];
           h += '<button class="btn v-path' + (cur === i ? ' cur' : '') + (mode === 2 && cur === i ? ' good' : '') + '" data-act="path" data-i="' + i + '">' +
@@ -353,7 +353,7 @@
     return scene(function (el, api) {
       var tiles = o.fixed ? o.tiles : I.shuffle(o.tiles), need = 0, got = 0, i, t, h;
       for (i = 0; i < tiles.length; i++) { if (tiles[i].ok) { need++; } }
-      h = top(o, 90) + bubble(T(o.prompt)) + '<div id="vdots">' + dots(0, need) + '</div><div class="v-grid">';
+      h = top(o, 90) + bubble(T(o.prompt)) + '<div id="vdots">' + dots(0, need) + '</div><div class="v-grid' + (tiles.length > 5 ? ' v-tight' : '') + '">';
       for (i = 0; i < tiles.length; i++) {
         t = tiles[i];
         h += '<button class="btn v-tile" data-act="tile" data-i="' + i + '">' + (t.who ? faces(t.who, 62) : '<span class="v-oi">' + t.icon + '</span>') +
@@ -408,7 +408,7 @@
   V.count = function (o) {
     return scene(function (el, api) {
       var n = o.n || 10, k = 0;
-      el.innerHTML = top(o, 100) + bubble(T(o.prompt)) + '<div class="v-num" id="vnum">&nbsp;</div><div class="v-word" id="vword">&nbsp;</div>' +
+      el.innerHTML = top(o, 84) + bubble(T(o.prompt)) + '<div class="v-num" id="vnum">&nbsp;</div><div class="v-word" id="vword">&nbsp;</div>' +
         '<div id="vdots">' + dots(0, n, '&#9679;') + '</div>' +
         '<div class="row"><button class="v-drum" id="vdrum" data-act="drum">' + V.ic.drum + '</button></div>' + foot();
       api.on('drum', function () {
@@ -496,7 +496,7 @@
       function draw() {
         var i, t, h = top({ who: o.who, mood: lv >= 4 ? (o.hot || 'angry') : (lv === 3 ? 'flat' : 'calm'), g: o.g }, 100) + bubble(T(o.prompt)) + '<div class="v-meter">';
         for (i = 4; i >= 0; i--) { h += '<span class="v-seg" style="background:' + (i < lv ? colors[i] : '#e3ebf0') + '">' + (i + 1) + '</span>'; }
-        h += '</div><div class="v-grid">';
+        h += '</div><div class="v-grid' + (tools.length > 5 ? ' v-tight' : '') + '">';
         for (i = 0; i < tools.length; i++) {
           t = tools[i];
           h += '<button class="btn v-tile' + (used[i] === 1 ? ' good' : (used[i] === 2 ? ' bad' : '')) + '" data-act="tool" data-i="' + i + '"' + ((used[i] || lv <= low) ? ' disabled' : '') + '><span class="v-oi">' + t.icon + '</span><span class="v-ot">' + E(T(t.w)) + '</span></button>';

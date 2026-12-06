@@ -71,7 +71,7 @@
 .v-word2 { min-height: 60px; font-size: 22px; background: #fff3cf; margin: 6px; padding: 10px 16px; }
 
 /* counting and meters */
-.v-num { font-size: 64px; font-weight: bold; line-height: 1; color: #2f6f9c; }
+.v-num { font-size: 54px; font-weight: bold; line-height: 1; color: #2f6f9c; }
 .v-word { font-size: 24px; font-weight: bold; }
 .v-drum { border: 0; background: none; padding: 6px 30px; min-height: 80px; }
 .v-drum:active { -webkit-transform: scale(0.92); transform: scale(0.92); }
@@ -96,3 +96,23 @@
 .v-notes { padding: 10px 0; }
 .v-note { width: 104px; height: 104px; margin: 8px; border-radius: 50%; border: 5px solid #fff; color: #fff; font-size: 40px; opacity: 0.45; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.18); box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
 .v-note.glow { opacity: 1; border-color: #ffe066; -webkit-animation: vpulse 1s infinite; animation: vpulse 1s infinite; }
+.v-dot { -webkit-filter: grayscale(1); filter: grayscale(1); opacity: 0.55; }
+.v-dot.on { -webkit-filter: none; filter: none; opacity: 1; }
+
+/* chapter 2: skate ramp */
+.v-ramp { position: relative; height: 170px; max-width: 660px; margin: 6px auto 0; border-bottom: 8px solid #9fb3c0; overflow: hidden; }
+.v-hill { position: absolute; right: 0; bottom: 0; width: 0; height: 0; border-left: 150px solid transparent; border-bottom: 60px solid #c9d6de; }
+.v-sk { position: absolute; bottom: 0; width: 96px; line-height: 1; -webkit-transition: left 0.4s; transition: left 0.4s; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; }
+.v-sk.fall { -webkit-transform: rotate(70deg); transform: rotate(70deg); }
+.v-sk.land { -webkit-transform: translateY(-46px) rotate(-8deg); transform: translateY(-46px) rotate(-8deg); }
+.v-tight .v-tile { width: 146px; margin: 6px; padding: 8px 6px; font-size: 21px; }
+.v-p3 .v-path { width: 300px; max-width: 31%; margin: 5px; padding: 8px; }
+.v-drum svg { width: 130px; height: 116px; }
+.v-out .v-who svg { width: 84px; height: 84px; }
+
+/* chapter 3: taking turns */
+.v-kid { width: 170px; margin: 6px; padding: 8px 4px; font-size: 22px; }
+.v-kid.last { background: #fff3cf; }
+.v-kid .v-turns { display: block; min-height: 34px; }
+.v-kid .v-turns svg { width: 30px; height: 30px; }
+.v-ot { word-wrap: break-word; }
