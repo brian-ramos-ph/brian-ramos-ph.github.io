@@ -1,6 +1,6 @@
 /* Isla Liwanag - area: math (The Market). Toolkit of mini-games used by ../math.js.
    Plain ES5 for old iPad Safari. Everything hangs off Island.mathKit.
-   Each K.<game>(def) returns a `custom` scene. Common def fields:
+   Each K.<game>(def) returns a "custom" scene. Common def fields:
      who: 'nena' | 'ben' | 'sela' | 'kiko' | 'maya' | 'tala'   (who is asking)
      text: {en, fil}   what to do          win: {en, fil}   what is said at the end
      ask: {text, answer, hint}   a follow-up typed on the cash register keys          */
@@ -23,6 +23,7 @@
     fillBox: { en: 'Fill a box with 10 bags', fil: 'Punuin ng 10 supot ang kahon' },
     noTen: { en: 'A bag needs 10 loose ones.', fil: 'Kailangan ng 10 piraso para sa isang supot.' },
     noBags: { en: 'A box needs 10 bags.', fil: 'Kailangan ng 10 supot para sa isang kahon.' },
+    pour: { en: 'A bag needs 10. Tap the bag to pour them out.', fil: 'Kailangan ng 10 sa isang supot. Pindutin ang supot para ibuhos ulit.' },
     packed: { en: 'Packed!', fil: 'Nakabalot na!' },
     joinHint: { en: 'Fill a bag with 10 loose ones. Then count the tens and the ones.', fil: 'Punuin muna ng 10 ang supot. Saka bilangin ang mga sampuan at isahan.' },
     low: { en: 'Not enough yet. Add more.', fil: 'Kulang pa. Dagdagan mo.' },
@@ -319,7 +320,7 @@
 
   /* ---------- the mini-games ---------- */
 
-  // Tap every thing once. The count grows by `step` and is said aloud.
+  // Tap every thing once. The count grows by "step" and is said aloud.
   // { item, n, step, to: item it turns into }
   K.tapAll = function (def) {
     return game('tapAll', def, function (g) {
@@ -360,6 +361,29 @@
           if (at >= q.length) { g.finish(); }
         } else { g.miss(def.hint || T.where); wobble(b); }
       });
+      draw();
+    });
+  };
+
+  // Loose things are packed ten to a bag. { n, item }
+  K.pack = function (def) {
+    return game('pack', def, function (g) {
+      var loose = def.n, inBag = 0, bags = 0;
+      function draw() {
+        var s = '<div class="mk-cols"><div class="mk-col"><div class="mk-pile">' + rep('<button class="mk-it" data-act="in">' + K.item(def.item) + '</button>', loose) + '</div></div>' +
+          '<div class="mk-col mk-into mk-packer"><div class="mk-bigs">' + rep(unit('t', def.item), bags) + '</div>';
+        if (!g.locked) { s += '<button class="mk-open" data-act="out">' + rep(K.item(def.item), inBag) + rep('<span class="mk-i mk-dot"></span>', 10 - inBag) + '</button>'; }
+        g.main(s + '</div></div>');
+      }
+      g.on('in', function () {
+        if (g.locked || loose <= 0) { return; }
+        loose--; inBag++;
+        if (inBag === 10) { inBag = 0; bags++; g.fb(T.packed, true); }
+        if (inBag === 0 && loose < 10) { g.locked = true; draw(); g.finish(null, def.n); return; }
+        draw();
+        if (loose === 0) { g.fb(T.pour); }
+      });
+      g.on('out', function () { if (!g.locked && inBag > 0) { loose += inBag; inBag = 0; draw(); g.fb('', false, true); } });
       draw();
     });
   };
@@ -605,7 +629,7 @@
     });
   };
 
-  // A kakanin already cut into equal parts. Put `need` parts on the plate.
+  // A kakanin already cut into equal parts. Put "need" parts on the plate.
   // { shape: 'round' | 'bar', parts: 2 | 4 (round) or any (bar), need, kind: css color class }
   K.cut = function (def) {
     return game('cut', def, function (g) {

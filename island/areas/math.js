@@ -67,6 +67,52 @@
         { label: x('Give thanks to {name}', 'Magpasalamat kay {name}'), reply: x('She does thank you. Tomorrow, sacks of candy will come!', 'Nagpapasalamat nga siya. Bukas, darating ang mga sako ng kendi!') }] })
   ]);
 
+  /* ===== 2. Bags of Ten: tens and ones, then hundreds ===== */
+  chapter('bags-of-ten', 'Bags of Ten', 'Sampu sa Bawat Supot', [
+    S('ben', K.pic.duo('&#128104;', '&#128666;'), 'Beep beep! I am Mang Ben. I bring candy for the store. So much candy!', 'Bip bip! Ako si Mang Ben. May dala akong kendi para sa tindahan. Ang dami!'),
+    S('nena', null, 'Counting one by one is slow. Let us put ten in every bag.', 'Mabagal magbilang nang isa-isa. Maglagay tayo ng sampu sa bawat supot.'),
+    K.pack({ who: 'nena', n: 14, item: 'candy',
+      text: x('Tap the candies to drop them in the bag. A full bag has 10.', 'Pindutin ang mga kendi para ilagay sa supot. 10 ang laman ng punong supot.'),
+      ask: { text: x('How many candies are there in all?', 'Ilan lahat ang kendi?'), hint: x('One bag is 10. Count on: 11, 12...', '10 ang isang supot. Ituloy ang bilang: 11, 12...') },
+      win: x('1 ten and 4 ones make 14.', 'Ang 1 sampuan at 4 na isahan ay 14.') }),
+    K.pack({ who: 'ben', n: 23, item: 'lolli',
+      text: x('Here are the lollipops. Pack them in tens too!', 'Heto ang mga lollipop. Ibalot din nang sampu-sampu!'),
+      ask: { text: x('How many lollipops are there in all?', 'Ilan lahat ang lollipop?'), hint: x('Count the bags by tens: 10, 20. Then count the loose ones.', 'Bilangin ang mga supot nang sampu-sampu: 10, 20. Saka bilangin ang mga natira.') },
+      win: x('2 tens and 3 ones make 23.', 'Ang 2 sampuan at 3 isahan ay 23.') }),
+    K.build({ who: 'sela', n: 31, item: 'candy', to: x('Lola Sela\'s basket', 'Basket ni Lola Sela'),
+      text: x('I will make sweets for the children. I need 31 candies. Give me bags of ten and single ones.', 'Gagawa ako ng matamis para sa mga bata. Kailangan ko ng 31 kendi. Bigyan mo ako ng mga supot na tig-10 at mga piraso.'),
+      win: x('3 tens and 1 one. That is 31!', '3 sampuan at 1 isahan. 31 nga!') }),
+    K.look({ who: 'nena', art: K.units(46, 'choco'),
+      text: x('This shelf needs a tag. Count the chocolates.', 'Kailangan ng tatak ang istanteng ito. Bilangin ang mga tsokolate.'),
+      ask: { text: x('Type the number for the tag.', 'I-type ang bilang para sa tatak.'), answer: 46, hint: x('Count the bags by tens first. Then add the loose ones.', 'Bilangin muna ang mga supot nang sampu-sampu. Saka idagdag ang mga piraso.') },
+      win: x('4 tens and 6 ones make 46.', 'Ang 4 na sampuan at 6 na isahan ay 46.') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('Imagine there were no bags. We count 100 candies one by one. What would happen?', 'Isipin mong walang supot. Bibilangin natin ang 100 kendi nang isa-isa. Ano kaya ang mangyayari?'),
+      options: [
+        { label: x('It would take very long', 'Sobrang tatagal'), reply: x('Yes. Tens make counting quick.', 'Oo. Mas mabilis magbilang kapag sampu-sampu.') },
+        { label: x('We might lose count', 'Baka malito tayo sa bilang'), reply: x('True! With tens it is easy to check.', 'Totoo! Madaling tingnan ulit kapag sampu-sampu.') },
+        { label: x('It would still be fun', 'Masaya pa rin'), reply: x('Ha ha! You do love counting.', 'Ha ha! Mahilig ka talagang magbilang.') }] }),
+    K.build({ who: 'kiko', n: 58, item: 'cookie', to: x('Kiko\'s box', 'Kahon ni Kiko'),
+      text: x('Our school fair needs 58 cookies. Can you pack them for me?', 'Kailangan ng 58 biskwit sa perya ng paaralan namin. Maibabalot mo ba para sa akin?'),
+      win: x('5 tens and 8 ones. 58 cookies!', '5 sampuan at 8 isahan. 58 biskwit!') }),
+    K.stones({ who: 'ben', seq: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+      text: x('Help me stack the bags. Count by tens!', 'Tulungan mo akong ipatong ang mga supot. Magbilang nang sampu-sampu!'),
+      win: x('Ten bags make 100. They fit in one box!', 'Ang sampung supot ay 100. Kasya sila sa isang kahon!') }),
+    K.build({ who: 'ben', n: 124, item: 'candy', units: [100, 10, 1], to: x('Truck', 'Trak'),
+      text: x('The far village wants 124 candies. Use a box of 100, bags of 10 and single ones.', 'Gusto ng malayong nayon ng 124 kendi. Gumamit ng kahon na 100, mga supot na tig-10 at mga piraso.'),
+      win: x('1 hundred, 2 tens and 4 ones make 124.', 'Ang 1 daanan, 2 sampuan at 4 na isahan ay 124.') }),
+    K.ask({ who: 'nena', text: x('Which shelf has more? Tap it.', 'Aling istante ang mas marami? Pindutin ito.'),
+      options: [{ art: '<span class="mk-jar">' + K.units(38, 'cookie') + '</span>', reply: x('Look at the bags of ten first.', 'Tingnan muna ang mga supot na tig-10.') },
+        { art: '<span class="mk-jar">' + K.units(41, 'cookie') + '</span>', ok: true, reply: x('Yes! 4 tens are more than 3 tens. 41 is more than 38.', 'Tama! Mas marami ang 4 na sampuan kaysa 3. Mas malaki ang 41 kaysa 38.') }] }),
+    K.stones({ who: 'nena', seq: [19, 27, 43, 61, 72, 90],
+      text: x('Hang the tags in order. Tap from the smallest number to the biggest.', 'Isabit ang mga tatak nang sunod-sunod. Pindutin mula pinakamaliit hanggang pinakamalaking bilang.'),
+      win: x('All in order. The shelves look great!', 'Sunod-sunod na lahat. Ang ganda ng mga istante!') }),
+    K.hop({ who: 'kiko', start: 24, delta: 23, jumps: [-10, -1, 1, 10],
+      text: x('A delivery! I am at house 24. Move me 23 houses forward. Jump by tens to go fast!', 'May ihahatid! Nasa bahay 24 ako. Iabante mo ako ng 23 bahay. Tumalon nang sampu-sampu para mabilis!'),
+      win: x('24 + 23 = 47. Two tens and three ones more!', '24 + 23 = 47. Dalawang sampuan at tatlong isahan pa!') }),
+    S('nena', K.pic.duo('&#128105;', '&#128176;'), 'The shelves are full! But my coin box is all mixed up. How will customers pay?', 'Puno na ang mga istante! Pero halo-halo ang kahon ko ng barya. Paano magbabayad ang mga mamimili?')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },
