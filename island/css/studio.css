@@ -94,3 +94,12 @@
 .cell.edge { margin-right: 7px; }
 .tiles svg { margin: 0; vertical-align: top; }
 @media (max-width: 600px) { .th { width: 26px; height: 70px; margin: 0 1px; } .th.mo svg { width: 22px; } .cell { width: 44px; height: 44px; } }
+
+/* fashion */
+.dz { white-space: nowrap; }
+.figbox { display: inline-block; vertical-align: middle; padding: 4px 16px; margin-right: 12px; background: #fff; border: 5px solid #c8a36a; border-radius: 14px; }
+.dzc { display: inline-block; vertical-align: middle; text-align: left; white-space: normal; }
+.dzc .btn.sopt { min-width: 210px; margin: 6px; }
+.btn.item { min-width: 150px; font-size: 21px; padding: 8px 10px; line-height: 1.15; }
+.ico { font-size: 44px; line-height: 1.1; vertical-align: middle; }
+@media (max-width: 600px) { .dzc .btn.sopt { min-width: 130px; } .figbox { padding: 2px 4px; margin-right: 4px; } .btn.item { min-width: 110px; } }
