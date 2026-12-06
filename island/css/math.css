@@ -208,17 +208,19 @@ button.mk-slot { background: #e9d9b8; }
 .mk-rl { display: inline-block; width: 190px; font-weight: bold; vertical-align: middle; }
 .mk-rm { display: inline-block; vertical-align: middle; }
 .mk-tal { margin-right: 6px; vertical-align: middle; }
-.mk-table.small { -webkit-flex: none; flex: none; width: 250px; }
+.mk-table.small { -webkit-flex: none; flex: none; width: 200px; }
 .mk-table.small .mk-row { min-height: 54px; }
 .mk-table.small .mk-rl { width: 56px; }
 .mk-chart { display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; -webkit-align-items: flex-start; align-items: flex-start; }
-.mk-axis span { display: block; height: 26px; line-height: 26px; width: 30px; font-size: 16px; font-weight: bold; color: #4c6375; text-align: right; padding-right: 6px; }
+.mk-axis span { display: block; height: 22px; line-height: 22px; width: 30px; font-size: 16px; font-weight: bold; color: #4c6375; text-align: right; padding-right: 6px; }
 .mk-barcol { margin: 0 6px; text-align: center; }
 .mk-stack { border-bottom: 4px solid #24323d; }
-.mk-cell { display: block; width: 62px; height: 24px; margin: 0 auto 2px; background: rgba(255,255,255,0.7); border-radius: 4px; }
+.mk-cell { display: block; width: 62px; height: 20px; margin: 0 auto 2px; background: rgba(255,255,255,0.7); border-radius: 4px; }
 .mk-cell.on { background: #e8853a; }
 .mk-cell.on.c1 { background: #2f9bd6; } .mk-cell.on.c2 { background: #e05a7a; } .mk-cell.on.c3 { background: #3fa66b; }
-.mk-pm .mk-arr { display: block; width: 62px; height: 60px; margin: 4px auto; }
+.mk-pm { white-space: nowrap; }
+.mk-pm .mk-arr { width: 52px; height: 60px; margin: 4px 2px; }
+.mk-barcol { min-width: 116px; }
 .mk-pick { display: block; margin: 2px auto; }
 
 /* street */
@@ -239,7 +241,7 @@ button.mk-slot { background: #e9d9b8; }
 .mk-opt.pic > .mk-em { font-size: 56px; }
 .mk-opt.good { background: #58c47a; color: #fff; }
 .mk-opt.bad { background: #f1b8b8; }
-.mk-jar { display: block; width: 300px; min-height: 150px; }
+.mk-jar { display: block; width: 300px; min-height: 120px; }
 .mk-pal .dot { width: 64px; height: 64px; }
 
 @media (max-width: 800px) {
@@ -291,3 +293,24 @@ button.mk-slot { background: #e9d9b8; }
 .mk-binc .mk-socks { display: block; margin: 4px 0; }
 .mk-binc .mk-socks b { font-size: 22px; }
 .mk-pw > .mk-em { font-size: 40px; }
+
+/* learner's-eye pass: goal chip, tap hint */
+.mk-goal { min-height: 0; text-align: center; }
+.mk-goalc { display: inline-block; background: #fff3cf; border: 3px solid #e8b25a; border-radius: 16px; padding: 2px 16px; margin: 0 0 6px; font-size: 26px; line-height: 44px; }
+.mk-goalc b { font-size: 32px; color: #b0552b; }
+.mk-goalc .mk-em { font-size: 30px; }
+.mk-goalc .mk-i { -webkit-transform: scale(0.75); transform: scale(0.75); }
+.mk-ring { display: inline-block; width: 40px; height: 30px; border: 4px solid #cfdde6; border-radius: 50%; background: #fff; vertical-align: middle; }
+.mk-frac { display: inline-block; vertical-align: middle; line-height: 1; text-align: center; }
+.mk-frac b { display: block; padding: 2px 8px; }
+.mk-frac b:first-child { border-bottom: 4px solid #b0552b; }
+.mk-fresh button { -webkit-animation: mkpulse 1.3s ease-in-out infinite; animation: mkpulse 1.3s ease-in-out infinite; }
+.mk-fresh .mk-done, .mk-fresh .mk-minus, .mk-fresh .mk-tool { -webkit-animation: none; animation: none; }
+@-webkit-keyframes mkpulse { 50% { -webkit-box-shadow: 0 0 0 7px rgba(255,182,41,0.75); } }
+@keyframes mkpulse { 50% { box-shadow: 0 0 0 7px rgba(255,182,41,0.75); } }
+.mk-fresh button { border-radius: 14px; }
+.mk-fresh .mk-plate { border-radius: 50%/40%; }
+.mk-heap .mk-it { width: 48px; height: 50px; line-height: 48px; margin: 0; }
+.mk-heap .mk-em { font-size: 32px; }
+.mk-heap span.mk-pc, .mk-counter span.mk-pc { display: inline-block; }
+.mk-grid .mk-it { width: 50px; height: 45px; line-height: 43px; }
