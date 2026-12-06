@@ -366,6 +366,60 @@
     S('ben', K.pic.bridge(true), 'The far village can come now! I will bring them in my jeepney. Tomorrow is Market Day!', 'Makakapunta na ang malayong nayon! Isasakay ko sila sa dyip ko. Bukas ang Araw ng Palengke!')
   ]);
 
+  /* ===== 8. Market Day: timetable and flag patterns, a tally and a graph, and a look back ===== */
+  var goods = [{ id: 'p', art: 'puto', label: x('Puto', 'Puto'), n: 5 }, { id: 'b', art: 'banana', label: x('Banana', 'Saging'), n: 3 },
+    { id: 'c', art: 'candy', label: x('Candy', 'Kendi'), n: 4 }, { id: 'j', art: 'juice', label: x('Juice', 'Juice'), n: 2 }];
+  chapter('market-day', 'Market Day', 'Araw ng Palengke', [
+    S('ben', K.pic.jeep(), 'All aboard! My jeepney brings the far village to Market Day. Help me at the jeepney stop.', 'Sakay na! Dala ng dyip ko ang malayong nayon sa Araw ng Palengke. Tulungan mo ako sa sakayan.'),
+    K.pattern({ who: 'ben', cls: 'num', seq: ['7:00', '7:30', '8:00', '8:30', '9:00', '9:30'], show: 3, extra: ['8:15', '10:00'],
+      text: x('The jeepney leaves every 30 minutes. Finish the timetable for the stop.', 'Umaalis ang dyip tuwing 30 minuto. Tapusin ang talaan ng oras sa sakayan.'),
+      hint: x('Add 30 minutes each time.', 'Magdagdag ng 30 minuto bawat isa.'),
+      win: x('Every half hour, a ride to the market!', 'Tuwing kalahating oras, may sasakyan papuntang palengke!') }),
+    K.make({ who: 'kiko', tags: [{ art: K.em('&#128102;'), p: 13 }, { art: K.em('&#128117;'), p: 13 }], target: 26, pieces: [1, 5, 10, 20], go: pay,
+      text: x('The fare is ₱13 each. Lola Sela and I ride together. How much do we pay in all?', '₱13 ang pamasahe ng bawat isa. Magkasama kami ni Lola Sela. Magkano lahat ang babayaran namin?'),
+      hint: x('Add 13 and 13.', 'Pagsamahin ang 13 at 13.'),
+      win: x('₱13 + ₱13 = ₱26.', '₱13 + ₱13 = ₱26.') }),
+    K.make({ who: 'ben', tags: [{ art: K.em('&#128652;'), p: 26 }], price: 26, paid: 50, pieces: [1, 5, 10, 20], go: giveChange,
+      text: x('Kiko pays ₱50 for the ₱26 fare. My hands are on the wheel. Please give him the change.', '₱50 ang ibinayad ni Kiko sa pamasaheng ₱26. Hawak ko ang manibela. Pakibigay ang sukli niya.'),
+      hint: x('Count up from 26: 30, 40, 50.', 'Magbilang mula 26: 30, 40, 50.'),
+      win: x('₱50 − ₱26 = ₱24.', '₱50 − ₱26 = ₱24.') }),
+    K.pattern({ who: 'maya', seq: ['g', 'b', 'b', 'g', 'b', 'b', 'g', 'b', 'b'], show: 4, tiles: F, extra: ['y'],
+      text: x('Let us hang fiesta flags over the stalls. Look closely, then finish the pattern.', 'Magsabit tayo ng banderitas sa mga puwesto. Tingnang mabuti, saka tapusin ang pattern.'),
+      win: x('Green, blue, blue. Then again!', 'Berde, asul, asul. Tapos ulit!') }),
+    K.tally({ who: 'nena', rows: goods, sales: ['p', 'c', 'b', 'p', 'j', 'c', 'p', 'b', 'c', 'p', 'j', 'b', 'c', 'p'],
+      text: x('Market Day is busy! Each time something is sold, tap its row to draw a tally mark.', 'Ang daming tao sa Araw ng Palengke! Tuwing may nabenta, pindutin ang hanay nito para gumuhit ng tally.'),
+      win: x('14 things sold. Every fifth mark crosses the group.', '14 ang nabenta. Pahalang ang bawat ikalimang guhit.') }),
+    K.chart({ who: 'nena', rows: goods, build: true, pick: { text: x('Which one sold the most? Tap its picture.', 'Alin ang pinakamabenta? Pindutin ang larawan nito.'), id: 'p', hint: x('Find the tallest bar.', 'Hanapin ang pinakamataas na bar.') },
+      text: x('Now turn the tally into a graph. Tap + to raise each bar to its count.', 'Ngayon, gawing graph ang tally. Pindutin ang + para itaas ang bawat bar ayon sa bilang nito.'),
+      win: x('Puto sold the most. Lola Sela will be so proud!', 'Puto ang pinakamabenta. Matutuwa si Lola Sela!') }),
+    K.chart({ who: 'sela', rows: goods,
+      text: x('Look at the graph, child. I want to know about my puto and the bananas.', 'Tingnan mo ang graph, apo. Gusto kong malaman ang tungkol sa puto ko at sa saging.'),
+      ask: { text: x('How many more puto than bananas were sold?', 'Ilan ang lamang ng nabentang puto kaysa saging?'), answer: 2, hint: x('Puto: 5. Bananas: 3. Find the difference.', 'Puto: 5. Saging: 3. Hanapin ang pagkakaiba.') },
+      win: x('5 − 3 = 2. Two more puto than bananas.', '5 − 3 = 2. Lamang ng dalawa ang puto sa saging.') }),
+    K.join({ who: 'nena', a: 58, b: 36, item: 'candy',
+      text: x('We sold 58 candies in the morning and 36 in the afternoon.', '58 kendi ang nabenta natin kaninang umaga at 36 kaninang hapon.'),
+      ask: { text: x('How many candies did we sell today?', 'Ilang kendi ang nabenta natin ngayong araw?') },
+      win: x('58 + 36 = 94. What a day!', '58 + 36 = 94. Ang galing ng araw na ito!') }),
+    K.cut({ who: 'ben', shape: 'round', parts: 4, need: 3, face: '&#128104;', to: x('Mang Ben\'s plate', 'Plato ni Mang Ben'),
+      text: x('I drove all day and I am very hungry. May I have three fourths of the bibingka?', 'Maghapon akong nagmaneho at gutom na gutom ako. Puwede ko bang makuha ang tatlong sangkapat ng bibingka?'),
+      hint: x('Three fourths is 3 of the 4 equal parts.', 'Ang tatlong sangkapat ay 3 sa 4 na magkasinlaking bahagi.'),
+      win: x('Three fourths for Mang Ben. One fourth is left.', 'Tatlong sangkapat para kay Mang Ben. Sangkapat ang natira.') }),
+    K.clock({ who: 'kiko', h: 6, m: 45, from: { h: 6, m: 0 }, step: 15,
+      text: x('The fireworks start at 6:45. Set the big clock so nobody misses them!', 'Alas-6:45 magsisimula ang paputok. Itakda ang malaking orasan para walang mahuli!'),
+      win: x('6:45. A quarter to seven. Almost time!', '6:45. Labinlimang minuto bago mag-alas-siyete. Malapit na!') }),
+    K.tapAll({ who: 'tala', item: 'star', to: 'boom', n: 10, step: 100,
+      text: x('Light the fireworks! Tap each star and count by hundreds.', 'Sindihan ang mga paputok! Pindutin ang bawat bituin at magbilang nang daan-daan.'),
+      win: x('One thousand sparks in the sky!', 'Isang libong kislap sa langit!') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('The whole market shines again. Imagine you had your own stall here. What would you sell?', 'Maliwanag na ulit ang buong palengke. Isipin mong may sarili kang puwesto rito. Ano ang ititinda mo?'),
+      options: [
+        { label: x('My drawings', 'Mga drowing ko'), reply: x('People would line up for your art!', 'Pipila ang mga tao para sa sining mo!') },
+        { label: x('Pretty clothes and hats', 'Magagandang damit at sombrero'), reply: x('The most stylish stall in town.', 'Ang pinakamagarang puwesto sa bayan.') },
+        { label: x('Songs and music', 'Mga awit at musika'), reply: x('The market would dance all day.', 'Sasayaw ang palengke buong araw.') },
+        { label: x('Snacks for players', 'Meryenda para sa mga manlalaro'), reply: x('Every team needs a good snack!', 'Kailangan ng bawat team ang masarap na meryenda!') }] }),
+    S('nena', shop, 'Thank you, {name}. Our market has its colors and its songs again. Come back and help any day!', 'Salamat, {name}. May kulay at awit na ulit ang palengke natin. Bumalik ka at tumulong kahit kailan!')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },

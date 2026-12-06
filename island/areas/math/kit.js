@@ -700,7 +700,7 @@
     return game('balance', def, function (g) {
       var put = [];
       function sum() { var n = 0, i; for (i = 0; i < put.length; i++) { n += put[i]; } return n; }
-      function wt(v) { return '<span class="mk-wt w' + v + '">' + v + '</span>'; }
+      function wt(v) { return '<span class="mk-wt w' + v + '">' + v + '<small>kg</small></span>'; }
       function draw() {
         var d = sum() - def.w, i, s = '<div class="mk-scale"><div class="mk-beam ' + (d < 0 ? 'tl' : (d > 0 ? 'tr' : 'lv')) + '"><div class="mk-dish">' + art(def.item) + '</div><div class="mk-dish">';
         for (i = 0; i < put.length; i++) { s += '<button class="mk-pc" data-act="rem" data-i="' + i + '">' + wt(put[i]) + '</button>'; }
@@ -788,7 +788,7 @@
       for (i = 0; i < def.seq.length; i++) { all.push({ x: def.seq[i], k: i }); }
       for (i = 0; i < (def.extras || []).length; i++) { all.push({ x: def.extras[i], k: -1 }); }
       all = I.shuffle(all);
-      s = '<div class="mk-path" id="mkPath">' + rep('<span class="mk-step"></span>', def.seq.length) + '</div><div class="mk-field stones' + (def.cls ? ' ' + def.cls : '') + '">';
+      s = '<div class="mk-path' + (def.cls ? ' ' + def.cls : '') + '" id="mkPath">' + rep('<span class="mk-step"></span>', def.seq.length) + '</div><div class="mk-field stones' + (def.cls ? ' ' + def.cls : '') + '">';
       for (i = 0; i < all.length; i++) { s += '<button class="mk-it mk-stone" data-act="stone" data-k="' + all[i].k + '">' + lab(all[i].x) + '</button>'; }
       g.main(s + '</div>');
       g.on('stone', function (b) {
