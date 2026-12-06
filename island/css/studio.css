@@ -44,3 +44,14 @@
   .pot { width: 100px; height: 100px; margin: 0 8px; }
   .drum { -webkit-transform: scale(0.8); transform: scale(0.8); }
 }
+
+/* tune picture and the bird's perch */
+.score { position: relative; display: inline-block; height: 84px; padding: 0 6px; border-bottom: 4px solid #b9c9d4; }
+.sn { position: relative; display: inline-block; width: 30px; height: 30px; margin: 50px 5px 0; border-radius: 50%; background: #dfe8ee; vertical-align: top; }
+.sn.lit { -webkit-transform: scale(1.35); transform: scale(1.35); }
+.perch { position: relative; height: 150px; width: 200px; margin: 0 auto; border-left: 6px solid #a9713d; border-right: 6px solid #a9713d; background: #fff; border-radius: 10px; }
+.pbird { position: absolute; left: 68px; top: 48px; font-size: 48px; line-height: 1.1; -webkit-transition: top 0.5s; transition: top 0.5s; }
+
+/* shapes and step-by-step drawing */
+.btn.shp { min-width: 130px; font-size: 21px; padding: 8px 10px; line-height: 1.1; }
+.gtxt .sline { font-weight: bold; color: #7b3fa0; margin: 0; font-size: 24px; }
