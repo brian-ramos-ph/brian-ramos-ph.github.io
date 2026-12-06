@@ -272,3 +272,17 @@ button.mk-slot { background: #e9d9b8; }
 .mk-field.planks .mk-stone { margin: 5px auto; height: 62px; line-height: 56px; }
 .mk-field.planks .mk-stone.gone { opacity: 1; background: #58c47a; border-color: #3d9d5c; }
 .mk-wt small { font-size: 12px; margin-left: 1px; }
+
+/* later chapters */
+.mk-wheel { width: 40px; height: 40px; border-radius: 50%; background: #ffd23f; border: 9px solid #24323d; }
+.mk-bill.b500 { background: #f6e27a; border-color: #c7a51c; color: #5a4700; }
+.mk-bill.b1000 { background: #9cc7ef; border-color: #3a7fc0; color: #0f3a66; }
+.mk-plank.lace { background: #f7a8c0; border-color: #d0607f; border-style: dashed; }
+.mk-counter.plank.lace { background: #fff; border-left-color: #cfdde6; border-right-color: #cfdde6; }
+.mk-bar.ribbon { height: 26px; bottom: 10px; background: #f7a8c0; border-color: #d0607f; }
+.mk-grid { text-align: left; min-width: 0; }
+.mk-grid .mk-it { width: 54px; height: 54px; line-height: 52px; margin: 0 1px; }
+.mk-opt.small { min-width: 130px; font-size: 21px; }
+.mk-grid ~ .mk-arrows .mk-arl { width: 150px; }
+.mk-pair { display: inline-block; width: 30px; line-height: 1; vertical-align: middle; }
+.mk-pair i { display: block; width: 20px; height: 20px; margin: 3px auto; border-radius: 50%; background: #2f9bd6; }

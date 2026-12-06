@@ -49,6 +49,8 @@
     moved: { en: 'Moved', fil: 'Galaw' },
     hop: { en: 'This is house {p}. Go back to house {s} and count again.', fil: 'Bahay {p} ito. Bumalik sa bahay {s} at bilangin ulit.' },
     level: { en: 'It is level!', fil: 'Pantay na!' },
+    rows: { en: 'rows', fil: 'hanay' },
+    inRow: { en: 'in each row', fil: 'sa bawat hanay' },
     more: { en: 'no more left', fil: 'ubos na' }
   };
   K.T = T;
@@ -136,6 +138,7 @@
     banana: '&#127820;', apple: '&#127822;', orange: '&#127818;', pine: '&#127821;', melon: '&#127817;', grapes: '&#127815;',
     candy: '&#127852;', lolli: '&#127853;', choco: '&#127851;', cookie: '&#127850;', bread: '&#127838;',
     fish: '&#128031;', juice: '&#127865;', leaf: '&#127810;', rice: '&#127834;', corn: '&#127805;', tomato: '&#127813;',
+    button: '&#128280;', ball: '&#9917;', tball: '&#127934;', bball: '&#127936;', clap: '&#128079;', bell: '&#128276;', note: '&#127925;', lantern: '&#127982;',
     star: '&#11088;', bulb: '&#128161;', hammer: '&#128296;', balloon: '&#127880;', boom: '&#127878;'
   };
   // Emoji from the list above, or a shape drawn in css/math.css (egg, puto, kuts, pan, nail, sack, hole).
@@ -251,7 +254,7 @@
   /* ---------- people ---------- */
   var CAST = {
     tala: ['Tala', ''], nena: ['Aling Nena', '&#128105;'], ben: ['Mang Ben', '&#128104;'],
-    sela: ['Lola Sela', '&#128117;'], kiko: ['Kiko', '&#128102;'], maya: ['Maya', '&#128103;']
+    sela: ['Lola Sela', '&#128117;'], liza: ['Ate Liza', '&#128129;'], kiko: ['Kiko', '&#128102;'], maya: ['Maya', '&#128103;']
   };
   K.face = function (who) { var c = CAST[who]; return (c && c[1]) ? c[1] : ''; };
   // A story screen from the engine, with a pronunciation helper for Filipino lines.
@@ -551,7 +554,7 @@
       var skin = def.skin || 'money', target = def.paid ? def.paid - def.price : def.target, put = [], U = 1;
       if (skin === 'plank') { U = Math.min(40, Math.floor(520 / target)); }
       function piece(v) {
-        if (skin === 'plank') { return '<span class="mk-plank" style="width:' + (v * U) + 'px">' + v + '</span>'; }
+        if (skin === 'plank') { return '<span class="mk-plank ' + (def.kind || '') + '" style="width:' + (v * U) + 'px">' + v + '</span>'; }
         if (skin === 'sack') { return '<span class="mk-sackw">' + v + ' kg</span>'; }
         return K.money(v);
       }
@@ -564,7 +567,7 @@
           if (def.paid) { s += '<span class="mk-gave">' + h(T.gave) + ' ' + K.money(def.paid) + '</span>'; }
           s += '</div>';
         }
-        s += '<div class="mk-counter ' + skin + '"' + (skin === 'plank' ? ' style="width:' + (target * U) + 'px"' : '') + '>';
+        s += '<div class="mk-counter ' + skin + ' ' + (def.kind || '') + '"' + (skin === 'plank' ? ' style="width:' + (target * U) + 'px"' : '') + '>';
         for (i = 0; i < put.length; i++) { s += '<button class="mk-pc" data-act="rem" data-i="' + i + '">' + piece(def.pieces[put[i]]) + '</button>'; }
         s += '</div>';
         if (def.showSum) { s += '<div class="mk-sum">' + (skin === 'money' ? '&#8369;' : '') + sum() + (skin === 'sack' ? ' kg' : '') + '</div>'; }
@@ -784,7 +787,7 @@
   K.stones = function (def) {
     return game('stones', def, function (g) {
       var all = [], next = 0, i, s;
-      function lab(x) { return (typeof x === 'object') ? x.l : String(x); }
+      function lab(x) { return (typeof x === 'object') ? ((typeof x.l === 'object') ? h(x.l) : x.l) : String(x); }
       for (i = 0; i < def.seq.length; i++) { all.push({ x: def.seq[i], k: i }); }
       for (i = 0; i < (def.extras || []).length; i++) { all.push({ x: def.extras[i], k: -1 }); }
       all = I.shuffle(all);
@@ -934,6 +937,61 @@
     return game('look', def, function (g) {
       g.main('<div class="mk-load">' + def.art + '</div>');
       g.finish();
+    });
+  };
+
+  // Rows and columns. { rows, cols: leave one out and the player sets it, total, item }
+  K.array = function (def) {
+    return game('array', def, function (g) {
+      var r = def.rows || 1, c = def.cols || 1;
+      function ctl(k, label) {
+        return '<div class="mk-arrows"><button class="btn mk-arr" data-act="dim" data-k="' + k + '" data-d="-1">&#8722;</button><span class="mk-arl">' + h(label) + '</span>' +
+          '<button class="btn mk-arr" data-act="dim" data-k="' + k + '" data-d="1">+</button></div>';
+      }
+      function draw() {
+        var s = '<div class="mk-load mk-grid">' + rep('<div>' + rep('<span class="mk-it">' + K.item(def.item) + '</span>', c) + '</div>', r) + '</div>';
+        if (!g.locked) { s += (def.rows ? '' : ctl('r', T.rows)) + (def.cols ? '' : ctl('c', T.inRow)) + doneBtn(def.go); }
+        g.main(s);
+      }
+      g.on('dim', function (b) {
+        var d = +b.getAttribute('data-d');
+        if (g.locked) { return; }
+        if (b.getAttribute('data-k') === 'r') { if (r + d >= 1 && r + d <= 6) { r += d; } } else if (c + d >= 1 && c + d <= 10) { c += d; }
+        draw();
+      });
+      g.on('done', function () {
+        if (r * c < def.total) { g.miss(def.hint || T.few); return; }
+        if (r * c > def.total) { g.miss(def.hint || T.many); return; }
+        g.locked = true; draw();
+        g.finish({ en: r + ' rows of ' + c + ' make ' + def.total + '.  ' + r + ' × ' + c + ' = ' + def.total,
+          fil: 'Ang ' + r + ' hanay na tig-' + c + ' ay ' + def.total + '.  ' + r + ' × ' + c + ' = ' + def.total }, def.rows ? c : r);
+      });
+      draw();
+    });
+  };
+
+  // Design a dress: a color and a print. It is kept on the device. Any choice is right.
+  K.dressSvg = function (c, p) {
+    var s = '<svg class="art" width="190" height="210" viewBox="0 0 100 110"><path d="M36 6h8q6 8 12 0h8l4 26-8 6 22 64H18l22-64-8-6z" fill="' + (c || '#cfd6dc') + '" stroke="#24323d" stroke-width="2" stroke-linejoin="round"/>', i;
+    if (p === 1) { for (i = 0; i < 9; i++) { s += '<circle cx="' + (34 + (i % 3) * 16 + (i > 5 ? -6 : 0)) + '" cy="' + (56 + Math.floor(i / 3) * 16) + '" r="4" fill="#fff"/>'; } }
+    if (p === 2) { for (i = 0; i < 4; i++) { s += '<path d="M' + (33 - i * 4) + ' ' + (58 + i * 12) + 'h' + (34 + i * 8) + '" stroke="#fff" stroke-width="4"/>'; } }
+    return s + '<path d="M40 38h20" stroke="#24323d" stroke-width="3"/></svg>';
+  };
+  K.dress = function (def) {
+    return game('dress', def, function (g) {
+      var cols = ['#e05a7a', '#2f9bd6', '#3fa66b', '#e8853a', '#7b5cc4', '#d6a62f'], d = I.areaData('math'), st = { c: '', p: 0 }, i;
+      var pats = [{ en: 'Plain', fil: 'Walang disenyo' }, { en: 'Dots', fil: 'May tuldok' }, { en: 'Stripes', fil: 'May guhit' }];
+      function draw() {
+        var s = '<div class="mk-load">' + K.dressSvg(st.c, st.p) + '</div><div class="mk-pal">';
+        for (i = 0; i < cols.length; i++) { s += '<button class="dot' + (st.c === cols[i] ? ' on' : '') + '" style="background:' + cols[i] + '" data-act="col" data-i="' + i + '"></button>'; }
+        s += '</div><div class="mk-pal">';
+        for (i = 0; i < pats.length; i++) { s += '<button class="btn mk-opt small' + (st.p === i ? ' good' : '') + '" data-act="pat" data-i="' + i + '">' + h(pats[i]) + '</button>'; }
+        g.main(s + '</div>');
+      }
+      function keep() { d.dress = st; I.save(); draw(); if (!g.over) { g.win(); } }
+      g.on('col', function (b) { st.c = cols[+b.getAttribute('data-i')]; keep(); });
+      g.on('pat', function (b) { st.p = +b.getAttribute('data-i'); if (st.c) { keep(); } else { draw(); } });
+      draw();
     });
   };
 

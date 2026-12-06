@@ -420,6 +420,57 @@
     S('nena', shop, 'Thank you, {name}. Our market has its colors and its songs again. Come back and help any day!', 'Salamat, {name}. May kulay at awit na ulit ang palengke natin. Bumalik ka at tumulong kahit kailan!')
   ]);
 
+  /* ===== 9. Ate Liza's Dress Stall: centimeters and meters, bigger money ===== */
+  var cm = x('centimeters', 'sentimetro');
+  chapter('dress-stall', 'The Dress Stall', 'Ang Patahian', [
+    S('nena', shop, 'Good news! Our island chose this market for Lantern Night. New stalls want to open. Come and meet them!', 'Magandang balita! Napili ang palengke natin para sa Gabi ng mga Parol. May mga bagong puwestong magbubukas. Halika, kilalanin natin sila!'),
+    S('liza', null, 'Hello! I am Ate Liza. I sew dresses and hats. Everyone wants new clothes for Lantern Night. Help me measure!', 'Kumusta! Ako si Ate Liza. Nananahi ako ng mga damit at sombrero. Gusto ng lahat ng bagong damit para sa Gabi ng mga Parol. Tulungan mo akong magsukat!'),
+    K.measure({ who: 'liza', len: 9, max: 12, unit: cm, kind: 'ribbon',
+      text: x('Small things are measured in centimeters. Look at this ribbon on my tape.', 'Sentimetro ang panukat sa maliliit na bagay. Tingnan ang lasong ito sa medida ko.'),
+      ask: { text: x('How many centimeters long is the ribbon?', 'Ilang sentimetro ang haba ng laso?') },
+      win: x('The ribbon is 9 centimeters long.', '9 na sentimetro ang haba ng laso.') }),
+    K.measure({ who: 'maya', len: 15, saw: 8, max: 16, unit: cm, kind: 'ribbon',
+      text: x('I want a hair bow! It needs 8 centimeters of ribbon. Move the scissors to 8 and cut.', 'Gusto ko ng laso sa buhok! Kailangan nito ng 8 sentimetrong laso. Ilipat ang gunting sa 8 at gupitin.'),
+      hint: x('Look at the number under the scissors.', 'Tingnan ang bilang sa ilalim ng gunting.'),
+      ask: { text: x('The ribbon was 15 centimeters. How many are left over?', '15 sentimetro ang laso. Ilan ang natira?'), hint: x('15 take away 8.', '15 bawasan ng 8.') },
+      win: x('15 − 8 = 7. Seven centimeters are left.', '15 − 8 = 7. Pitong sentimetro ang natira.') }),
+    K.make({ who: 'liza', skin: 'plank', kind: 'lace', target: 24, pieces: [10, 8, 6, 4, 2], go: x('Sew', 'Tahiin'),
+      text: x('This skirt needs 24 centimeters of lace along the edge. Join pieces of lace to fit exactly.', 'Kailangan ng paldang ito ng 24 sentimetrong lace sa laylayan. Pagdugtungin ang mga piraso para sumakto.'),
+      win: x('The pieces add up to 24 centimeters. A perfect fit!', '24 sentimetro lahat ang mga piraso. Saktong-sakto!') }),
+    K.stones({ who: 'liza', cls: 'wide', seq: [{ l: '8 cm' }, { l: '35 cm' }, { l: '62 cm' }, { l: '1 m' }, { l: '2 m' }],
+      text: x('One meter is 100 centimeters. Sort my cloth from the shortest to the longest.', 'Ang isang metro ay 100 sentimetro. Ayusin ang mga tela ko mula pinakamaikli hanggang pinakamahaba.'),
+      hint: x('Remember: 1 m is 100 cm.', 'Tandaan: ang 1 m ay 100 cm.'),
+      win: x('Centimeters for short cloth, meters for long cloth.', 'Sentimetro para sa maikling tela, metro para sa mahaba.') }),
+    K.join({ who: 'liza', a: 45, b: 38, item: 'button',
+      text: x('Buttons! I have 45 in my box, and Mang Ben brought 38 more.', 'Mga butones! May 45 ako sa kahon, at nagdala pa si Mang Ben ng 38.'),
+      ask: { text: x('How many buttons in all?', 'Ilan lahat ang butones?') },
+      win: x('45 + 38 = 83 buttons.', '45 + 38 = 83 butones.') }),
+    K.take({ who: 'liza', t: 8, o: 3, n: 37, item: 'button', to: x('For the team shirts', 'Para sa mga kamiseta ng team'), hint: openHint,
+      text: x('Maya\'s team shirts need 37 buttons. Take them from my 83.', 'Kailangan ng 37 butones ang mga kamiseta ng team ni Maya. Kunin mula sa 83 ko.'),
+      ask: { text: x('How many buttons are left?', 'Ilang butones ang natira?') },
+      win: x('83 − 37 = 46.', '83 − 37 = 46.') }),
+    K.look({ who: 'liza', art: M(100) + ' ' + M(100) + ' ' + M(50) + ' ' + M(20),
+      text: x('Dresses cost more than candy. A customer paid with these bills.', 'Mas mahal ang damit kaysa kendi. Ito ang mga perang ibinayad ng isang mamimili.'),
+      ask: { text: x('How many pesos is that?', 'Ilang piso iyan?'), answer: 270, hint: x('Count on: 100, 200, 250...', 'Ituloy ang bilang: 100, 200, 250...') },
+      win: x('100, 200, 250, 270. It is ₱270!', '100, 200, 250, 270. ₱270 nga!') }),
+    K.make({ who: 'sela', tags: [{ art: K.em('&#128087;'), p: 350 }], target: 350, pieces: [10, 20, 50, 100, 200], go: pay,
+      text: x('What a lovely dress for Lantern Night! It costs ₱350. Help me pay, child.', 'Ang ganda ng damit na ito para sa Gabi ng mga Parol! ₱350 ito. Tulungan mo akong magbayad, apo.'),
+      win: x('₱200 and ₱100 and ₱50 make ₱350.', 'Ang ₱200 at ₱100 at ₱50 ay ₱350.') }),
+    K.make({ who: 'liza', tags: [{ art: K.em('&#128082;'), p: 275 }], price: 275, paid: 500, pieces: [5, 10, 20, 50, 100, 200], go: giveChange,
+      text: x('Kiko buys a hat for ₱275. He pays ₱500. Please give him the change.', 'Bumili si Kiko ng sombrero na ₱275. ₱500 ang ibinayad niya. Pakibigay ang sukli.'),
+      hint: x('Count up from 275: 280, 300, 400, 500.', 'Magbilang mula 275: 280, 300, 400, 500.'),
+      win: x('₱500 − ₱275 = ₱225.', '₱500 − ₱275 = ₱225.') }),
+    K.dress({ who: 'liza', text: x('Now the fun part! Design a dress for Lantern Night. Pick a color and a print.', 'Ngayon, ang masayang bahagi! Magdisenyo ng damit para sa Gabi ng mga Parol. Pumili ng kulay at disenyo.'),
+      win: x('So stylish! Change it as much as you like.', 'Ang gara! Palitan mo hangga\'t gusto mo.') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('A girl loves a dress that costs ₱250. She has only ₱200. Imagine you are her. What would you do?', 'May batang gustong-gusto ang damit na ₱250. ₱200 lang ang pera niya. Isipin mong ikaw siya. Ano ang gagawin mo?'),
+      options: [
+        { label: x('Save ₱50 more and come back', 'Mag-ipon pa ng ₱50 at bumalik'), reply: x('Good plan. ₱200 + ₱50 = ₱250.', 'Magandang plano. ₱200 + ₱50 = ₱250.') },
+        { label: x('Choose a dress that costs less', 'Pumili ng mas murang damit'), reply: x('Smart! Ate Liza has many pretty ones.', 'Matalino! Maraming magaganda kay Ate Liza.') },
+        { label: x('Help at the stall to earn it', 'Tumulong sa puwesto para kumita'), reply: x('Hard work pays. Ate Liza would like that.', 'May bunga ang sipag. Matutuwa si Ate Liza.') }] }),
+    S('maya', K.pic.duo('&#128103;', '&#127934;'), 'Our team shirts are ready! Now the players need gear. I will open a sports stall. Will you help me?', 'Tapos na ang mga kamiseta ng team! Kailangan naman ng mga manlalaro ng gamit. Magbubukas ako ng puwesto ng palaro. Tutulungan mo ba ako?')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },
