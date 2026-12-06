@@ -471,6 +471,61 @@
     S('maya', K.pic.duo('&#128103;', '&#127934;'), 'Our team shirts are ready! Now the players need gear. I will open a sports stall. Will you help me?', 'Tapos na ang mga kamiseta ng team! Kailangan naman ng mga manlalaro ng gamit. Magbubukas ako ng puwesto ng palaro. Tutulungan mo ba ako?')
   ]);
 
+  /* ===== 10. Maya's Sports Stall: multiplying with rows, skip counting, dividing, odd and even ===== */
+  function socks(n) {   // socks shown two by two, so a lonely one is easy to see
+    var o = '<span class="mk-socks">', i;
+    for (i = 0; i < Math.floor(n / 2); i++) { o += '<span class="mk-pair"><i></i><i></i></span>'; }
+    return o + (n % 2 ? '<span class="mk-pair"><i></i></span>' : '') + '<b> ' + n + '</b></span>';
+  }
+  chapter('sports-stall', 'The Sports Stall', 'Ang Puwesto ng Palaro', [
+    S('maya', K.pic.duo('&#128103;', '&#127934;'), 'Welcome to my sports stall! Balls, socks and skate wheels. Let us set everything in neat rows.', 'Tuloy sa puwesto ko ng palaro! Mga bola, medyas at gulong ng skateboard. Ayusin natin sa magagandang hanay.'),
+    K.groups({ who: 'kiko', plates: 4, each: 4, item: 'wheel',
+      text: x('Four skateboards came in with no wheels! Every board needs 4 wheels. Tap a board to add a wheel.', 'May apat na skateboard na walang gulong! Kailangan ng 4 na gulong ang bawat isa. Pindutin ang board para maglagay ng gulong.'),
+      ask: { text: x('How many wheels in all?', 'Ilan lahat ang gulong?'), hint: x('Count by fours: 4, 8...', 'Magbilang nang apat-apat: 4, 8...') } }),
+    K.array({ who: 'maya', rows: 3, total: 12, item: 'tball',
+      text: x('I have 12 balls and a rack with 3 rows. Tap + until all 12 balls are on the rack.', 'May 12 bola ako at lalagyang may 3 hanay. Pindutin ang + hanggang mailagay ang lahat ng 12 bola.'),
+      ask: { text: x('How many balls are in each row?', 'Ilang bola ang nasa bawat hanay?') } }),
+    K.tapAll({ who: 'maya', item: 'tball', n: 8, step: 3,
+      text: x('Each can holds 3 balls. Tap the cans one by one and count by threes!', '3 bola ang laman ng bawat lata. Pindutin ang mga lata nang isa-isa at magbilang nang tatlo-tatlo!'),
+      win: x('8 cans of 3 make 24.  8 × 3 = 24', 'Ang 8 lata na tig-3 ay 24.  8 × 3 = 24') }),
+    K.stones({ who: 'kiko', seq: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40],
+      text: x('Wheels come in fours. Count by fours to check my boxes!', 'Apat-apat ang mga gulong. Magbilang nang apat-apat para tingnan ang mga kahon ko!'),
+      win: x('4, 8, 12... 40. Ten boards can roll!', '4, 8, 12... 40. Sampung board ang makakatakbo!') }),
+    K.array({ who: 'maya', cols: 5, total: 20, item: 'ball',
+      text: x('20 footballs must go on the wall, 5 in each row. Add rows until all 20 are up.', '20 bola ang ilalagay sa dingding, 5 sa bawat hanay. Magdagdag ng hanay hanggang mailagay ang lahat ng 20.'),
+      ask: { text: x('How many rows of 5 make 20?', 'Ilang hanay na tig-5 ang bumubuo sa 20?') } }),
+    K.groups({ who: 'maya', plates: 3, share: 18, item: 'tball', faces: ['&#128308;', '&#128309;', '&#11088;'],
+      text: x('Three teams share 18 balls for practice. Give them out fairly.', 'Tatlong team ang maghahati sa 18 bola para sa ensayo. Ipamigay nang patas.'),
+      ask: { text: x('How many balls does each team get?', 'Ilang bola ang nakuha ng bawat team?') } }),
+    K.sort({ who: 'maya',
+      text: x('Socks go in pairs. If every sock has a partner, the number is even. If one is left alone, it is odd.', 'Magkapares ang mga medyas. Kapag may kapares ang bawat isa, even ang bilang. Kapag may naiwang mag-isa, odd ito.'),
+      bins: [{ id: 'e', label: x('Even: all in pairs', 'Even: lahat may kapares') }, { id: 'o', label: x('Odd: one left alone', 'Odd: may naiwang isa') }],
+      items: [{ art: socks(4), bin: 'e' }, { art: socks(7), bin: 'o' }, { art: socks(10), bin: 'e' }, { art: socks(5), bin: 'o' }, { art: socks(8), bin: 'e' }, { art: socks(3), bin: 'o' }],
+      hint: x('Look for a sock with no partner.', 'Hanapin ang medyas na walang kapares.'),
+      win: x('Even numbers make pairs. Odd numbers leave one out.', 'Nagkakapares ang even. May naiiwan sa odd.') }),
+    K.hop({ who: 'kiko', start: 0, delta: 35, jumps: [-5, 5],
+      text: x('Watch my trick! I jump 5 houses at a time. Take me 7 jumps forward from house 0.', 'Panoorin ang trick ko! 5 bahay ang bawat talon ko. Patalunin mo ako nang 7 beses pasulong mula bahay 0.'),
+      win: x('7 jumps of 5 land on 35.  7 × 5 = 35', 'Ang 7 talon na tig-5 ay aabot sa 35.  7 × 5 = 35') }),
+    K.make({ who: 'sela', tags: [{ art: 'ball', p: 20 }, { art: 'ball', p: 20 }, { art: 'ball', p: 20 }], target: 60, pieces: [10, 20, 50], go: pay,
+      text: x('Three balls for my grandchildren, please. Each one costs ₱20. How much is that?', 'Tatlong bola para sa mga apo ko. ₱20 ang bawat isa. Magkano lahat?'),
+      hint: x('3 twenties: 20, 40...', '3 dalawampu: 20, 40...'),
+      win: x('3 × ₱20 = ₱60.', '3 × ₱20 = ₱60.') }),
+    K.array({ who: 'maya', rows: 4, total: 24, item: 'bball',
+      text: x('A big order: 24 basketballs in a crate with 4 rows. Fill it up!', 'Malaking order: 24 na bola ng basketball sa kahong may 4 na hanay. Punuin ito!'),
+      ask: { text: x('How many are in each row?', 'Ilan ang nasa bawat hanay?') } }),
+    K.join({ who: 'maya', a: 25, b: 23, item: 'star',
+      text: x('We played volleyball! My team scored 25 points. The other team scored 23.', 'Naglaro kami ng volleyball! 25 puntos ang team ko. 23 ang kabilang team.'),
+      ask: { text: x('How many points were scored in all?', 'Ilan lahat ang puntos?') },
+      win: x('25 + 23 = 48 points. What a close game!', '25 + 23 = 48 puntos. Dikit ang laban!') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('Two teams want to practice, but there is only one new ball. Imagine you are the coach. What would be fair?', 'Dalawang team ang gustong mag-ensayo, pero iisa lang ang bagong bola. Isipin mong ikaw ang coach. Ano ang patas?'),
+      options: [
+        { label: x('Take turns: half the time each', 'Maghalinhinan: tigkalahati ng oras'), reply: x('Half and half. Fair, like the bibingka!', 'Tigkalahati. Patas, parang bibingka!') },
+        { label: x('Play one game together', 'Maglaro nang magkasama'), reply: x('One ball, one big happy game.', 'Isang bola, isang masayang laro.') },
+        { label: x('Toss a coin for who goes first', 'Mag-toss coin kung sino ang mauuna'), reply: x('A ₱1 coin can be a good judge!', 'Magaling na hukom ang ₱1 barya!') }] }),
+    S('kiko', K.pic.duo('&#128102;', '&#127928;'), 'Every game needs cheering and music! My band will play on Lantern Night. Help us build a stage!', 'Kailangan ng bawat laro ang hiyawan at musika! Tutugtog ang banda ko sa Gabi ng mga Parol. Tulungan mo kaming gumawa ng entablado!')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },

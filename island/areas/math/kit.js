@@ -972,7 +972,7 @@
 
   // Design a dress: a color and a print. It is kept on the device. Any choice is right.
   K.dressSvg = function (c, p) {
-    var s = '<svg class="art" width="190" height="210" viewBox="0 0 100 110"><path d="M36 6h8q6 8 12 0h8l4 26-8 6 22 64H18l22-64-8-6z" fill="' + (c || '#cfd6dc') + '" stroke="#24323d" stroke-width="2" stroke-linejoin="round"/>', i;
+    var s = '<svg class="art" width="160" height="176" viewBox="0 0 100 110"><path d="M36 6h8q6 8 12 0h8l4 26-8 6 22 64H18l22-64-8-6z" fill="' + (c || '#cfd6dc') + '" stroke="#24323d" stroke-width="2" stroke-linejoin="round"/>', i;
     if (p === 1) { for (i = 0; i < 9; i++) { s += '<circle cx="' + (34 + (i % 3) * 16 + (i > 5 ? -6 : 0)) + '" cy="' + (56 + Math.floor(i / 3) * 16) + '" r="4" fill="#fff"/>'; } }
     if (p === 2) { for (i = 0; i < 4; i++) { s += '<path d="M' + (33 - i * 4) + ' ' + (58 + i * 12) + 'h' + (34 + i * 8) + '" stroke="#fff" stroke-width="4"/>'; } }
     return s + '<path d="M40 38h20" stroke="#24323d" stroke-width="3"/></svg>';

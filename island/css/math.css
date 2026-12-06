@@ -286,3 +286,7 @@ button.mk-slot { background: #e9d9b8; }
 .mk-grid ~ .mk-arrows .mk-arl { width: 150px; }
 .mk-pair { display: inline-block; width: 30px; line-height: 1; vertical-align: middle; }
 .mk-pair i { display: block; width: 20px; height: 20px; margin: 3px auto; border-radius: 50%; background: #2f9bd6; }
+.mk-socks b { font-size: 30px; vertical-align: middle; }
+.mk-binc .mk-socks { display: block; margin: 4px 0; }
+.mk-binc .mk-socks b { font-size: 22px; }
+.mk-pw > .mk-em { font-size: 40px; }
