@@ -19,7 +19,7 @@
 .v-opts, .v-grid, .v-paths, .v-bins { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-justify-content: center; justify-content: center; -webkit-align-items: stretch; align-items: stretch; padding: 2px 4px; }
 .v-opt, .v-tile, .v-path, .v-bin { min-height: 64px; margin: 7px; padding: 10px 14px; font-size: 23px; line-height: 1.2; vertical-align: top; }
 .v-opt { min-width: 170px; max-width: 320px; }
-.v-tile { width: 168px; }
+.v-tile { width: 168px; font-size: 21px; padding: 10px 6px; }
 .v-path { width: 330px; max-width: 46%; border: 4px solid #fff; }
 .v-path.cur { border-color: #ffb629; }
 .v-bin { width: 250px; max-width: 46%; border: 4px dashed #8fb2c8; position: relative; }
@@ -105,7 +105,7 @@
 .v-sk { position: absolute; bottom: 0; width: 96px; line-height: 1; -webkit-transition: left 0.4s; transition: left 0.4s; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; }
 .v-sk.fall { -webkit-transform: rotate(70deg); transform: rotate(70deg); }
 .v-sk.land { -webkit-transform: translateY(-46px) rotate(-8deg); transform: translateY(-46px) rotate(-8deg); }
-.v-tight .v-tile { width: 146px; margin: 6px; padding: 8px 6px; font-size: 21px; }
+.v-tight .v-tile { width: 146px; margin: 6px; padding: 8px 4px; font-size: 19px; }
 .v-p3 .v-path { width: 300px; max-width: 31%; margin: 5px; padding: 8px; }
 .v-drum svg { width: 130px; height: 116px; }
 .v-out .v-who svg { width: 84px; height: 84px; }
@@ -115,7 +115,6 @@
 .v-kid.last { background: #fff3cf; }
 .v-kid .v-turns { display: block; min-height: 34px; }
 .v-kid .v-turns svg { width: 30px; height: 30px; }
-.v-ot { word-wrap: break-word; }
 
 /* chapter 4: my banner */
 .v-banner { width: 250px; margin: 6px 16px; padding: 10px 10px 34px; border-radius: 14px 14px 110px 110px; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.18); box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
@@ -132,3 +131,4 @@
 .v-mk .btn { min-height: 60px; font-size: 21px; }
 .v-shell { width: 76px; height: 76px; margin: 4px 8px; border-radius: 50%; border: 4px solid #ffb629; background: #fff6c9; font-size: 38px; padding: 0; -webkit-animation: vpulse 1.4s infinite; animation: vpulse 1.4s infinite; }
 .v-shell.on { -webkit-animation: none; animation: none; border-color: #58c47a; background: #fff; }
+.v-rules .v-line { font-size: 22px; }

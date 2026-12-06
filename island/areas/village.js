@@ -137,9 +137,9 @@
     var s = '<g transform="translate(10 -12)">' + hairBack(c) + '</g>' +
       '<path d="M38 66 L18 108 M82 66 L102 108" stroke="' + c.skin + '" stroke-width="11" stroke-linecap="round"/>' +
       '<path d="M50 132 L48 186 M70 132 L72 186" stroke="' + c.skin + '" stroke-width="12" stroke-linecap="round"/>' +
-      '<path d="M40 60 Q60 52 80 60 L78 122 L42 122 Z" fill="' + (wear.suit ? c.skin : wear.top) + '"/>' +
+      '<path d="M40 60 Q60 52 80 60 L78 122 L42 122 Z" fill="' + ((wear.suit || wear.trunks) ? c.skin : wear.top) + '"/>' +
       (wear.suit ? '<path d="M46 62 L50 76 Q60 82 70 76 L74 62 L80 70 L78 122 Q60 150 42 122 L40 70 Z" fill="' + wear.suit + '"/>' :
-        '<path d="M41 114 L79 114 L80 142 L62 142 L60 128 L58 142 L40 142 Z" fill="' + wear.bottom + '"/>') +
+        '<path d="M41 114 L79 114 L80 142 L62 142 L60 128 L58 142 L40 142 Z" fill="' + (wear.trunks || wear.bottom) + '"/>') +
       '<g transform="translate(10 -12)"><circle cx="50" cy="42" r="24" fill="' + c.skin + '"/>' + hairFront(c) + faceBits(MOODS[mood] || MOODS.happy, 0) + '</g>';
     w = w || 180;
     return svg(w, Math.round(w * 200 / 120), '0 0 120 200', s);
@@ -353,7 +353,7 @@
     return scene(function (el, api) {
       var tiles = o.fixed ? o.tiles : I.shuffle(o.tiles), need = 0, got = 0, i, t, h;
       for (i = 0; i < tiles.length; i++) { if (tiles[i].ok) { need++; } }
-      h = top(o, 90) + bubble(T(o.prompt)) + '<div id="vdots">' + dots(0, need) + '</div><div class="v-grid' + (tiles.length > 5 ? ' v-tight' : '') + '">';
+      h = top(o, 90) + bubble(T(o.prompt)) + '<div id="vdots">' + dots(0, need) + '</div><div class="v-grid' + (tiles.length === 6 ? ' v-tight' : '') + '">';
       for (i = 0; i < tiles.length; i++) {
         t = tiles[i];
         h += '<button class="btn v-tile" data-act="tile" data-i="' + i + '">' + (t.who ? faces(t.who, 62) : '<span class="v-oi">' + t.icon + '</span>') +
@@ -496,7 +496,7 @@
       function draw() {
         var i, t, h = top({ who: o.who, mood: lv >= 4 ? (o.hot || 'angry') : (lv === 3 ? 'flat' : 'calm'), g: o.g }, 100) + bubble(T(o.prompt)) + '<div class="v-meter">';
         for (i = 4; i >= 0; i--) { h += '<span class="v-seg" style="background:' + (i < lv ? colors[i] : '#e3ebf0') + '">' + (i + 1) + '</span>'; }
-        h += '</div><div class="v-grid' + (tools.length > 5 ? ' v-tight' : '') + '">';
+        h += '</div><div class="v-grid' + (tools.length === 6 ? ' v-tight' : '') + '">';
         for (i = 0; i < tools.length; i++) {
           t = tools[i];
           h += '<button class="btn v-tile' + (used[i] === 1 ? ' good' : (used[i] === 2 ? ' bad' : '')) + '" data-act="tool" data-i="' + i + '"' + ((used[i] || lv <= low) ? ' disabled' : '') + '><span class="v-oi">' + t.icon + '</span><span class="v-ot">' + E(T(t.w)) + '</span></button>';

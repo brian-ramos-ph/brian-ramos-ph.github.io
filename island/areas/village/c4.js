@@ -74,7 +74,7 @@
         prompt: B('What is hard for you right now? Everyone has some! Pick 1 or more.', 'Ano ang mahirap para sa iyo ngayon? Lahat ay mayroon niyan! Pumili ng 1 o higit pa.'),
         options: [
           { id: 'words', icon: '&#128218;', w: B('reading long words', 'pagbasa ng mahahabang salita') },
-          { id: 'wait', icon: '&#9203;', w: B('waiting for my turn', 'paghihintay ng aking pagkakataon') },
+          { id: 'wait', icon: '&#9203;', w: B('waiting for my turn', 'paghihintay ng turno') },
           { id: 'food', icon: '&#127813;', w: B('trying new food', 'pagtikim ng bagong pagkain') },
           { id: 'lose', icon: '&#127922;', w: B('losing a game', 'pagkatalo sa laro') },
           { id: 'sorry', icon: '&#128583;', w: B('saying sorry', 'paghingi ng tawad') },
