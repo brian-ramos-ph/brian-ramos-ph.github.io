@@ -581,6 +581,59 @@
     S('nena', K.pic.duo('&#128105;', '&#127982;'), 'The stage is ready, the stalls are full. Tomorrow night we light the lanterns. The whole island is coming!', 'Handa na ang entablado, puno na ang mga puwesto. Bukas ng gabi, sisindihan natin ang mga parol. Darating ang buong isla!')
   ]);
 
+  /* ===== 12. Lantern Night: days of the week, three-digit numbers, money to 1000, a look back ===== */
+  function day(en, fil) { return { l: x(en, fil) }; }
+  chapter('lantern-night', 'Lantern Night', 'Gabi ng mga Parol', [
+    S('nena', K.pic.duo('&#128105;', '&#127982;'), 'Lantern Night is on Sunday! We have one week to get ready. Let us plan our days.', 'Sa Linggo na ang Gabi ng mga Parol! May isang linggo tayo para maghanda. Planuhin natin ang mga araw.'),
+    K.stones({ who: 'nena', cls: 'wide',
+      seq: [day('Monday', 'Lunes'), day('Tuesday', 'Martes'), day('Wednesday', 'Miyerkoles'), day('Thursday', 'Huwebes'), day('Friday', 'Biyernes'), day('Saturday', 'Sabado'), day('Sunday', 'Linggo')],
+      text: x('Tap the days of the week in order. Start with Monday.', 'Pindutin ang mga araw ng linggo nang sunod-sunod. Magsimula sa Lunes.'),
+      win: x('Seven days in a week, and Sunday is the big night!', 'Pitong araw sa isang linggo, at Linggo ang malaking gabi!') }),
+    K.build({ who: 'ben', n: 348, item: 'lantern', units: [100, 10, 1], to: x('Truck', 'Trak'),
+      text: x('The island ordered 348 lanterns. Load boxes of 100, bags of 10 and single lanterns.', 'Nag-order ang isla ng 348 parol. Magkarga ng mga kahon na 100, supot na tig-10 at mga piraso.'),
+      win: x('3 hundreds, 4 tens and 8 ones make 348.', 'Ang 3 daanan, 4 na sampuan at 8 isahan ay 348.') }),
+    K.join({ who: 'nena', a: 256, b: 172, item: 'lantern',
+      text: x('We hung 256 lanterns on Monday and 172 on Tuesday.', '256 na parol ang isinabit natin noong Lunes at 172 noong Martes.'),
+      ask: { text: x('How many lanterns are up now?', 'Ilang parol na ang nakasabit?'), hint: x('Ten bags fill a box of 100. Then count hundreds, tens and ones.', 'Sampung supot ang pupuno sa kahon na 100. Saka bilangin ang daanan, sampuan at isahan.') },
+      win: x('256 + 172 = 428.', '256 + 172 = 428.') }),
+    K.take({ who: 'liza', h: 3, n: 125, item: 'button', to: x('For the costumes', 'Para sa mga kasuotan'),
+      hint: x('Open a box to get bags. Open a bag to get single ones.', 'Buksan ang kahon para may supot. Buksan ang supot para may piraso.'),
+      text: x('The dancers\' costumes need 125 buttons. I have 3 boxes of 100.', 'Kailangan ng 125 butones ang mga kasuotan ng mananayaw. May 3 kahon ako na tig-100.'),
+      ask: { text: x('How many buttons are left?', 'Ilang butones ang natira?') },
+      win: x('300 − 125 = 175.', '300 − 125 = 175.') }),
+    K.make({ who: 'nena', tags: [{ art: 'lantern', p: 650 }], price: 650, paid: 1000, pieces: [50, 100, 200], go: giveChange,
+      text: x('The mayor buys the giant lantern for ₱650. She pays ₱1000. Give her the change.', 'Binili ng alkalde ang higanteng parol na ₱650. ₱1000 ang ibinayad niya. Ibigay ang sukli.'),
+      hint: x('Count up from 650: 700, then by hundreds to 1000.', 'Magbilang mula 650: 700, tapos daan-daan hanggang 1000.'),
+      win: x('₱1000 − ₱650 = ₱350.', '₱1000 − ₱650 = ₱350.') }),
+    K.hop({ who: 'kiko', start: 197, delta: 6, jumps: [-10, -1, 1, 10],
+      text: x('I bring lanterns to the long street. I am at house 197. Move me 6 houses forward.', 'Maghahatid ako ng parol sa mahabang kalye. Nasa bahay 197 ako. Iabante mo ako ng 6 na bahay.'),
+      win: x('197 + 6 = 203. You crossed 200!', '197 + 6 = 203. Nalampasan mo ang 200!') }),
+    K.array({ who: 'maya', rows: 5, total: 30, item: 'lantern',
+      text: x('The stage wall has 5 rows for lanterns. We have 30. Tap + until all 30 are hung.', 'May 5 hanay para sa parol ang dingding ng entablado. May 30 tayo. Pindutin ang + hanggang maisabit ang lahat ng 30.'),
+      ask: { text: x('How many lanterns are in each row?', 'Ilang parol ang nasa bawat hanay?') } }),
+    K.cut({ who: 'sela', shape: 'bar', parts: 8, need: 4, kind: 'ube', face: '&#128105;', to: x('Aling Nena\'s plate', 'Plato ni Aling Nena'),
+      text: x('My biggest ube cake has 8 equal parts. Give Aling Nena one half of it.', 'May 8 magkasinlaking bahagi ang pinakamalaki kong ube cake. Bigyan si Aling Nena ng kalahati nito.'),
+      hint: x('One half of 8 equal parts is 4 parts.', 'Ang kalahati ng 8 magkasinlaking bahagi ay 4 na bahagi.'),
+      win: x('Four eighths are the same as one half.', 'Ang apat na ikawalo ay katumbas ng kalahati.') }),
+    K.clock({ who: 'kiko', h: 6, m: 35, from: { h: 6, m: 0 }, step: 5,
+      text: x('The sun sets at 6:35. That is when we light the lanterns. Set the market clock!', 'Lulubog ang araw nang 6:35. Doon natin sisindihan ang mga parol. Itakda ang orasan ng palengke!'),
+      win: x('6:35. Five, ten, fifteen... thirty-five.', '6:35. Lima, sampu, labinlima... tatlumpu\'t lima.') }),
+    K.pattern({ who: 'maya', seq: ['r', 'y', 'b', 'r', 'y', 'b', 'r', 'y', 'b'], show: 4, tiles: F, extra: ['g'],
+      text: x('One last string of flags above the stage. Three colors this time. Finish the pattern.', 'Isang huling tali ng banderitas sa itaas ng entablado. Tatlong kulay ngayon. Tapusin ang pattern.'),
+      win: x('Pink, yellow, blue. Again and again!', 'Rosas, dilaw, asul. Paulit-ulit!') }),
+    K.tapAll({ who: 'tala', item: 'star', to: 'lantern', n: 10, step: 5,
+      text: x('It is time! Each string has 5 lanterns. Tap every star to light a string, and count by fives.', 'Oras na! May 5 parol ang bawat tali. Pindutin ang bawat bituin para sindihan ang tali, at magbilang nang lima-lima.'),
+      win: x('Fifty lanterns glow over the market!', 'Limampung parol ang nagliliwanag sa palengke!') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('Look how far the market has come, {name}. Imagine it one year from now. What would you add?', 'Tingnan mo kung gaano na kalayo ang narating ng palengke, {name}. Isipin mo ito isang taon mula ngayon. Ano ang idadagdag mo?'),
+      options: [
+        { label: x('A skate park beside it', 'Skate park sa tabi nito'), reply: x('Kiko is already cheering!', 'Humihiyaw na si Kiko sa tuwa!') },
+        { label: x('An art wall for everyone', 'Pader ng sining para sa lahat'), reply: x('The market would be the brightest place on the island.', 'Magiging pinakamakulay na lugar sa isla ang palengke.') },
+        { label: x('A court for badminton and volleyball', 'Court para sa badminton at volleyball'), reply: x('Maya would play there every day.', 'Araw-araw maglalaro doon si Maya.') },
+        { label: x('More stalls with good food', 'Mas maraming puwesto ng masarap na pagkain'), reply: x('Lola Sela says: yes, please!', 'Sabi ni Lola Sela: oo naman!') }] }),
+    S('tala', K.pic.duo('&#127982;', '&#127878;'), 'You counted, measured, shared and paid. The market shines because of you, {name}. Thank you!', 'Nagbilang ka, nagsukat, naghati at nagbayad. Maliwanag ang palengke dahil sa iyo, {name}. Salamat!')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },
