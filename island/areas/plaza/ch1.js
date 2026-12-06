@@ -1,0 +1,73 @@
+/* The Plaza, chapter 1: warm-ups, stretching, a clear space, water, and the heartbeat. */
+(function () {
+  var P = Island.plaza, S = P.s, Q = P.q;
+  P.chapter({
+    id: 'whistle',
+    title: { en: 'The Quiet Plaza', fil: 'Ang Tahimik na Plasa' },
+    scenes: [
+      P.view({ who: 'Tala', lit: 0,
+        en: 'This is the plaza. Everyone used to play here. Now it is quiet.',
+        fil: 'Ito ang plasa. Dati, dito naglalaro ang lahat. Ngayon, tahimik na.' }),
+      S('Lolo Berto', P.art.lolo,
+        'I am Lolo Berto. I kept this whistle for the Island Games. Will you be our coach, {name}?',
+        'Ako si Lolo Berto. Itinago ko ang pitong ito para sa Palaro ng Isla. Ikaw ba ang magiging coach namin, {name}?'),
+      P.collect({ who: 'Lolo Berto',
+        en: 'A coach checks the space first. Tap the things we must move away.',
+        fil: 'Tinitingnan muna ng coach ang lugar. Pindutin ang mga dapat alisin.',
+        items: [
+          { e: '&#128663;', en: 'Toy car', fil: 'Laruang kotse', ok: 1, r: ['Good! Nobody will step on it now.', 'Ayos! Wala nang makakatapak diyan.'] },
+          { e: '&#127820;', en: 'Banana peel', fil: 'Balat ng saging', ok: 1, r: ['Into the trash! No slipping.', 'Sa basurahan! Walang madudulas.'] },
+          { e: '&#128218;', en: 'Books on the floor', fil: 'Mga aklat sa sahig', ok: 1, r: ['Back on the shelf they go.', 'Ibalik natin sa lalagyan.'] },
+          { e: '&#128166;', en: 'Wet floor', fil: 'Basang sahig', ok: 1, r: ['Wipe it dry. Wet floors are slippery.', 'Punasan natin. Madulas ang basang sahig.'] },
+          { e: '&#128167;', en: 'My water bottle', fil: 'Bote ko ng tubig', r: ['Keep your water near. You will need it!', 'Itabi lang ang tubig. Kakailanganin mo iyan!'] }
+        ] }),
+      Q({ id: 'clear', a: 'span',
+        en: 'Now look around YOUR space. Move things away until you can spread your arms.',
+        fil: 'Ngayon, tingnan ang lugar MO. Alisin ang nakaharang hanggang maiunat mo ang mga braso.',
+        ien: 'A small room is fine. You only need space for your open arms.',
+        ifil: 'Ayos lang ang maliit na kuwarto. Sapat na ang lugar para sa nakaunat mong braso.',
+        yes: ['A clear space is a safe space!', 'Ligtas ang lugar na walang nakaharang!'] }),
+      P.heart({ en: 'Put your hand on your chest. Feel your heart. Is it slow or fast?',
+        fil: 'Ilagay ang kamay sa dibdib. Damhin ang puso mo. Mabagal ba o mabilis?' }),
+      Q({ id: 'march', a: 'march', sec: 10,
+        en: 'Tweet! Blow your pretend whistle. March in place and lift your knees high.',
+        fil: 'Priiit! Hipan ang kunwaring pito. Mag-martsa sa puwesto at itaas ang mga tuhod.',
+        ien: 'This fits in a tiny space. March softly, like a quiet cat.',
+        ifil: 'Kasya ito sa maliit na lugar. Mag-martsa nang marahan, parang tahimik na pusa.' }),
+      Q({ id: 'circles', a: 'circles', reps: 5,
+        en: 'Make big arm circles. Five forward, then five backward.',
+        fil: 'Paikutin nang malaki ang mga braso. Limang paharap, tapos limang paatras.',
+        ien: 'Put your hands on your shoulders and make small elbow circles.',
+        ifil: 'Ilagay ang kamay sa balikat at paikutin nang maliit ang mga siko.' }),
+      Q({ id: 'jacks', a: 'jacks', ia: 'sidestep', reps: 10,
+        en: 'Do 10 jumping jacks. Arms up, feet out!',
+        fil: 'Gumawa ng 10 jumping jack. Taas ang braso, buka ang paa!',
+        ien: 'No room to jump? Step side to side and clap up high.',
+        ifil: 'Walang lugar para tumalon? Humakbang pakaliwa at pakanan, at pumalakpak sa itaas.' }),
+      P.heart({ after: 1, en: 'Hand on your chest again. How is your heart now?',
+        fil: 'Kamay sa dibdib ulit. Kumusta ang puso mo ngayon?' }),
+      Q({ id: 'reach', a: 'reach', sec: 10,
+        en: 'Reach up to the sky. Then slowly reach down to your toes.',
+        fil: 'Abutin ang langit. Tapos dahan-dahang abutin ang mga daliri ng paa.',
+        ien: 'You can do this sitting on the floor, with your legs straight.',
+        ifil: 'Puwede itong gawin nang nakaupo sa sahig, tuwid ang mga binti.',
+        yes: ['Stretching keeps your muscles long and happy.', 'Ang pag-uunat ay nagpapasaya sa mga kalamnan.'] }),
+      Q({ id: 'water', a: 'drink',
+        en: 'Coaches drink water. Take a few sips now.',
+        fil: 'Umiinom ng tubig ang mga coach. Uminom ka muna ngayon.',
+        ien: 'Sit in a cool spot while you drink.',
+        ifil: 'Umupo sa malamig na puwesto habang umiinom.',
+        yes: ['Water helps your body cool down.', 'Tinutulungan ng tubig na lumamig ang katawan mo.'] }),
+      P.im(P.still('thud', {}, 120, 1), 'Imagine you ran and jumped with no warm-up. What would happen?',
+        'Isipin mong tumakbo at tumalon ka nang walang warm-up. Ano kaya ang mangyayari?', [
+          ['My body would feel stiff', 'Maninigas ang katawan ko', 'Yes. Cold muscles do not like to stretch.', 'Oo. Ayaw mag-unat ng malamig na kalamnan.'],
+          ['I might get hurt', 'Baka masaktan ako', 'That can happen. A warm-up keeps you safe.', 'Puwedeng mangyari iyan. Ligtas ka kapag may warm-up.'],
+          ['I would get tired fast', 'Mabilis akong mapapagod', 'Good thinking! A warm-up wakes the body slowly.', 'Magaling! Dahan-dahang ginigising ng warm-up ang katawan.']
+        ]),
+      P.sa('Miko', 'wave', { as: 'miko' },
+        'I heard a whistle! I am Miko. Can I play tomorrow? I am not very good at games.',
+        'May narinig akong pito! Ako si Miko. Puwede ba akong sumali bukas? Hindi ako magaling sa laro.'),
+      P.book({ lit: 1 })
+    ]
+  });
+}());
