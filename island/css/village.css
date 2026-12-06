@@ -149,3 +149,15 @@
 .v-jeep { position: absolute; left: 44%; top: 8px; font-size: 62px; line-height: 1.2; }
 .v-walkers { position: absolute; top: 14px; white-space: nowrap; background: rgba(255,255,255,0.85); border-radius: 12px; padding: 2px; -webkit-transition: left 1s; transition: left 1s; }
 .v-walkers .v-who { margin: 0; }
+
+/* chapter 8: the boat */
+.v-boat { position: relative; display: inline-block; padding: 0 20px 34px; margin: 6px 0; }
+.v-hull { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: #a9713d; border-radius: 0 0 90px 90px; border-top: 6px solid #7a4e24; }
+.v-seat { position: relative; z-index: 1; border: 0; background: none; padding: 0 2px; min-height: 84px; }
+.v-vest { position: absolute; left: 50%; bottom: -4px; margin-left: -24px; }
+.v-seat .v-who { margin: 0; }
+
+/* chapter 9: the day */
+.v-day { padding: 2px 0; }
+.v-sun { display: inline-block; width: 60px; height: 60px; margin: 2px 4px; border-radius: 50%; background: #fff; border: 4px dashed #e6c65c; font-size: 30px; line-height: 50px; opacity: 0.6; }
+.v-sun.on { border-style: solid; border-color: #ffb629; background: #fff6c9; opacity: 1; }
