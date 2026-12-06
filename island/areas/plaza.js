@@ -17,8 +17,8 @@
     icon: '⚽',
     color: '#d6a62f',
     intro: {
-      en: 'The plaza is quiet. Be the coach, get everyone moving, and bring back the Island Games!',
-      fil: 'Tahimik ang plasa. Ikaw ang coach! Pagalawin ang lahat at ibalik ang Palaro ng Isla!'
+      en: 'The plaza is quiet. Be the coach and get everyone moving!',
+      fil: 'Tahimik ang plasa. Ikaw ang coach! Pagalawin ang lahat!'
     },
     chapters: []
   });
@@ -48,7 +48,7 @@
     done: { en: 'Quests I did', fil: 'Mga gawaing nagawa ko' },
     prac: { en: 'Times I chose more practice', fil: 'Beses na pinili kong mag-ensayo pa' },
     tala0: { en: 'No quests yet today. That is okay. Try one tomorrow!', fil: 'Wala pang nagawa ngayon. Ayos lang. Subukan bukas!' },
-    tala1: { en: 'Each day you really move, a new flag hangs in the plaza. Come back soon!', fil: 'Sa bawat araw na talagang gumalaw ka, may bagong banderitas sa plasa. Balik ka ulit!' },
+    tala1: { en: 'Each day you move, a new flag goes up. Come back soon!', fil: 'Kapag gumalaw ka, may bagong banderitas sa plasa. Balik ka ulit!' },
     talaN: { en: 'You moved on {n} different days! Look at your flags.', fil: 'Gumalaw ka sa {n} magkakaibang araw! Tingnan ang mga banderitas mo.' },
     cheerTap: { en: 'Pick one from each row.', fil: 'Pumili ng isa sa bawat hanay.' }
   };
@@ -62,11 +62,11 @@
   };
   var YES = [
     { en: 'Great moving, Coach!', fil: 'Ang galing mong gumalaw, Coach!' },
-    { en: 'You really did it. I am proud of you!', fil: 'Talagang ginawa mo. Ipinagmamalaki kita!' },
+    { en: 'You really did it. I am proud of you!', fil: 'Ginawa mo talaga. Proud ako sa iyo!' },
     { en: 'Strong work, Coach!', fil: 'Ang husay mo, Coach!' }
   ];
   var NO = [
-    { en: 'That is okay. Coaches practice again and again.', fil: 'Ayos lang iyan. Paulit-ulit na nag-eensayo ang mga coach.' },
+    { en: 'That is okay. Coaches practice too.', fil: 'Ayos lang iyan. Nag-eensayo rin ang mga coach.' },
     { en: 'Thank you for telling the truth. We will try again.', fil: 'Salamat sa pagsasabi ng totoo. Susubukan natin ulit.' }
   ];
   var GEAR = [
@@ -454,22 +454,28 @@
   /* quest: one real-world movement.
      { id, en, fil, ien, ifil (small-space way), a: move, cfg, icfg, ia (move for the small-space way),
        sec: count aloud to n, reps: n, best: key (asks how many, keeps the best), max,
-       gear: true (wheels: gear check first), yes: [en, fil], who } */
+       gear: true (wheels: gear check first), adult: true (a grown-up must be near, even in the small-space way), yes: [en, fil], who } */
   P.q = function (o) {
     return scene(function (el, api, L) {
       var inside = false, st = 0, n = 0, gear = [0, 0, 0, 0], said = '';
-      function ready() { return !o.gear || inside || (gear[0] && gear[1] && gear[2] && gear[3]); }
+      var chips = o.gear ? [0, 1, 2, 3] : (o.adult ? [3] : []);
+      function ready() {
+        var k;
+        if (inside && !o.adult) { return true; }
+        for (k = 0; k < chips.length; k++) { if (!gear[chips[k]]) { return false; } }
+        return true;
+      }
       function draw() {
-        var i, h = '<div class="bubble pz-b"><b class="who">' + esc(o.who || t(T.quest)) + '</b>' + L(tt(o));
+        var i, k, h = '<div class="bubble pz-b"><b class="who">' + esc(o.who || t(T.quest)) + '</b>' + L(tt(o));
         if (inside) { h += '<div class="pz-in">' + L('🏠 ' + t({ en: o.ien, fil: o.ifil })) + '</div>'; }
         h += '</div><div class="pz-mid"><div class="pz-fig" id="pzfig"></div><div class="pz-side">';
         if (o.reps) { h += '<div class="pz-badge">' + o.reps + '&times;</div>'; }
         if (o.sec) { h += '<div class="pz-n" id="pzn">' + o.sec + '</div><button class="btn hear pz-btn" data-act="count">&#128266; ' + esc(t(T.count)) + '</button>'; }
         if (!inside && o.ien && st === 0) { h += '<button class="btn pz-btn pz-inb" data-act="inside">&#127968; ' + esc(t(o.gear ? T.nowheels : T.small)) + '</button>'; }
         h += '</div></div>';
-        if (o.gear && !inside && st === 0) {
-          h += '<p class="pz-hint">' + esc(t(T.gearhint)) + '</p><div class="pz-chips">';
-          for (i = 0; i < 4; i++) { h += '<button class="btn pz-chip' + (gear[i] ? ' on' : '') + '" data-act="gear" data-i="' + i + '">' + (gear[i] ? '&#10004; ' : '') + esc(t(GEAR[i])) + '</button>'; }
+        if (chips.length && (!inside || o.adult) && st === 0) {
+          h += (o.gear ? '<p class="pz-hint">' + esc(t(T.gearhint)) + '</p>' : '') + '<div class="pz-chips">';
+          for (i = 0; i < chips.length; i++) { k = chips[i]; h += '<button class="btn pz-chip' + (gear[k] ? ' on' : '') + '" data-act="gear" data-i="' + k + '">' + (gear[k] ? '&#10004; ' : '') + esc(t(GEAR[k])) + '</button>'; }
           h += '</div>';
         }
         if (st === 0) {
@@ -659,10 +665,10 @@
   P.heart = function (o) {
     var R1 = o.after ? [
       ['Still slow? Next time, move a little more and feel again.', 'Mabagal pa rin? Sa susunod, gumalaw pa nang kaunti at damhin ulit.'],
-      ['Yes! Your heart beats faster to bring air to your muscles.', 'Oo! Bumibilis ang tibok ng puso para dalhan ng hangin ang mga kalamnan mo.']
+      ['Yes! Your heart beats faster to bring air to your muscles.', 'Oo! Bumibilis ang puso para bigyan ng hangin ang katawan mo.']
     ] : [
-      ['A calm, slow heart. Let us see what moving does!', 'Kalmado at mabagal na puso. Tingnan natin ang mangyayari kapag gumalaw!'],
-      ['Fast already? Maybe you are excited! Let us move and feel again.', 'Mabilis na agad? Baka sabik ka! Gumalaw tayo at damhin ulit.']
+      ['A calm, slow heart. Let us see what moving does!', 'Kalmado ang puso mo. Tingnan natin kapag gumalaw ka!'],
+      ['Fast already? Maybe you are excited!', 'Mabilis na agad? Baka excited ka!']
     ];
     return scene(function (el, api, L) {
       el.innerHTML = '<div class="bubble pz-b"><b class="who">Tala</b>' + L(tt(o)) + '</div><div class="pz-fig" id="pzfig"></div>' +

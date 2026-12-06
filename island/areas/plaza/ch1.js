@@ -6,11 +6,11 @@
     title: { en: 'The Quiet Plaza', fil: 'Ang Tahimik na Plasa' },
     scenes: [
       P.view({ who: 'Tala', lit: 0,
-        en: 'This is the plaza. Everyone used to play here. Now it is quiet.',
-        fil: 'Ito ang plasa. Dati, dito naglalaro ang lahat. Ngayon, tahimik na.' }),
+        en: 'This is the plaza. Nobody plays here now.',
+        fil: 'Ito ang plasa. Wala nang naglalaro dito.' }),
       S('Lolo Berto', P.art.lolo,
-        'I am Lolo Berto. I kept this whistle for the Island Games. Will you be our coach, {name}?',
-        'Ako si Lolo Berto. Itinago ko ang pitong ito para sa Palaro ng Isla. Ikaw ba ang magiging coach namin, {name}?'),
+        'I am Lolo Berto. Will you be our coach, {name}?',
+        'Ako si Lolo Berto. Ikaw ba ang coach namin, {name}?'),
       P.collect({ who: 'Lolo Berto',
         en: 'A coach checks the space first. Tap the things we must move away.',
         fil: 'Tinitingnan muna ng coach ang lugar. Pindutin ang mga dapat alisin.',
@@ -27,11 +27,11 @@
         ien: 'A small room is fine. You only need space for your open arms.',
         ifil: 'Ayos lang ang maliit na kuwarto. Sapat na ang lugar para sa nakaunat mong braso.',
         yes: ['A clear space is a safe space!', 'Ligtas ang lugar na walang nakaharang!'] }),
-      P.heart({ en: 'Put your hand on your chest. Feel your heart. Is it slow or fast?',
-        fil: 'Ilagay ang kamay sa dibdib. Damhin ang puso mo. Mabagal ba o mabilis?' }),
+      P.heart({ en: 'Put your hand on your chest. Is your heart slow or fast?',
+        fil: 'Ilagay ang kamay sa dibdib. Mabagal ba o mabilis ang puso mo?' }),
       Q({ id: 'march', a: 'march', sec: 10,
-        en: 'Tweet! Blow your pretend whistle. March in place and lift your knees high.',
-        fil: 'Priiit! Hipan ang kunwaring pito. Mag-martsa sa puwesto at itaas ang mga tuhod.',
+        en: 'Tweet! March in place. Lift your knees high.',
+        fil: 'Priiit! Mag-martsa sa puwesto. Itaas ang tuhod.',
         ien: 'This fits in a tiny space. March softly, like a quiet cat.',
         ifil: 'Kasya ito sa maliit na lugar. Mag-martsa nang marahan, parang tahimik na pusa.' }),
       Q({ id: 'circles', a: 'circles', reps: 5,
@@ -65,8 +65,8 @@
           ['I would get tired fast', 'Mabilis akong mapapagod', 'Good thinking! A warm-up wakes the body slowly.', 'Magaling! Dahan-dahang ginigising ng warm-up ang katawan.']
         ]),
       P.sa('Miko', 'wave', { as: 'miko' },
-        'I heard a whistle! I am Miko. Can I play tomorrow? I am not very good at games.',
-        'May narinig akong pito! Ako si Miko. Puwede ba akong sumali bukas? Hindi ako magaling sa laro.'),
+        'I am Miko. Can I play tomorrow?',
+        'Ako si Miko. Puwede ba akong sumali bukas?'),
       P.book({ lit: 1 })
     ]
   });
