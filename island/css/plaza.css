@@ -1,7 +1,7 @@
 /* Isla Liwanag - The Plaza. Old iPad Safari: no variables, no grid, no gap. */
 .pz-b { padding: 10px 14px 6px; margin: 8px auto 4px; }
 .pz-line { display: block; width: 100%; min-height: 60px; border: 0; background: none; padding: 6px 4px; font-size: 27px; line-height: 1.3; text-align: center; }
-.pz-line.left { text-align: left; font-size: 23px; min-height: 0; padding: 4px; }
+.pz-line.left { text-align: left; font-size: 21px; min-height: 0; padding: 2px 4px; }
 .pz-line:active { background: #eef7fc; border-radius: 12px; }
 .pz-ear { font-size: 16px; opacity: 0.55; }
 .pz-in { border-top: 3px dashed #cfdde6; margin-top: 4px; }
@@ -30,7 +30,7 @@
 .pz-item.good { background: #58c47a; color: #fff; }
 .pz-item.bad { background: #f1b8b8; }
 .pz-item.seen { background: #ffe9b8; }
-.pz-shelf { display: inline-block; min-width: 300px; min-height: 64px; margin: 6px auto; padding: 4px 14px; border: 4px dashed #8fb2c8; border-radius: 16px; background: #f4fbff; font-size: 40px; line-height: 1.3; }
+.pz-shelf { display: block; width: 340px; max-width: 90%; min-height: 64px; margin: 6px auto; padding: 4px 14px; border: 4px dashed #8fb2c8; border-radius: 16px; background: #f4fbff; font-size: 40px; line-height: 1.3; }
 .pz-shelf .pz-e { margin: 0 4px; }
 .pz-pads { padding: 4px; }
 .pz-pad { width: 130px; min-height: 96px; margin: 6px; padding: 8px 4px; font-size: 19px; background: #fff3cf; }
@@ -48,7 +48,7 @@
 .pz-cbtn { min-height: 60px; min-width: 140px; margin: 5px; padding: 10px 12px; font-size: 20px; background: #fff; border: 3px solid #cfdde6; }
 .pz-cbtn.on { background: #ffb629; border-color: #d99211; }
 .pz-pano { display: block; width: 92%; max-width: 560px; height: auto; margin: 10px auto 2px; }
-.pz-pano.small { max-width: 400px; margin-top: 6px; }
+.pz-pano.small { max-width: 300px; margin-top: 4px; }
 .pz-book { display: inline-block; width: 92%; max-width: 560px; margin: 6px auto 0; padding: 8px 14px; background: #fffbe8; border: 3px solid #e3cf8a; border-radius: 16px; text-align: left; }
 .pz-book .who { text-align: center; }
 .pz-rowb { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }

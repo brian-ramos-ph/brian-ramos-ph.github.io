@@ -435,11 +435,12 @@
           h += '<div class="feedback good">' + L(said) + '</div>' + nextBtn();
         }
         el.innerHTML = h;
-        play('pzfig', (inside && o.ia) || o.a || 'idle', m(o.cfg || {}, (inside && o.icfg) || {}), 230);
+        play('pzfig', (inside && o.ia) || o.a || 'idle', m(o.cfg || {}, (inside && o.icfg) || {}), inside ? 200 : 230);
       }
       function redraw() { draw(); }
       function finish(did) {
         var d = data(), b;
+        if (counter) { window.clearInterval(counter); counter = null; }
         log(o.id, did);
         if (did && o.best) {
           b = d.best[o.best] || 0;
@@ -496,7 +497,7 @@
      { who, en, fil, items: [{ e, en, fil, ok, r: [en, fil], g: gear flag }], wear: true (dress a skater) } */
   P.collect = function (o) {
     return scene(function (el, api, L) {
-      var items = Island.shuffle(o.items), found = 0, need = 0, i, flags = {}, got = '';
+      var items = Island.shuffle(o.items), found = 0, need = 0, i, flags = {}, got = '', hit = [];
       var h = '<div class="bubble pz-b"><b class="who">' + esc(o.who || 'Tala') + '</b>' + L(tt(o)) + '</div>';
       h += o.wear ? '<div class="pz-fig" id="pzfig"></div>' : '<div class="pz-shelf" id="pzshelf">&nbsp;</div>';
       h += '<div class="pz-items">';
@@ -507,10 +508,10 @@
       el.innerHTML = h + '</div><div class="feedback" id="pzfb"></div>' + nextBtn(true);
       if (o.wear) { play('pzfig', 'stance', m({ as: o.as, skates: 1 }, flags), 190); }
       api.on('item', function (b) {
-        var it = items[+b.getAttribute('data-i')], fb = byId('pzfb'), say = it.r ? t(pair(it.r)) : t(T.good);
-        if (it.hit) { return; }
+        var k = +b.getAttribute('data-i'), it = items[k], fb = byId('pzfb'), say = it.r ? t(pair(it.r)) : t(T.good);
+        if (hit[k]) { return; }
         if (it.ok) {
-          it.hit = 1; found++;
+          hit[k] = 1; found++;
           b.className = 'btn pz-item good';
           fb.className = 'feedback good';
           if (o.wear) { if (it.g) { flags[it.g] = 1; } play('pzfig', 'stance', m({ as: o.as, skates: 1 }, flags), 190); }
@@ -539,11 +540,11 @@
         h += '<button class="btn pz-item wide" data-act="try" data-i="' + i + '">' + (o.opts[i].e ? '<span class="pz-e">' + o.opts[i].e + '</span>' : '') + esc(t(o.opts[i])) + '</button>';
       }
       el.innerHTML = h + '</div><div class="feedback" id="pzfb"></div>' + nextBtn(true);
-      play('pzfig', o.a || 'idle', o.cfg, 200);
+      play('pzfig', o.a || 'idle', o.cfg, 190);
       var hit = [];
       api.on('try', function (b) {
         var k = +b.getAttribute('data-i'), op = o.opts[k], fb = byId('pzfb'), say = t(pair(op.r));
-        play('pzfig', op.a, m(o.cfg || {}, op.cfg || {}), 200);
+        play('pzfig', op.a, m(o.cfg || {}, op.cfg || {}), 190);
         b.className = 'btn pz-item wide ' + (op.ok ? 'good' : 'seen');
         fb.className = 'feedback' + (op.ok ? ' good' : '');
         fb.innerHTML = esc(say);
