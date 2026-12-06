@@ -9,13 +9,13 @@
 
   var LINES = [
     { c: '#2b6fdb', pts: [[40, 180], [600, 180]], way: [[60, 180], [190, 180], [320, 180], [450, 180], [580, 180]],
-      text: { en: 'A STRAIGHT line for the sea. Touch every star with your finger.', fil: 'TUWID na linya para sa dagat. Daanan ng daliri ang bawat bituin.' },
+      text: { en: 'A STRAIGHT line for the sea. Touch every dot.', fil: 'TUWID na linya para sa dagat. Hawakan ang bawat tuldok.' },
       win: { en: 'Yes! A straight line.', fil: 'Tama! Tuwid na linya.' } },
     { c: '#2b9bd6', pts: wave, way: pick(wave, 6),
-      text: { en: 'A WAVY line for the waves. Up and down, up and down.', fil: 'PAALON na linya para sa mga alon. Taas-baba, taas-baba.' },
+      text: { en: 'A WAVY line for the waves. Up and down!', fil: 'PAALON na linya para sa alon. Taas-baba!' },
       win: { en: 'Yes! A wavy line.', fil: 'Tama! Paalon na linya.' } },
     { c: '#3aa655', pts: [[50, 176], [130, 80], [210, 176], [290, 100], [370, 176]], way: [[60, 166], [130, 84], [200, 166], [290, 104], [362, 166]],
-      text: { en: 'A ZIGZAG line for the mountains. Sharp and pointy!', fil: 'SIGSAG na linya para sa mga bundok. Matulis!' },
+      text: { en: 'A ZIGZAG line for the mountains. Sharp and pointy!', fil: 'SIGSAG na linya para sa bundok. Matulis!' },
       win: { en: 'Yes! A zigzag line.', fil: 'Tama! Sigsag na linya.' } },
     { c: '#f58a1f', pts: sun, way: pick(sun, 4).slice(0, 6),
       text: { en: 'A CURVED line for the round sun. Go around!', fil: 'PAKURBANG linya para sa bilog na araw. Paikot!' },
@@ -97,7 +97,7 @@
       $('hpic').innerHTML = s + '</svg>';
       S.want = at < PARTS.length ? 'sh' + PARTS[at].s : 'snext';
     }
-    S.lay(el, { who: S.who.lola, text: { en: 'Shapes build pictures too. Which shape fits the shining part of the house?', fil: 'Bumubuo rin ng larawan ang mga hugis. Aling hugis ang kasya sa kumikinang na bahagi ng bahay?' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Build a house! Which shape fits the yellow part?', fil: 'Bumuo ng bahay! Aling hugis ang kasya sa dilaw na bahagi?' },
       body: '<div id="hpic"></div><div class="row">' + h + '</div>' });
     draw();
     api.on('shape', function (b) {
@@ -158,13 +158,13 @@
     id: 'lines',
     title: { en: 'Lines and Shapes', fil: 'Mga Linya at Hugis' },
     scenes: [
-      S.talk(S.who.lola, S.em(128211), { en: 'Every picture begins with a line. But my sketchbook lost all its lines!', fil: 'Nagsisimula sa linya ang bawat larawan. Pero nawala ang lahat ng linya sa sketchbook ko!' }),
+      S.talk(S.who.lola, S.em(128211), { en: 'Every picture begins with a line. But my sketchbook lost its lines!', fil: 'Nagsisimula sa linya ang bawat larawan. Pero nawala ang mga linya sa sketchbook ko!' }),
       trace(0), trace(1), trace(2), trace(3),
-      S.talk('Tala', S.em(127748), { en: 'Look! Four kinds of lines made a picture: straight, wavy, zigzag and curved.', fil: 'Tingnan mo! Apat na uri ng linya ang bumuo ng larawan: tuwid, paalon, sigsag at pakurba.' }),
+      S.talk('Tala', S.em(127748), { en: 'Look! Four kinds of lines made a picture.', fil: 'Tingnan mo! Apat na uri ng linya ang bumuo ng larawan.' }),
       house,
       fish,
       S.ask({ who: 'Tala', open: 1, art: S.em(128031),
-        text: { en: 'Imagine your fish could swim off the page. Where would it go first?', fil: 'Isipin mong kayang lumangoy ng isda mo palabas ng papel. Saan kaya ito unang pupunta?' },
+        text: { en: 'Imagine your fish could swim off the page. Where would it go first?', fil: 'Isipin mong lumangoy ang isda mo palabas ng papel. Saan ito unang pupunta?' },
         opts: [
           { l: { en: 'To the sea', fil: 'Sa dagat' }, r: { en: 'Splash! It would look for the real waves.', fil: 'Splash! Hahanapin nito ang totoong mga alon.' } },
           { l: { en: 'To the Fiesta', fil: 'Sa Pista' }, r: { en: 'Of course! It wants to see all the colors.', fil: 'Siyempre! Gusto nitong makita ang lahat ng kulay.' } },
@@ -174,9 +174,10 @@
         save: function (pad) { S.D().marks = pad.n; } }),
       S.talk(S.who.lola, S.art.lola, function () {
         return (S.D().marks || 0) > 10 ?
-          { en: 'So many lines! Your page is full of life. Wait... boom, boom! Who is drumming outside?', fil: 'Ang daming linya! Buhay na buhay ang pahina mo. Teka... bum, bum! Sino ang nagtatambol sa labas?' } :
-          { en: 'A calm, simple picture. I like the quiet space. Wait... boom, boom! Who is drumming outside?', fil: 'Payak at payapang larawan. Gusto ko ang tahimik na espasyo. Teka... bum, bum! Sino ang nagtatambol sa labas?' };
-      })
+          { en: 'So many lines! Your page is full of life.', fil: 'Ang daming linya! Buhay na buhay ang pahina mo.' } :
+          { en: 'A calm, simple picture. I like it!', fil: 'Payak at payapa ang larawan mo. Ang ganda!' };
+      }),
+      S.talk('Tala', S.em(128066), { en: 'Wait... boom, boom! Who is drumming outside?', fil: 'Teka... bum, bum! Sino ang nagtatambol sa labas?' })
     ]
   });
 }());

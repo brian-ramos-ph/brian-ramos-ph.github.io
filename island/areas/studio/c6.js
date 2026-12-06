@@ -65,7 +65,7 @@
       h += '<br>';
     }
     S.ink = 'r';
-    S.lay(el, { who: S.who.lola, text: { en: 'Finish the right side. Make it the mirror of the left side.', fil: 'Tapusin ang kanang panig. Gawin itong salamin ng kaliwang panig.' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Finish the right side. Make it match the left, like a mirror.', fil: 'Tapusin ang kanang panig. Gayahin ang kaliwa, parang salamin.' },
       body: '<div class="side">' + h + '</div><div class="sidepal">' + S.pal(['r', 'b']) + '</div></div>' });
     function want() {
       var rr, cc, t;
@@ -94,7 +94,7 @@
   var design = S.sc(function (el, api) {
     var cloth = '---------'.split(''), demo = [0, 4, 8, 2];
     S.ink = 'r';
-    S.lay(el, { who: S.who.lola, text: { en: 'A magic mirror loom! Tap a square and watch. Design your own cloth.', fil: 'Mahiwagang habihan na may salamin! Pindutin ang isang parisukat. Idisenyo ang sarili mong tela.' },
+    S.lay(el, { who: S.who.lola, text: { en: 'A magic mirror loom! Tap the squares to design your cloth.', fil: 'Mahiwagang habihan! Pindutin ang mga parisukat para idisenyo ang tela mo.' },
       body: '<div class="side"><div class="mgrid" id="cg"></div><div class="sidepal">' + S.pal(['r', 'o', 'y', 'g', 'b', 'v', 'w']) + '</div></div>' });
     function draw() {
       var r, c, k, n = 0, h = '';
@@ -125,28 +125,28 @@
     id: 'loom',
     title: { en: 'Lola\'s Loom', fil: 'Ang Habihan ni Lola' },
     scenes: [
-      S.talk(S.who.lola, S.art.lola, { en: 'This is my loom. I weave cloth on it, thread by thread. But I forgot my patterns!', fil: 'Ito ang habihan ko. Dito ako humahabi ng tela, sinulid sa sinulid. Pero nakalimutan ko ang mga pattern ko!' }),
+      S.talk(S.who.lola, S.art.lola, { en: 'This is my loom. I weave cloth here, but I forgot my patterns!', fil: 'Ito ang habihan ko. Dito ako humahabi, pero nakalimutan ko ang mga pattern ko!' }),
       weave('ry', 'ryb', 'Tala', { en: 'A pattern repeats again and again. Which thread comes next?', fil: 'Paulit-ulit ang pattern. Aling sinulid ang susunod?' }),
       weave('bbg', 'gby', S.who.lola, { en: 'A harder one. Look at it from the start.', fil: 'Mas mahirap ito. Tingnan mula sa simula.' }),
       weave('ryb', 'bgry', S.who.lola, { en: 'Three colors now! What comes next?', fil: 'Tatlong kulay naman! Ano ang susunod?' }),
       weave('DZZ', 'ZLD', S.who.lola, { en: 'Weavers use shapes too: diamonds, zigzags and stripes.', fil: 'Gumagamit din ng mga hugis ang manghahabi: diyamante, sigsag at guhit.' }),
       S.ask({ who: 'Tala', open: 1,
-        text: { en: 'Imagine a cloth with NO pattern. Every thread is a different color. How would it look?', fil: 'Isipin ang telang WALANG pattern. Iba-iba ang kulay ng bawat sinulid. Ano kaya ang itsura nito?' },
+        text: { en: 'Imagine a cloth where every thread is a different color. How would it look?', fil: 'Isipin ang telang iba-iba ang kulay ng bawat sinulid. Ano kaya ang itsura nito?' },
         opts: [
           { l: { en: 'Messy', fil: 'Magulo' }, r: { en: 'Maybe! A pattern helps our eyes rest.', fil: 'Siguro! Tinutulungan ng pattern na magpahinga ang mata natin.' } },
           { l: { en: 'Like confetti', fil: 'Parang confetti' }, r: { en: 'Fun! Sometimes artists like a wild mix.', fil: 'Masaya! Minsan gusto ng pintor ang halo-halo.' } },
           { l: { en: 'Like a rainbow', fil: 'Parang bahaghari' }, r: { en: 'A rainbow has an order too. Red, orange, yellow...', fil: 'May ayos din ang bahaghari. Pula, kahel, dilaw...' } }] }),
-      S.talk(S.who.lola, S.art.lola, { en: 'Here is a weaver\'s secret: the mirror. One side matches the other. That is symmetry.', fil: 'Heto ang lihim ng manghahabi: ang salamin. Magkatulad ang dalawang panig. Simetriya ang tawag doon.' }),
+      S.talk(S.who.lola, S.art.lola, { en: 'A weaver\'s secret: both sides match, like a mirror. That is symmetry.', fil: 'Lihim ng manghahabi: magkatulad ang dalawang panig, parang salamin. Simetriya iyon.' }),
       mirror,
       design,
       S.talk(S.who.lola, function () { var c = S.clothSvg(S.cloth(), 96); return '<span class="tiles">' + c + c + c + '</span>'; }, function () {
         var c = S.cloth(), seen = {}, n = 0, i;
         for (i = 0; i < 9; i++) { if (c.charAt(i) !== '-' && !seen[c.charAt(i)]) { seen[c.charAt(i)] = 1; n++; } }
         return n > 2 ?
-          { en: 'So many colors! A real fiesta cloth. I wove it again and again. Now it is a pattern!', fil: 'Ang daming kulay! Tunay na telang pampista. Hinabi ko ito nang paulit-ulit. Pattern na ito ngayon!' } :
-          { en: 'Simple and strong! I wove your design again and again. Now it is a pattern!', fil: 'Payak at matapang! Hinabi ko ang disenyo mo nang paulit-ulit. Pattern na ito ngayon!' };
+          { en: 'So many colors! I wove it again and again to make a pattern.', fil: 'Ang daming kulay! Hinabi ko ito nang paulit-ulit para maging pattern.' } :
+          { en: 'Simple and strong! I wove it again and again to make a pattern.', fil: 'Payak at matapang! Hinabi ko ito nang paulit-ulit para maging pattern.' };
       }),
-      S.talk(S.who.ami, S.art.ami, { en: 'Lola! Lola! The Fiesta is in two days. And nobody has anything to wear!', fil: 'Lola! Lola! Dalawang araw na lang, Pista na. At walang maisusuot ang kahit sino!' })
+      S.talk(S.who.ami, S.art.ami, { en: 'Lola! The Fiesta is in two days, and we have nothing to wear!', fil: 'Lola! Dalawang araw na lang, Pista na, at wala kaming maisusuot!' })
     ]
   });
 }());

@@ -1,4 +1,4 @@
-/* The Studio, chapter 11: The Empty Stage. Near and far (size and place), overlap, light and shadow, building a backdrop. */
+/* The Studio, chapter 11: The Empty Stage. Near and far (size and place), overlap, light and shadow, building a backdrop, stage lights. */
 (function () {
   var S = Island.studio, T = Island.t, E = Island.esc, $ = S.$;
   var ART = {
@@ -29,7 +29,7 @@
       }
     }
     if (tint) { s += '<rect width="320" height="200" fill="' + tint + '" opacity="0.4"/>'; }
-    if (act) { for (b = 0; b < 3; b++) { s += '<rect id="rg' + b + '" data-act="' + act + '" data-b="' + b + '" x="0" y="' + [0, 112, 152][b] + '" width="320" height="' + [112, 40, 48][b] + '" fill="#fff" opacity="0.01"/>'; } }
+    if (act) { for (b = 0; b < 3; b++) { s += '<rect id="rg' + b + '" data-act="' + act + '" data-b="' + b + '" x="0" y="' + [0, 112, 152][b] + '" width="320" height="' + [112, 40, 48][b] + '" fill="#fff" fill-opacity="0.01" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>'; } }
     return s + '</svg>';
   };
   function place(ev) { // which of the 10 places across the picture was touched
@@ -38,41 +38,43 @@
     return Math.max(0, Math.min(9, Math.round(((x - box.left) / box.width * 320 - 20) / 31)));
   }
 
-  // Two of the same thing, one small and high, one big and low. Tap the far one or the near one.
-  var PICK = [
-    { k: 'b', far: 1, t: { en: 'Tap the boat that is FAR away.', fil: 'Pindutin ang bangkang nasa MALAYO.' } },
-    { k: 't', far: 0, t: { en: 'Tap the tree that is NEAR.', fil: 'Pindutin ang punong nasa MALAPIT.' } },
-    { k: 'h', far: 1, t: { en: 'Tap the house that is FAR away.', fil: 'Pindutin ang bahay na nasa MALAYO.' } }
-  ];
-  var nearFar = S.sc(function (el, api) {
-    var r = 0, busy = false;
-    S.lay(el, { who: 'Tala', text: { en: 'Things far away look SMALL. Things near look BIG.', fil: 'Mukhang MALIIT ang mga bagay sa malayo. Mukhang MALAKI ang nasa malapit.' }, body: '<div id="job" class="gtxt"></div><div id="pic"></div>' });
+  // A toy: sail the boat farther or nearer and watch its size change.
+  var sail = S.sc(function (el, api) {
+    var lv = 2, goal = 0, busy = false;
+    var jobs = [
+      { t: { en: 'Sail the boat FAR away, to the little island.', fil: 'Palayuin ang bangka, papunta sa munting isla.' }, w: { en: 'So small! It is far away now.', fil: 'Ang liit na! Malayo na ito.' } },
+      { t: { en: 'Now bring the boat back NEAR, to the beach.', fil: 'Ibalik naman ang bangka sa MALAPIT, sa dalampasigan.' }, w: { en: 'Big again!', fil: 'Malaki na ulit!' } }
+    ];
+    S.lay(el, { who: 'Tala', text: { en: 'Far things look SMALL. Near things look BIG.', fil: 'Mukhang MALIIT ang nasa malayo. Mukhang MALAKI ang nasa malapit.' },
+      body: '<div id="job" class="gtxt"></div><div class="side"><span id="pic"></span><span class="sidepal">' +
+        '<button class="btn sopt" id="far" data-act="sail" data-d="-1">&#11014; ' + E(T({ en: 'Farther', fil: 'Palayo' })) + '</button><br>' +
+        '<button class="btn sopt" id="near" data-act="sail" data-d="1">&#11015; ' + E(T({ en: 'Nearer', fil: 'Palapit' })) + '</button></span></div>' });
     function draw() {
-      var p = PICK[r], flip = r % 2;
-      $('job').innerHTML = S.line(p.t);
-      $('pic').innerHTML = '<svg class="spic view" width="400" height="250" viewBox="0 0 320 200"><rect width="320" height="200" fill="#9fd8f5"/><rect y="90" width="320" height="110" fill="' + (p.k === 'b' ? '#4aa3d8' : '#7fc474') + '"/>' +
-        stamp(p.k, flip ? 230 : 90, 112, 0.45, ' id="rg1" data-act="obj" data-far="1"') + stamp(p.k, flip ? 90 : 230, 192, 1.5, ' id="rg0" data-act="obj" data-far="0"') + '</svg>';
-      S.want = 'rg' + p.far;
+      $('pic').innerHTML = '<svg class="spic view" width="400" height="250" viewBox="0 0 320 200"><rect width="320" height="200" fill="#9fd8f5"/><rect y="80" width="320" height="120" fill="#4aa3d8"/>' +
+        '<ellipse cx="250" cy="82" rx="26" ry="7" fill="#7fc474"/><path d="M0 186 Q160 168 320 186 V200 H0 Z" fill="#e6dcae"/>' + stamp('b', 70 + (4 - lv) * 38, 100 + lv * 22, 0.3 + lv * 0.32) + '</svg>';
+      if (goal < 2) { $('job').innerHTML = S.line(jobs[goal].t); S.want = goal === 0 ? 'far' : 'near'; }
     }
     draw();
-    api.on('obj', function (g) {
-      var far = +g.getAttribute('data-far');
-      if (busy || r >= PICK.length) { return; }
-      if (far !== PICK[r].far) { api.mistake(); S.note({ en: 'Look again. Far things look small and sit higher.', fil: 'Tingnan ulit. Maliit at mas mataas ang nasa malayo.' }); return; }
-      busy = true; S.want = null; S.tone(523, 0, 0.3, 0.35);
-      S.note(far ? { en: 'Yes! Small and high means far.', fil: 'Tama! Malayo ang maliit at mataas.' } : { en: 'Yes! Big and low means near.', fil: 'Tama! Malapit ang malaki at mababa.' });
-      S.later(function () {
-        r++; busy = false;
-        if (r >= PICK.length) { S.win({ en: 'You can see near and far in a flat picture!', fil: 'Nakikita mo ang malapit at malayo sa patag na larawan!' }); return; }
-        S.note(''); draw();
-      }, 1300);
+    api.on('sail', function (b) {
+      if (busy || goal > 1) { return; }
+      lv = Math.max(0, Math.min(4, lv + (+b.getAttribute('data-d'))));
+      S.tone(520 - lv * 60, 0, 0.25, 0.3);
+      draw();
+      if ((goal === 0 && lv === 0) || (goal === 1 && lv === 4)) {
+        busy = true; S.want = null; S.note(jobs[goal].w);
+        S.later(function () {
+          goal++; busy = false;
+          if (goal > 1) { S.win({ en: 'Small means far. Big means near!', fil: 'Malayo ang maliit. Malapit ang malaki!' }); return; }
+          S.note(''); draw();
+        }, 1400);
+      }
     });
   });
 
   var SIZES = [{ k: 'm', b: 0 }, { k: 't', b: 2 }, { k: 'h', b: 1 }, { k: 'b', b: 0 }, { k: 't', b: 1 }];
   var sizeUp = S.sc(function (el, api) {
     var at = 0, code = 'd';
-    S.lay(el, { who: S.who.lola, text: { en: 'Look at the size of each thing. Is it far, in the middle, or near? Tap its place.', fil: 'Tingnan ang laki ng bawat bagay. Malayo ba, gitna, o malapit? Pindutin ang lugar nito.' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Small things go far, big things go near. Tap the place for each one.', fil: 'Sa malayo ang maliit, sa malapit ang malaki. Pindutin ang lugar ng bawat isa.' },
       body: '<div class="side"><span class="figbox" id="nextup"></span><span id="pic"></span></div>' });
     function draw() {
       var it = SIZES[at];
@@ -98,53 +100,59 @@
     });
   });
 
-  var FRONT = [
-    ['<rect id="rg1" data-act="obj" data-f="0" x="90" y="50" width="110" height="110" fill="#2b6fdb" stroke="#234"/>', '<circle id="rg0" data-act="obj" data-f="1" cx="205" cy="120" r="58" fill="#e23b3b" stroke="#522"/>'],
-    ['<circle id="rg1" data-act="obj" data-f="0" cx="200" cy="100" r="60" fill="#ffd22e" stroke="#a80"/>', '<polygon id="rg0" data-act="obj" data-f="1" points="60,170 130,40 200,170" fill="#3aa655" stroke="#252"/>'],
-    [stamp('m', 190, 180, 2.6, ' id="rg1" data-act="obj" data-f="0"'), stamp('h', 130, 190, 1.7, ' id="rg0" data-act="obj" data-f="1"')]
-  ];
-  var overlap = S.sc(function (el, api) {
-    var r = 0, busy = false;
-    S.lay(el, { who: S.who.lola, text: { en: 'Near things can cover far things. Tap the one in FRONT.', fil: 'Natatakpan ng malapit ang malayo. Pindutin ang nasa HARAP.' }, body: '<div id="pic"></div>' });
-    function draw() { $('pic').innerHTML = '<svg class="spic view" width="400" height="250" viewBox="0 0 320 200"><rect width="320" height="200" fill="#fdf6e3"/>' + FRONT[r][0] + FRONT[r][1] + '</svg>'; S.want = 'rg0'; }
+  // Paint a picture from the back to the front: the nearer things cover the farther ones.
+  var LAYER = [{ k: 'm', x: 190, y: 176, sc: 2.7 }, { k: 'h', x: 140, y: 186, sc: 1.7 }, { k: 't', x: 86, y: 198, sc: 1.9 }];
+  var layers = S.sc(function (el, api) {
+    var at = 0, show = [2, 0, 1], i, h = '';
+    for (i = 0; i < 3; i++) { h += '<button class="stp pickst" id="ly' + show[i] + '" data-act="layer" data-i="' + show[i] + '"><svg width="46" height="46" viewBox="0 0 60 60">' + ART[LAYER[show[i]].k] + '</svg></button>'; }
+    S.lay(el, { who: S.who.lola, text: { en: 'Paint from back to front. Tap the FARTHEST thing first!', fil: 'Magpinta mula likod papunta sa harap. Unahin ang PINAKAMALAYO!' },
+      body: '<div class="side"><span id="pic"></span><span class="sidepal">' + h + '</span></div>' });
+    function draw() {
+      var k, g = '';
+      for (k = 0; k < at; k++) { g += stamp(LAYER[k].k, LAYER[k].x, LAYER[k].y, LAYER[k].sc); }
+      $('pic').innerHTML = '<svg class="spic view" width="400" height="250" viewBox="0 0 320 200"><rect width="320" height="200" fill="#9fd8f5"/><rect y="150" width="320" height="50" fill="#7fc474"/>' + g + '</svg>';
+      S.want = at < 3 ? 'ly' + at : 'snext';
+    }
     draw();
-    api.on('obj', function (g) {
-      if (busy || r >= FRONT.length) { return; }
-      if (g.getAttribute('data-f') !== '1') { api.mistake(); S.note({ en: 'That one is behind. Part of it is hidden.', fil: 'Nasa likod iyan. Natatakpan ang bahagi nito.' }); return; }
-      busy = true; S.want = null; S.tone(523, 0, 0.3, 0.35);
-      S.note({ en: 'Yes! We can see all of it, so it is in front.', fil: 'Tama! Kita natin ito nang buo, kaya nasa harap ito.' });
-      S.later(function () {
-        r++; busy = false;
-        if (r >= FRONT.length) { S.win({ en: 'The one in front hides part of the one behind.', fil: 'Tinatakpan ng nasa harap ang bahagi ng nasa likod.' }); return; }
-        S.note(''); draw();
-      }, 1300);
+    api.on('layer', function (b) {
+      var k = +b.getAttribute('data-i');
+      if (at > 2 || k < at) { return; }
+      if (k !== at) { api.mistake(); S.note({ en: 'Not yet. Which one is farthest away?', fil: 'Hindi pa. Alin ang pinakamalayo?' }); return; }
+      b.disabled = true; at++;
+      S.tone(300 + at * 90, 0, 0.3, 0.35); S.note('');
+      draw();
+      if (at > 2) { S.win({ en: 'Near things cover far things!', fil: 'Tinatakpan ng malapit ang malayo!' }); }
     });
   });
 
-  var shadow = S.sc(function (el, api) {
-    var suns = [0, 1, 0], r = 0, busy = false;
-    S.lay(el, { who: 'Tala', text: { en: 'Light makes shadows. Look at the sun. Tap where the tree\'s shadow falls.', fil: 'Lumilikha ng anino ang liwanag. Tingnan ang araw. Pindutin kung saan babagsak ang anino ng puno.' }, body: '<div id="pic"></div>' });
-    function draw(done) {
-      var right = suns[r], i, s = '<svg class="spic view" width="400" height="250" viewBox="0 0 320 200"><rect width="320" height="200" fill="#9fd8f5"/><rect y="130" width="320" height="70" fill="#9ccf95"/>' + stamp('s', right ? 280 : 40, 70, 1);
-      for (i = 0; i < 2; i++) { // i = 0 is the left side of the tree, 1 the right side
-        s += '<ellipse id="rg' + i + '" data-act="side" data-i="' + i + '" cx="' + (i ? 222 : 98) + '" cy="168" rx="52" ry="14" fill="' + ((done && i !== right) ? '#3d5a3a' : '#fff') + '" ' +
-          ((done && i !== right) ? 'opacity="0.75"' : 'opacity="0.5" stroke="#667" stroke-dasharray="6 5"') + '/>';
-      }
-      $('pic').innerHTML = s + stamp('t', 160, 172, 1.8) + '</svg>';
-      S.want = 'rg' + (right ? 0 : 1);
+  // Move the sun so the tree's shadow falls on the hot carabao.
+  var shade = S.sc(function (el, api) {
+    var spots = [1, 0, 1], r = 0, sun = 1, busy = false;
+    S.lay(el, { who: 'Tala', text: { en: 'The carabao is hot! Move the sun so the tree\'s shadow covers it.', fil: 'Naiinitan ang kalabaw! Ilipat ang araw para matakpan ito ng anino ng puno.' },
+      body: '<div class="side"><span id="pic"></span><span class="sidepal">' +
+        '<button class="btn sopt" id="sun0" data-act="sun" data-s="0">&#9664; &#127774;</button><button class="btn sopt" id="sun1" data-act="sun" data-s="1">&#127774; &#9654;</button></span></div>' });
+    function draw() {
+      var sh = sun ? 0 : 1; // the shadow falls on the side away from the sun
+      $('pic').innerHTML = '<svg class="spic view" width="400" height="250" viewBox="0 0 320 200"><rect width="320" height="200" fill="#9fd8f5"/><rect y="130" width="320" height="70" fill="#9ccf95"/>' +
+        stamp('s', sun ? 280 : 40, 70, 1) + '<ellipse cx="' + (sh ? 232 : 88) + '" cy="170" rx="62" ry="15" fill="#3d5a3a" opacity="0.7"/>' + stamp('t', 160, 172, 1.8) +
+        (r < spots.length ? '<text x="' + (spots[r] ? 232 : 88) + '" y="178" font-size="34" text-anchor="middle">&#128003;</text>' : '') + '</svg>';
+      if (r < spots.length) { S.want = 'sun' + (1 - spots[r]); }
     }
     draw();
-    api.on('side', function (g) {
-      var i = +g.getAttribute('data-i');
-      if (busy || r >= suns.length) { return; }
-      if (i === suns[r]) { api.mistake(); S.note({ en: 'That side is bright. The shadow hides on the other side.', fil: 'Maliwanag sa panig na iyan. Nasa kabilang panig ang anino.' }); return; }
-      busy = true; draw(true); S.want = null; S.tone(262, 0, 0.4, 0.35);
-      S.note({ en: 'Yes! The tree blocks the light.', fil: 'Tama! Hinaharangan ng puno ang liwanag.' });
-      S.later(function () {
-        r++; busy = false;
-        if (r >= suns.length) { S.win({ en: 'A shadow always falls away from the light.', fil: 'Laging palayo sa liwanag ang bagsak ng anino.' }); return; }
-        S.note(''); draw();
-      }, 1400);
+    api.on('sun', function (b) {
+      if (busy || r >= spots.length) { return; }
+      sun = +b.getAttribute('data-s');
+      S.tone(sun ? 440 : 330, 0, 0.25, 0.3);
+      draw();
+      if (sun !== spots[r]) {
+        busy = true; S.want = null;
+        S.note({ en: 'Ahh, cool shade!', fil: 'Hay, ang presko sa lilim!' });
+        S.later(function () {
+          r++; busy = false;
+          if (r >= spots.length) { draw(); S.win({ en: 'A shadow always falls away from the light.', fil: 'Laging palayo sa liwanag ang anino.' }); return; }
+          S.note({ en: 'The carabao moved! Shade it again.', fil: 'Lumipat ang kalabaw! Liliman ulit.' }); draw();
+        }, 1500);
+      }
     });
   });
 
@@ -153,7 +161,7 @@
     for (i = 0; i < kinds.length; i++) {
       h += '<button class="stp pickst" id="pk' + kinds[i] + '" data-act="kind" data-k="' + kinds[i] + '"><svg width="46" height="46" viewBox="0 0 60 60">' + ART[kinds[i]] + '</svg></button>';
     }
-    S.lay(el, { who: S.who.lola, text: { en: 'Build the backdrop! Pick a thing. Then tap far, middle or near.', fil: 'Buuin ang backdrop! Pumili ng bagay. Tapos pindutin ang malayo, gitna o malapit.' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Build the backdrop! Pick a thing, then tap where it goes.', fil: 'Buuin ang backdrop! Pumili ng bagay, tapos pindutin kung saan ito ilalagay.' },
       body: '<div class="side"><span id="pic"></span><span class="sidepal">' + h + '<br><button class="btn sbtn" data-act="sky">&#127749; ' + E(T({ en: 'Sky', fil: 'Langit' })) + '</button>' +
         '<button class="btn sbtn" data-act="undo">&#9100;</button></span></div>' });
     function code() { return sky + items.join(''); }
@@ -181,27 +189,42 @@
   var MOODS = [
     { ok: 0, t: { en: 'Scene: a happy morning.', fil: 'Eksena: masayang umaga.' } },
     { ok: 2, t: { en: 'Scene: a scary storm.', fil: 'Eksena: nakakatakot na bagyo.' } },
-    { ok: 1, t: { en: 'Scene: a calm, sleepy night.', fil: 'Eksena: payapa at nakakaantok na gabi.' } }
+    { ok: 1, t: { en: 'Scene: a calm, sleepy night.', fil: 'Eksena: payapang gabi.' } }
+  ];
+  var FEELS = [
+    { en: 'Yellow light feels warm and happy.', fil: 'Mainit at masaya ang dilaw na ilaw.' },
+    { en: 'Blue light feels cool and calm.', fil: 'Malamig at payapa ang asul na ilaw.' },
+    { en: 'Dark light feels spooky!', fil: 'Nakakatakot ang madilim na ilaw!' }
   ];
   S.LIGHTS = LIGHTS;
+  // Try the lights on her own backdrop. Every choice is welcome: the director decides.
   var lights = S.sc(function (el, api) {
-    var r = 0, busy = false, i, h = '';
-    for (i = 0; i < 3; i++) { h += '<button class="btn sopt" id="lt' + i + '" data-act="light" data-i="' + i + '"><i class="mini big" style="background:' + LIGHTS[i].c + '"></i> ' + E(T(LIGHTS[i].n)) + '</button>'; }
-    S.lay(el, { who: S.who.ami, text: { en: 'Stage lights change the mood. Which light fits each scene?', fil: 'Binabago ng ilaw ang damdamin sa entablado. Aling ilaw ang bagay sa bawat eksena?' },
-      body: '<div id="job" class="gtxt"></div><div class="side"><span id="pic"></span><span class="sidepal">' + h + '</span></div>' });
-    function draw(tint) { $('pic').innerHTML = S.drop(S.dropCode(), 290, null, tint); if (r < MOODS.length) { $('job').innerHTML = S.line(MOODS[r].t); S.want = 'lt' + MOODS[r].ok; } }
+    var r = 0, cur = -1, busy = false, i, h = '';
+    for (i = 0; i < 3; i++) { h += '<button class="sdot" id="lt' + i + '" data-act="light" data-i="' + i + '" style="background:' + LIGHTS[i].c + '"></button>'; }
+    S.lay(el, { who: S.who.ami, text: { en: 'Lights change the mood. Pick a light for each scene!', fil: 'Binabago ng ilaw ang damdamin. Pumili ng ilaw sa bawat eksena!' },
+      body: '<div id="job" class="gtxt"></div><div class="side"><span id="pic"></span><span class="sidepal">' + h +
+        '<br><button class="btn sopt" id="use" data-act="use" disabled>&#10004; ' + E(T({ en: 'This light!', fil: 'Itong ilaw!' })) + '</button></span></div>' });
+    function draw() {
+      $('pic').innerHTML = S.drop(S.dropCode(), 290, null, cur < 0 ? null : LIGHTS[cur].c);
+      for (i = 0; i < 3; i++) { $('lt' + i).className = 'sdot' + (i === cur ? ' on' : ''); }
+      $('use').disabled = cur < 0;
+      if (r < MOODS.length) { $('job').innerHTML = S.line(MOODS[r].t); S.want = cur < 0 ? 'lt' + MOODS[r].ok : 'use'; }
+    }
     draw();
     api.on('light', function (b) {
-      var k = +b.getAttribute('data-i');
       if (busy || r >= MOODS.length) { return; }
-      draw(LIGHTS[k].c);
-      S.tone(262 + k * 100, 0, 0.4, 0.3);
-      if (k !== MOODS[r].ok) { S.note({ en: 'Hmm. Does it feel right? Try another light.', fil: 'Hmm. Bagay ba ito? Subukan ang ibang ilaw.' }); return; }
+      cur = +b.getAttribute('data-i');
+      S.tone(262 + cur * 100, 0, 0.4, 0.3);
+      S.note(FEELS[cur]);
+      draw();
+    });
+    api.on('use', function () {
+      if (busy || cur < 0 || r >= MOODS.length) { return; }
       busy = true; S.want = null;
-      S.note({ en: 'Yes! The light sets the mood.', fil: 'Tama! Ilaw ang nagtatakda ng damdamin.' });
+      S.note(cur === MOODS[r].ok ? { en: 'Just right for this scene!', fil: 'Tamang-tama sa eksenang ito!' } : { en: 'A surprising choice! The director decides.', fil: 'Nakakagulat na pili! Ang direktor ang bahala.' });
       S.later(function () {
-        r++; busy = false;
-        if (r >= MOODS.length) { S.win({ en: 'Warm light feels happy. Cool light feels calm. Dark light feels scary.', fil: 'Masaya ang mainit na ilaw. Payapa ang malamig. Nakakatakot ang madilim.' }); return; }
+        r++; busy = false; cur = -1;
+        if (r >= MOODS.length) { S.win({ en: 'Light sets the mood of every scene.', fil: 'Ilaw ang nagtatakda ng damdamin ng bawat eksena.' }); return; }
         S.note(''); draw();
       }, 1600);
     });
@@ -211,17 +234,17 @@
     id: 'stage',
     title: { en: 'The Empty Stage', fil: 'Ang Blangkong Entablado' },
     scenes: [
-      S.talk(S.who.lola, S.em(127917), { en: 'This is our stage. Behind the actors hangs a big painting called a BACKDROP. It shows where the story happens.', fil: 'Ito ang entablado natin. Sa likod ng mga aktor, may malaking larawan na tinatawag na BACKDROP. Ipinapakita nito kung saan nangyayari ang kuwento.' }),
-      nearFar,
+      S.talk(S.who.lola, S.em(127917), { en: 'This is our stage. It needs a big painting behind it, called a BACKDROP.', fil: 'Ito ang entablado natin. Kailangan nito ng malaking larawan sa likod, ang BACKDROP.' }),
+      sail,
       sizeUp,
       S.ask({ who: 'Tala', open: 1, art: S.em(128003),
-        text: { en: 'Imagine a carabao far away looked BIGGER than the house beside you. What would you think?', fil: 'Isipin mong mas MALAKI ang kalabaw sa malayo kaysa sa bahay sa tabi mo. Ano ang iisipin mo?' },
+        text: { en: 'Imagine a carabao far away looked BIGGER than your house. What would you think?', fil: 'Isipin mong mas MALAKI pa sa bahay mo ang kalabaw sa malayo. Ano ang iisipin mo?' },
         opts: [
           { l: { en: 'It is a giant!', fil: 'Higante iyon!' }, r: { en: 'Run! Size tells us how far away things are.', fil: 'Takbo! Sinasabi ng laki kung gaano kalayo ang bagay.' } },
           { l: { en: 'It is a dream', fil: 'Panaginip iyon' }, r: { en: 'In dreams and in art, anything can happen.', fil: 'Sa panaginip at sa sining, puwede ang kahit ano.' } },
           { l: { en: 'The house is tiny', fil: 'Maliit ang bahay' }, r: { en: 'Maybe it is a house for ants!', fil: 'Baka bahay iyon ng mga langgam!' } }] }),
-      overlap,
-      shadow,
+      layers,
+      shade,
       build,
       S.talk(S.who.lola, function () { return S.drop(S.dropCode(), 260); }, function () {
         return S.dropCode().length > 16 ?
@@ -231,7 +254,7 @@
       lights,
       S.free({ who: S.who.lola, keys: ['k', 'r', 'o', 'y', 'g', 'b', 'v'], ink: 'r',
         text: { en: 'Every artist signs their work. Draw your own special mark!', fil: 'Pumipirma ang bawat pintor sa gawa niya. Iguhit ang sarili mong tatak!' } }),
-      S.talk(S.who.ami, S.art.ami, { en: 'The stage looks real! But the actors still wear plain clothes. To the costume trunk!', fil: 'Parang totoo na ang entablado! Pero payak pa ang suot ng mga aktor. Tara sa baul ng kasuotan!' })
+      S.talk(S.who.ami, S.art.ami, { en: 'The stage looks real! Now the actors need costumes.', fil: 'Parang totoo na ang entablado! Kasuotan naman ang kailangan ng mga aktor.' })
     ]
   });
 }());

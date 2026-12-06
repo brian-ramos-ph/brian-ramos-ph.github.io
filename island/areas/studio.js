@@ -116,7 +116,21 @@
       api.on('say', function (b) { S.speak(b.getAttribute('data-t')); });
       api.on('next', function () { api.done(); });
       render(el, api);
+      S.pulse(el);
     } };
+  };
+  S.pulse = function (el) {
+    var w = S.want, first, act, list, i, n = 0;
+    if (!w || w === 'snext') { return; }
+    if (w === 'pad' || w === 'sky' || w.charAt(0) === '@') { first = $(w === 'sky' ? 'sky' : 'pad'); if (first) { first.className += ' tapme'; } return; }
+    first = $(w);
+    act = first && first.getAttribute('data-act');
+    if (!act) { return; }
+    list = el.querySelectorAll('[data-act="' + act + '"]');
+    for (i = 0; i < list.length && n < 12; i++) {
+      if (list[i].tagName.toLowerCase() === 'button') { list[i].className += ' tapme'; n++; }
+      else if (list[i].setAttribute) { list[i].setAttribute('class', ((list[i].getAttribute('class') || '') + ' tapme').replace(/^ /, '')); n++; }
+    }
   };
   S.later = function (fn, ms) {
     var k = tok;

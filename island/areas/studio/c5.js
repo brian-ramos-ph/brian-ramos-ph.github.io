@@ -60,7 +60,7 @@
 
   var sort = S.sc(function (el, api) {
     var list = ['r', 'b', 'y', 'v', 'o', 'g'], at = 0;
-    S.lay(el, { who: S.who.lola, text: { en: 'Is this color WARM like fire, or COOL like water? Send it home.', fil: 'MAINIT ba ang kulay na ito gaya ng apoy, o MALAMIG gaya ng tubig? Iuwi mo ito.' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Warm or cool? Send each color home.', fil: 'Mainit o malamig? Iuwi ang bawat kulay.' },
       body: '<div class="row"><button class="btn sopt home" id="hw" data-act="home" data-v="w">&#128293;<br>' + E(T({ en: 'Warm', fil: 'Mainit' })) + '<br><span id="pw"></span></button>' +
         '<span class="blob" id="blob"></span>' +
         '<button class="btn sopt home" id="hc" data-act="home" data-v="c">&#128167;<br>' + E(T({ en: 'Cool', fil: 'Malamig' })) + '<br><span id="pc"></span></button></div>' });
@@ -139,7 +139,7 @@
       $('mc' + at).style.borderColor = S.hex(S.ink);
       $('mc' + at).style.borderWidth = '14px';
       at++; S.want = 'inkb';
-      if (at > 2) { S.win({ en: 'A color story! Warm colors feel busy. Cool colors feel calm.', fil: 'Isang kuwentong kulay! Masigla ang mainit na kulay. Payapa ang malamig na kulay.' }); at = 3; }
+      if (at > 2) { S.win({ en: 'Warm colors feel busy. Cool colors feel calm.', fil: 'Masigla ang mainit na kulay. Payapa ang malamig na kulay.' }); at = 3; }
       mark();
     });
   });
@@ -149,15 +149,17 @@
     title: { en: 'Warm and Cool', fil: 'Mainit at Malamig' },
     scenes: [
       S.talk('Tala', '<span class="gray">' + S.em(127749) + '</span>', { en: 'The sky forgot its colors. Day and night look the same!', fil: 'Nakalimutan ng langit ang mga kulay nito. Magkamukha ang araw at gabi!' }),
-      S.talk(S.who.lola, '<span class="sdot" style="display:inline-block;background:#e23b3b"></span><span class="sdot" style="display:inline-block;background:#f58a1f"></span><span class="sdot" style="display:inline-block;background:#ffd22e"></span> &nbsp; <span class="sdot" style="display:inline-block;background:#2b6fdb"></span><span class="sdot" style="display:inline-block;background:#3aa655"></span><span class="sdot" style="display:inline-block;background:#8a4fc9"></span>',
-        { en: 'Red, orange and yellow are WARM colors, like fire. Blue, green and violet are COOL colors, like water.', fil: 'MAINIT na kulay ang pula, kahel at dilaw, gaya ng apoy. MALAMIG na kulay ang asul, berde at lila, gaya ng tubig.' }),
+      S.talk(S.who.lola, '<span class="sdot" style="display:inline-block;background:#e23b3b"></span><span class="sdot" style="display:inline-block;background:#f58a1f"></span><span class="sdot" style="display:inline-block;background:#ffd22e"></span>',
+        { en: 'Red, orange and yellow are WARM colors, like fire.', fil: 'MAINIT na kulay ang pula, kahel at dilaw, gaya ng apoy.' }),
+      S.talk(S.who.lola, '<span class="sdot" style="display:inline-block;background:#2b6fdb"></span><span class="sdot" style="display:inline-block;background:#3aa655"></span><span class="sdot" style="display:inline-block;background:#8a4fc9"></span>',
+        { en: 'Blue, green and violet are COOL colors, like water.', fil: 'MALAMIG na kulay ang asul, berde at lila, gaya ng tubig.' }),
       sort,
-      paint('day', 0, { en: 'Paint a HOT sunny afternoon. Tap a color, then tap a part of the picture.', fil: 'Pintahan ang MAINIT na hapon. Pumili ng kulay, tapos pindutin ang bahagi ng larawan.' }),
-      seen('day', 0, { en: 'Phew! Your afternoon feels HOT. I want an ice candy!', fil: 'Hay! Ang INIT ng hapon mo. Gusto ko ng ice candy!' },
+      paint('day', 0, { en: 'Paint a HOT afternoon. Tap a color, then tap the picture.', fil: 'Pintahan ang MAINIT na hapon. Pumili ng kulay, tapos pindutin ang larawan.' }),
+      seen('day', 0, { en: 'Your afternoon feels HOT! I want an ice candy.', fil: 'Ang INIT ng hapon mo! Gusto ko ng ice candy.' },
         { en: 'Ooh, your afternoon feels cool and breezy. I like your idea!', fil: 'Uy, malamig at mahangin ang hapon mo. Gusto ko ang naisip mo!' }),
       paint('night', 1, { en: 'Now paint a quiet, COOL night.', fil: 'Ngayon, pintahan ang tahimik at MALAMIG na gabi.' }),
       seen('night', 1, { en: 'Wow, a warm, glowing night! It looks like a bonfire party.', fil: 'Wow, mainit at maliwanag na gabi! Parang may siga at kasiyahan.' },
-        { en: 'Shh. Your night is calm and cool. Even the waves are sleepy.', fil: 'Shh. Payapa at malamig ang gabi mo. Inaantok pati ang mga alon.' }),
+        { en: 'Your night is calm and cool. Even the waves are sleepy.', fil: 'Payapa at malamig ang gabi mo. Inaantok pati ang mga alon.' }),
       tint,
       mood,
       S.ask({ who: 'Tala', open: 1,
@@ -166,7 +168,7 @@
           { l: { en: 'Strange', fil: 'Kakaiba' }, r: { en: 'Very strange! But an artist may paint it that way.', fil: 'Kakaibang-kakaiba! Pero puwede itong ipinta ng pintor.' } },
           { l: { en: 'Funny', fil: 'Nakakatawa' }, r: { en: 'A blue sun! Maybe its sunshine is cold.', fil: 'Asul na araw! Baka malamig ang sikat nito.' } },
           { l: { en: 'Like a dream', fil: 'Parang panaginip' }, r: { en: 'Yes. In art, you choose the colors.', fil: 'Oo. Sa sining, ikaw ang pumipili ng kulay.' } }] }),
-      S.talk('Tala', S.em(127749), { en: 'The sky has its colors back! The villagers look up. Then they look at their gray clothes. Oh no!', fil: 'Bumalik na ang kulay ng langit! Tumingala ang mga tao. Tapos tiningnan nila ang kulay-abo nilang damit. Naku!' })
+      S.talk('Tala', S.em(127749), { en: 'The sky has its colors back! But our clothes are still gray.', fil: 'May kulay na ulit ang langit! Pero kulay-abo pa rin ang mga damit natin.' })
     ]
   });
 }());

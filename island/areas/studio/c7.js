@@ -139,10 +139,10 @@
     id: 'dress',
     title: { en: 'Clothes for the Fiesta', fil: 'Damit para sa Pista' },
     scenes: [
-      S.talk(S.who.ami, S.art.ami, { en: 'I am Amihan. I love to skate! But all our clothes turned gray. Can you design new ones?', fil: 'Ako si Amihan. Mahilig akong mag-skate! Pero naging kulay-abo ang lahat ng damit namin. Puwede ka bang magdisenyo ng bago?' }),
-      S.talk(S.who.lola, S.art.lola, { en: 'Good clothes fit the day. First ask: What is the weather? Where are you going?', fil: 'Bagay sa araw ang magandang damit. Itanong muna: Ano ang panahon? Saan ka pupunta?' }),
+      S.talk(S.who.ami, S.art.ami, { en: 'I am Amihan. Can you design new clothes for us?', fil: 'Ako si Amihan. Puwede mo ba kaming igawa ng bagong damit?' }),
+      S.talk(S.who.lola, S.art.lola, { en: 'Good clothes fit the weather and the place you are going.', fil: 'Bagay ang magandang damit sa panahon at sa pupuntahan mo.' }),
       fit({ art: S.em(9748) + S.em(128102),
-        text: { en: 'It is raining! Kuya Bino must carry his drum. What should he wear? Find three things.', fil: 'Umuulan! Bubuhatin ni Kuya Bino ang tambol niya. Ano ang dapat niyang isuot? Humanap ng tatlo.' },
+        text: { en: 'It is raining on Kuya Bino! Find three things to keep him dry.', fil: 'Inuulan si Kuya Bino! Humanap ng tatlong bagay para hindi siya mabasa.' },
         win: { en: 'Dry from head to toe! Clothes can protect us.', fil: 'Tuyo mula ulo hanggang paa! Pinoprotektahan tayo ng damit.' },
         items: [
           { i: ico(127746), l: { en: 'umbrella', fil: 'payong' }, ok: 1 },
@@ -151,8 +151,8 @@
           { i: ico(128081), l: { en: 'crown', fil: 'korona' }, r: { en: 'A crown will not keep him dry!', fil: 'Hindi siya matutuyo sa korona!' } },
           { i: ico(128098), l: { en: 'boots', fil: 'bota' }, ok: 1 }] }),
       fit({ art: S.em(127774) + S.em(128117),
-        text: { en: 'The sun is very hot. Lola is walking to the market. Find three things for her.', fil: 'Napakainit ng araw. Maglalakad si Lola papunta sa palengke. Humanap ng tatlo para sa kanya.' },
-        win: { en: 'Cool and comfy! Thin, light clothes are best on hot days.', fil: 'Presko at komportable! Manipis at magaan na damit ang bagay sa mainit na araw.' },
+        text: { en: 'Lola is walking in the hot sun. Find three things to keep her cool.', fil: 'Naglalakad si Lola sa mainit na araw. Humanap ng tatlong bagay para presko siya.' },
+        win: { en: 'Cool and comfy! Thin clothes are best on hot days.', fil: 'Presko at komportable! Manipis na damit ang bagay sa mainit na araw.' },
         items: [
           { i: coat('#8a5a2b'), l: { en: 'thick jacket', fil: 'makapal na dyaket' }, r: { en: 'A thick jacket? Too hot!', fil: 'Makapal na dyaket? Ang init niyan!' } },
           { i: ico(128082), l: { en: 'sun hat', fil: 'sombrero' }, ok: 1 },
@@ -160,15 +160,15 @@
           { i: ico(128098), l: { en: 'boots', fil: 'bota' }, r: { en: 'Boots on a hot day? Hot feet!', fil: 'Bota sa mainit na araw? Iinit ang paa!' } },
           { i: ico(128097), l: { en: 'sandals', fil: 'sandalyas' }, ok: 1 }] }),
       fit({ art: S.art.ami,
-        text: { en: 'Amihan is going skating. What should she wear? Find three things.', fil: 'Mag-i-skate si Amihan. Ano ang dapat niyang isuot? Humanap ng tatlo.' },
-        win: { en: 'Safe and ready to roll! Sports clothes let us move.', fil: 'Ligtas at handa nang gumulong! Nakakagalaw tayo nang malaya sa damit pang-isports.' },
+        text: { en: 'Amihan is going skating. Find three things for her.', fil: 'Mag-i-skate si Amihan. Humanap ng tatlong bagay para sa kanya.' },
+        win: { en: 'Safe and ready to roll! Sports clothes let us move.', fil: 'Ligtas at handa na! Malaya tayong makagalaw sa damit pang-isports.' },
         items: [
           { i: ico(128095), l: { en: 'rubber shoes', fil: 'rubber shoes' }, ok: 1 },
           { i: ico(128096), l: { en: 'high heels', fil: 'sapatos na may takong' }, r: { en: 'High heels on a skateboard? Wobbly!', fil: 'Takong sa skateboard? Gegewang siya!' } },
           { i: svgIco('<path d="M5 26 Q5 6 20 6 Q35 6 35 26 Z" fill="#e23b3b" stroke="#555"/><rect x="3" y="25" width="34" height="5" rx="2" fill="#555"/>'), l: { en: 'helmet', fil: 'helmet' }, ok: 1 },
           { i: ico(128087), l: { en: 'long gown', fil: 'mahabang gown' }, r: { en: 'A long gown will catch in the wheels!', fil: 'Sasabit sa gulong ang mahabang gown!' } },
           { i: ico(128085), l: { en: 'T-shirt', fil: 'kamiseta' }, ok: 1 }] }),
-      S.talk(S.who.lola, function () { return S.clothSvg(S.cloth(), 110); }, { en: 'For the Fiesta, clothes can be fancy! You choose the shape, the color and the pattern.', fil: 'Sa Pista, puwedeng magara ang damit! Ikaw ang pipili ng hugis, kulay at pattern.' }),
+      S.talk(S.who.lola, function () { return S.clothSvg(S.cloth(), 110); }, { en: 'Fiesta clothes can be fancy! You choose the shape, color and pattern.', fil: 'Puwedeng magara ang damit sa Pista! Ikaw ang pipili ng hugis, kulay at pattern.' }),
       dress('a', S.who.ami, { en: 'Design my Fiesta outfit! Tap the buttons to change it.', fil: 'Idisenyo ang damit ko sa Pista! Pindutin ang mga buton para baguhin ito.' }),
       S.talk(S.who.ami, function () { return S.fig('a', S.outfit('a'), 120); }, function () {
         var o = S.outfit('a'), c = o.charAt(1), s = +o.charAt(0), p = +o.charAt(2);
@@ -183,7 +183,7 @@
           { l: { en: 'A bit boring', fil: 'Medyo nakakabagot' }, r: { en: 'Maybe! Different clothes show who we are.', fil: 'Siguro! Ipinapakita ng iba-ibang damit kung sino tayo.' } },
           { l: { en: 'I could not find my friends', fil: 'Hindi ko mahanap ang mga kaibigan ko' }, r: { en: 'Ha ha! Everyone would look the same.', fil: 'Ha ha! Magkakamukha ang lahat.' } }] }),
       S.talk('Tala', function () { return S.fig('a', S.outfit('a'), 96) + S.fig('me', S.outfit('me'), 96) + S.fig('b', S.outfit('b'), 96); },
-        { en: 'Look at you three! Shape, color and pattern. Tomorrow is the Fiesta of Colors!', fil: 'Tingnan ninyo ang inyong tatlo! Hugis, kulay at pattern. Bukas na ang Pista ng mga Kulay!' })
+        { en: 'Look at you three! Tomorrow is the Fiesta of Colors!', fil: 'Ang gaganda ninyong tatlo! Bukas na ang Pista ng mga Kulay!' })
     ]
   });
 }());

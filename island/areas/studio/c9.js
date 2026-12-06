@@ -43,7 +43,7 @@
   function has(list, v) { return list[0] === v || list[1] === v; }
   var faces = S.sc(function (el, api) {
     var b = 0, m = 3, at = 0, busy = false;
-    S.lay(el, { who: S.who.lola, text: { en: 'A face shows a feeling with lines. Change the eyebrows and the mouth.', fil: 'Ipinapakita ng mukha ang damdamin gamit ang mga linya. Baguhin ang kilay at bibig.' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Lines can show feelings. Change the eyebrows and the mouth!', fil: 'Kayang ipakita ng linya ang damdamin. Palitan ang kilay at bibig!' },
       body: '<div id="job" class="gtxt"></div><div class="dz"><span id="fc"></span><span class="dzc">' +
         '<button class="btn sopt" id="cyB" data-act="fc" data-f="b">' + E(T({ en: 'Eyebrows', fil: 'Kilay' })) + ' &#9654;</button><br>' +
         '<button class="btn sopt" id="cyM" data-act="fc" data-f="m">' + E(T({ en: 'Mouth', fil: 'Bibig' })) + ' &#9654;</button></span></div>' });
@@ -71,7 +71,7 @@
   var design = S.sc(function (el, api) {
     var o = S.maskCode().split(''), n = 0, plan = ['cyS', 'inkv', 'cyP', 'cyL'];
     S.ink = o[1];
-    S.lay(el, { who: 'Kiko', text: { en: 'Will you make a mask for me? Choose its shape, color, pattern and look.', fil: 'Igagawa mo ba ako ng maskara? Piliin ang hugis, kulay, pattern at itsura nito.' },
+    S.lay(el, { who: 'Kiko', text: { en: 'Will you make a mask for me? Tap the buttons to change it.', fil: 'Igagawa mo ba ako ng maskara? Pindutin ang mga buton para baguhin.' },
       body: '<div class="dz"><span id="fig" class="figbox"></span><span class="dzc">' +
         '<button class="btn sopt" id="cyS" data-act="cyc" data-f="0" data-n="4">&#127917; ' + E(T({ en: 'Shape', fil: 'Hugis' })) + ' &#9654;</button><br>' +
         '<button class="btn sopt" id="cyP" data-act="cyc" data-f="2" data-n="5">&#10070; Pattern &#9654;</button><br>' +
@@ -102,7 +102,7 @@
     var at = 0, i, h = '';
     for (i = 0; i < 3; i++) { h += '<span class="card mc" id="mk' + i + '"><span id="mf' + i + '">' + S.mask(ROLE[i].sh + 'w00', 120) + '</span>' + S.line(ROLE[i].n) + '</span>'; }
     S.ink = '';
-    S.lay(el, { who: S.who.lola, text: { en: 'Paint each mask. Which color fits the Sun? The Sea? The Night?', fil: 'Pintahan ang bawat maskara. Aling kulay ang bagay sa Araw? Sa Dagat? Sa Gabi?' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Paint each mask. Which color fits it best?', fil: 'Pintahan ang bawat maskara. Aling kulay ang pinakabagay?' },
       body: '<div>' + h + '</div><div class="row">' + S.pal(['r', 'o', 'y', 'g', 'b', 'v', 'k']) + '</div>' });
     function mark() { var k; for (k = 0; k < 3; k++) { $('mk' + k).className = 'card mc' + (k === at ? ' cur' : ''); } if (at < 3) { S.want = 'ink' + ROLE[at].ok.charAt(0); } }
     mark();
@@ -128,9 +128,9 @@
     id: 'mask',
     title: { en: 'The Mask Maker', fil: 'Ang Gumagawa ng Maskara' },
     scenes: [
-      S.talk('Tala', S.em(9973), { en: 'A boat! Children from the next island are here. Their island is still gray.', fil: 'May bangka! Dumating ang mga bata mula sa kabilang isla. Kulay-abo pa rin ang isla nila.' }),
-      S.talk('Kiko', kiko, { en: 'I am Kiko. We want to bring colors home too. But I am too shy to ask...', fil: 'Ako si Kiko. Gusto rin naming mag-uwi ng mga kulay. Pero nahihiya akong humingi...' }),
-      S.talk(S.who.lola, S.em(127917), { en: 'Let us put on a SHOW for them! In a show, a mask can help a shy person feel brave.', fil: 'Magtanghal tayo ng PALABAS para sa kanila! Sa palabas, tinutulungan ng maskara ang mahiyain na maging matapang.' }),
+      S.talk('Tala', S.em(9973), { en: 'A boat! Children from a gray island are here.', fil: 'May bangka! Dumating ang mga bata mula sa islang kulay-abo.' }),
+      S.talk('Kiko', kiko, { en: 'I am Kiko. We want colors too, but I am too shy to ask.', fil: 'Ako si Kiko. Gusto rin namin ng kulay, pero nahihiya akong humingi.' }),
+      S.talk(S.who.lola, S.em(127917), { en: 'Let us put on a SHOW! A mask can help you feel brave.', fil: 'Magpalabas tayo! Tutulungan ka ng maskara na maging matapang.' }),
       faces,
       S.ask({ who: 'Tala', open: 1, art: S.em(128047),
         text: { en: 'Imagine you wear the mask of a fierce tiger. How would you walk?', fil: 'Isipin mong suot mo ang maskara ng mabangis na tigre. Paano ka maglalakad?' },
@@ -139,7 +139,7 @@
           { l: { en: 'Quiet and sneaky', fil: 'Tahimik at palihim' }, r: { en: 'Shh... the tiger is hunting!', fil: 'Shh... nangangaso ang tigre!' } },
           { l: { en: 'Jumping and roaring', fil: 'Tumatalon at umuungol' }, r: { en: 'ROAR! Everyone would run away!', fil: 'RAWR! Tatakbo ang lahat!' } }] }),
       S.free({ who: S.who.lola, keys: ['k', 'r', 'o', 'y', 'g', 'b', 'v'], ink: 'v', mirror: 1,
-        text: { en: 'Draw on one side. The magic mirror draws the other side! Make a mask.', fil: 'Gumuhit sa isang panig. Iguguhit ng mahiwagang salamin ang kabila! Gumawa ng maskara.' },
+        text: { en: 'Draw on one side. The magic mirror draws the other!', fil: 'Gumuhit sa isang panig. Iguguhit ng salamin ang kabila!' },
         guide: function (c) {
           c.strokeStyle = '#c3ccd3'; c.lineWidth = 4;
           if (c.setLineDash) { c.setLineDash([9, 9]); }
@@ -149,9 +149,9 @@
         } }),
       design,
       S.talk('Kiko', function () { return S.mask(S.maskCode(), 150); }, function () { return SAYS[+S.maskCode().charAt(0)]; }),
-      S.talk(S.who.lola, S.em(127774) + S.em(127754) + S.em(127769), { en: 'Our show has the Sun, the Sea and the Night in it. Each one needs a mask in the right color.', fil: 'May Araw, Dagat at Gabi sa palabas natin. Kailangan ng bawat isa ng maskarang tama ang kulay.' }),
+      S.talk(S.who.lola, S.em(127774) + S.em(127754) + S.em(127769), { en: 'Our show has the Sun, the Sea and the Night. Each one needs a mask.', fil: 'May Araw, Dagat at Gabi sa palabas natin. Kailangan ng bawat isa ng maskara.' }),
       three,
-      S.talk(S.who.bino, S.art.bino, { en: 'The masks are ready! But our Fiesta song is too short for a show.', fil: 'Handa na ang mga maskara! Pero masyadong maikli ang awit natin sa Pista para sa palabas.' })
+      S.talk(S.who.bino, S.art.bino, { en: 'The masks are ready! But our song is too short for a show.', fil: 'Handa na ang mga maskara! Pero masyadong maikli ang awit natin para sa palabas.' })
     ]
   });
 }());
