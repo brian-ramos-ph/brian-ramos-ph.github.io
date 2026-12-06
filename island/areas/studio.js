@@ -268,7 +268,7 @@
     return '<div class="side"><canvas id="pad" class="pad" width="640" height="270"></canvas><div class="sidepal">' +
       S.pal(keys) + '<button class="btn sbtn" data-act="wipe">&#10006; ' + E(T(S.L.clear)) + '</button>' + (extra || '') + '</div></div>';
   };
-  // o: { size, guide(ctx), onDraw(x, y, pad), onWipe() }
+  // o: { size, mirror, guide(ctx), onDraw(x, y, pad), onWipe() }
   S.padOn = function (api, o) {
     var cv = $('pad'), ctx = cv.getContext('2d'), p = { used: {}, n: 0, cv: cv, ctx: ctx }, down = false, lx = 0, ly = 0;
     o = o || {};
@@ -287,6 +287,10 @@
       ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = sz; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.beginPath();
       if (first) { ctx.arc(x, y, sz / 2, 0, 6.3); ctx.fill(); } else { ctx.moveTo(lx, ly); ctx.lineTo(x, y); ctx.stroke(); }
+      if (o.mirror) { // the same mark again on the other side of the middle line
+        ctx.beginPath();
+        if (first) { ctx.arc(cv.width - x, y, sz / 2, 0, 6.3); ctx.fill(); } else { ctx.moveTo(cv.width - lx, ly); ctx.lineTo(cv.width - x, y); ctx.stroke(); }
+      }
       p.used[S.ink] = (p.used[S.ink] || 0) + d;
       if (first) { p.n++; }
       lx = x; ly = y;
@@ -308,14 +312,14 @@
     p.reset();
     return p;
   };
-  // A free drawing scene. o: { who, text, keys, ink, save(pad) }
+  // A free drawing scene. o: { who, text, keys, ink, mirror, guide(ctx), save(pad) }
   S.free = function (o) {
     return S.sc(function (el, api) {
       var pad;
       S.ink = o.ink || o.keys[0];
       S.lay(el, { who: o.who, text: val(o.text), body: S.padHtml(o.keys) });
       S.want = 'pad';
-      pad = S.padOn(api, { onDraw: function () { if (S.want === 'pad') { S.win(S.L.done); } } });
+      pad = S.padOn(api, { mirror: o.mirror, guide: o.guide, onDraw: function () { if (S.want === 'pad') { S.win(S.L.done); } } });
       api.on('next', function () { if (o.save) { o.save(pad); Island.save(); } api.done(); });
     });
   };
