@@ -218,6 +218,53 @@
     S('sela', K.pic.duo('&#128117;', '&#127841;'), 'All this work makes people hungry! I will open my kakanin stall again. Will you help me tomorrow?', 'Nakakagutom ang trabahong ito! Bubuksan ko ulit ang puwesto ko ng kakanin. Tutulungan mo ba ako bukas?')
   ]);
 
+  /* ===== 5. Kakanin for Everyone: equal groups, sharing, halves and fourths ===== */
+  chapter('kakanin', 'Kakanin for Everyone', 'Kakanin para sa Lahat', [
+    S('sela', K.pic.duo('&#128117;', '&#127841;'), 'Welcome to my stall! I make puto, kutsinta and bibingka. Let us fill the plates.', 'Tuloy ka sa puwesto ko! Gumagawa ako ng puto, kutsinta at bibingka. Punuin natin ang mga plato.'),
+    K.groups({ who: 'sela', plates: 3, each: 2, item: 'puto',
+      text: x('Tap a plate to add a puto. Put 2 puto on each plate.', 'Pindutin ang plato para maglagay ng puto. Maglagay ng 2 puto sa bawat plato.'),
+      ask: { text: x('How many puto in all?', 'Ilan lahat ang puto?'), hint: x('Count by twos: 2, 4...', 'Magbilang nang dala-dalawa: 2, 4...') } }),
+    K.groups({ who: 'sela', plates: 4, each: 5, item: 'kuts',
+      text: x('Kutsinta is sold in fives. Put 5 kutsinta on each of the 4 plates.', 'Lima-lima ang benta ng kutsinta. Maglagay ng 5 kutsinta sa bawat isa sa 4 na plato.'),
+      ask: { text: x('How many kutsinta in all?', 'Ilan lahat ang kutsinta?'), hint: x('Count by fives: 5, 10, 15...', 'Magbilang nang lima-lima: 5, 10, 15...') } }),
+    K.stones({ who: 'kiko', seq: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      text: x('I pack puto two at a time. Count by twos with me!', 'Dala-dalawa ako kung magbalot ng puto. Samahan mo akong magbilang nang dala-dalawa!'),
+      win: x('2, 4, 6... up to 20. That is 10 twos!', '2, 4, 6... hanggang 20. Sampung dalawa iyan!') }),
+    K.groups({ who: 'sela', plates: 3, each: 4, item: 'puto', rows: true,
+      text: x('The big tray has 3 rows. Put 4 puto in every row.', 'May 3 hanay ang malaking bandehado. Maglagay ng 4 na puto sa bawat hanay.'),
+      ask: { text: x('How many puto are on the tray?', 'Ilang puto ang nasa bandehado?'), hint: x('Add the rows: 4 + 4 + 4.', 'Pagsamahin ang mga hanay: 4 + 4 + 4.') } }),
+    K.groups({ who: 'kiko', plates: 3, share: 12, item: 'puto', faces: ['&#128102;', '&#128103;', '&#128104;'],
+      text: x('We are three hungry friends with 12 puto. Tap a plate to give one. Make it fair!', 'Tatlo kaming gutom na magkakaibigan at may 12 puto. Pindutin ang plato para magbigay ng isa. Gawing patas!'),
+      ask: { text: x('How many puto does each friend get?', 'Ilang puto ang nakuha ng bawat isa?') } }),
+    S('sela', null, 'Now the bibingka! I have one bibingka but two customers. We must cut it fairly.', 'Ngayon, ang bibingka! Isa lang ang bibingka pero dalawa ang mamimili. Dapat patas ang hati.'),
+    K.ask({ who: 'sela', text: x('Which cut is fair? The two parts must be the same size.', 'Aling hati ang patas? Dapat magkasinlaki ang dalawang bahagi.'),
+      options: [{ art: K.cutPic('h2'), ok: true, reply: x('Yes! Two equal parts. Each part is one half.', 'Tama! Dalawang magkasinlaking bahagi. Kalahati ang bawat isa.') },
+        { art: K.cutPic('u2'), reply: x('One part is bigger. That is not fair.', 'Mas malaki ang isang bahagi. Hindi iyan patas.') },
+        { art: K.cutPic('w2'), reply: x('One part is bigger. That is not fair.', 'Mas malaki ang isang bahagi. Hindi iyan patas.') }] }),
+    K.cut({ who: 'sela', shape: 'round', parts: 2, need: 1, face: '&#128103;', to: x('Maya\'s plate', 'Plato ni Maya'),
+      text: x('The bibingka is cut in 2 equal parts. Tap to give Maya one half.', 'Hinati ang bibingka sa 2 magkasinlaking bahagi. Pindutin para bigyan si Maya ng kalahati.'),
+      win: x('One half for Maya. The other half is for the next customer.', 'Kalahati para kay Maya. Ang isa pang kalahati ay para sa susunod na mamimili.') }),
+    K.cut({ who: 'sela', shape: 'round', parts: 4, need: 1, face: '&#128102;', to: x('Kiko\'s plate', 'Plato ni Kiko'),
+      text: x('This one has 4 equal parts. Each part is one fourth. Give Kiko one fourth.', 'May 4 na magkasinlaking bahagi ito. Sangkapat ang bawat bahagi. Bigyan si Kiko ng sangkapat.'),
+      hint: x('One fourth is 1 of the 4 equal parts.', 'Ang sangkapat ay 1 sa 4 na magkasinlaking bahagi.'),
+      win: x('One fourth for Kiko. Three fourths are left.', 'Sangkapat para kay Kiko. Tatlong sangkapat ang natira.') }),
+    K.cut({ who: 'ben', shape: 'bar', parts: 4, need: 2, kind: 'biko', face: '&#128104;', to: x('Mang Ben\'s plate', 'Plato ni Mang Ben'),
+      text: x('That biko smells good! It has 4 equal parts. May I have one half of it?', 'Ang bango ng biko! May 4 na magkasinlaking bahagi ito. Puwede ko bang makuha ang kalahati nito?'),
+      hint: x('One half means 2 of the 4 equal parts.', 'Ang kalahati ay 2 sa 4 na magkasinlaking bahagi.'),
+      win: x('Two fourths are the same as one half!', 'Ang dalawang sangkapat ay katumbas ng kalahati!') }),
+    K.count({ who: 'sela', wants: [{ item: 'banana', n: 5, pile: 10 }], to: x('For Aling Nena', 'Para kay Aling Nena'),
+      text: x('I have 10 bananas. Put half of them in the basket for Aling Nena.', 'May 10 saging ako. Ilagay ang kalahati sa basket para kay Aling Nena.'),
+      hint: x('Half means two equal groups. The shelf and the basket must have the same.', 'Ang kalahati ay dalawang magkaparehong pangkat. Dapat pareho ang nasa istante at nasa basket.'),
+      win: x('Half of 10 is 5.', 'Ang kalahati ng 10 ay 5.') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('Only one puto is left, and two friends both want it. Imagine you are one of them. What would you do?', 'Isang puto na lang ang natira, at dalawang magkaibigan ang may gusto nito. Isipin mong isa ka sa kanila. Ano ang gagawin mo?'),
+      options: [
+        { label: x('Cut it in half and share', 'Hatiin sa gitna at maghati'), reply: x('One half each. Fair and friendly!', 'Tigkalahati. Patas at magkaibigan pa rin!') },
+        { label: x('Let my friend have it', 'Ibigay sa kaibigan ko'), reply: x('What a kind heart.', 'Ang bait naman.') },
+        { label: x('Ask Lola Sela to cook more', 'Hilingin kay Lola Sela na magluto pa'), reply: x('Good idea. She loves to cook!', 'Magandang ideya. Mahilig siyang magluto!') }] }),
+    S('tala', I.art.emoji('&#128347;'), 'Uh-oh. People ask, "What time does the market open?" But the big market clock has stopped!', 'Naku. Nagtatanong ang mga tao, "Anong oras bubukas ang palengke?" Pero huminto ang malaking orasan ng palengke!')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },

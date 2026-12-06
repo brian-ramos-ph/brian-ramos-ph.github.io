@@ -193,6 +193,13 @@
   function timeText(hh, mm) { return hh + ':' + (mm < 10 ? '0' : '') + mm; }
   K.time = timeText;
 
+  // A round kakanin seen from above with knife lines. kind: h2, u2, w2 (2 parts), q4, u4 (4 parts)
+  K.cutPic = function (kind) {
+    var d = { h2: 'M50 3V97', u2: 'M74 9V91', w2: 'M6 30H94', q4: 'M50 3V97M3 50H97', u4: 'M70 8V92M5 66H95' }[kind];
+    return '<svg class="mk-cutpic" width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f2c94c" stroke="#c98a1c" stroke-width="4"/>' +
+      '<path d="' + d + '" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';
+  };
+
   /* Story pictures. */
   K.pic = {};
   K.pic.duo = function (a, b) { return '<span class="emoji">' + a + '</span><span class="emoji">' + b + '</span>'; };
