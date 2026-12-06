@@ -42,7 +42,7 @@
     '<circle cx="30" cy="50" r="5" fill="#f7b6c8"/><circle cx="72" cy="48" r="5" fill="#f7b6c8"/>' +
     '<path d="M44 52 Q52 60 60 51" stroke="#24323d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
   var A = {
-    shelf: em(128218), buklat: em(128027), kiko: em(129408), page: em(128220), book: em(128214), ping: em(128038),
+    shelf: em(128218), buklat: em(128027), kiko: em(129408), page: em(128220), book: em(128214), ping: em(128038), skip: em(128012), jade: em(128011), spark: em(10024),
     beth: '<svg class="art" width="150" height="150" viewBox="0 0 100 100"><path d="M50 50L14 20Q4 44 22 56ZM50 50L86 20Q96 44 78 56Z" fill="#c9a7e8"/>' +
       '<path d="M50 54L24 62Q20 84 42 78ZM50 54L76 62Q80 84 58 78Z" fill="#e3cdf5"/><ellipse cx="50" cy="54" rx="7" ry="22" fill="#6b4a8a"/>' +
       '<circle cx="47" cy="38" r="2" fill="#fff"/><circle cx="53" cy="38" r="2" fill="#fff"/>' +
@@ -400,6 +400,32 @@
     });
   }
 
+  /* wand: tap a short word to give it the magic e and hear how it changes.
+     { p, rounds:[['kite', 'kit', 'cap', 'hop'], ...] }  [the word needed, then short words; one of them + e makes it] */
+  function wand(c) {
+    return game(c, function (g, api) {
+      var k = 0, n = c.rounds.length, lock, made = [];
+      function draw() {
+        if (k >= n) { g.put('<p class="re-word re-sen">' + E(made.join('  ·  ')) + '</p>', true); return; }
+        var o = I.shuffle(c.rounds[k].slice(1)), i, h = hearBtn() + '<div class="re-items">';
+        lock = false; g.miss = false;
+        for (i = 0; i < o.length; i++) { h += '<button class="btn re-it re-wand" data-act="pick" data-w="' + o[i] + '">' + o[i] + '<span class="re-e">e</span></button>'; }
+        g.put(h + '</div>');
+      }
+      api.on('hear', function () { if (k < n) { sayEn(c.rounds[k][0]); } });
+      api.on('pick', function (b) {
+        if (lock) { return; }
+        var w = b.getAttribute('data-w') + 'e';
+        sayEn(w); b.className += ' lit';
+        if (w === c.rounds[k][0]) {
+          lock = true; b.className += ' good'; fb(I.t(X.yes) + ' ' + w, true);
+          made.push(w); k++; g.later(draw, 1400);
+        } else { g.bad(); b.className += ' bad'; b.disabled = true; fb(I.t(X.makes) + ' “' + w + '”. ' + I.t(X.relisten)); }
+      });
+      draw();
+    });
+  }
+
   /* ---------- the book "Shan and Chip" ----------
      PAGES[n]() gives the lines of page n. Some lines depend on choices saved in mem(). */
   var PAGES = [null,
@@ -413,6 +439,14 @@
     function () {
       return [(mem().c2 === 'chop' ? 'Chop, chop!' : 'Hop, hop!') + ' Shan and Chip got past the log.', 'A king duck sat on a rock at the dock.',
         '"Which path is it to the Big Bash?" said Shan.', '"Sing me a song. Then I will tell," said the king duck.'];
+    },
+    function () {
+      return [mem().c3 === 'bell' ? 'Shan rang a bell and sang.' : 'Shan sang a long song.', '"Step past the pond," said the king duck.',
+        'At the pond, a frog band was sad. The best drum had a split!', '"We must drum at the Big Bash," said Fran the frog.'];
+    },
+    function () {
+      return [mem().c4 === 'fix' ? 'Snap! The drum was fixed.' : 'Clap, stomp! Shan was the drum.', 'The frog band came with Shan and Chip.',
+        '"The Big Bash is at five. We are late!" said Fran.', 'The road to the lake was steep. Shan had skates and a bike.'];
     }
   ];
 
@@ -600,9 +634,104 @@
     ]
   };
 
+  /* ---------- chapter 4: consonant blends ---------- */
+  var ch4 = {
+    id: 'en-pond',
+    title: T('The Paint Pond', 'Ang Lawa ng Pintura'),
+    scenes: [
+      IF('c3', 'long', {
+        long: S('Buklat', A.buklat, 'Page 3 is in! Shan sang a long song for the king duck. Three pages are home.', 'Nasa aklat na ang Pahina 3! Umawit si Shan ng mahabang awit para sa haring bibe. Tatlong pahina na ang nakauwi.'),
+        bell: S('Buklat', A.buklat, 'Page 3 is in! Shan rang a bell and sang for the king duck. Three pages are home.', 'Nasa aklat na ang Pahina 3! Nagpatunog si Shan ng kampana at umawit para sa haring bibe. Tatlong pahina na ang nakauwi.') }),
+      S('Tala', null, 'This is the pond. Its lily pads have words with two sounds stuck together, like st in step.',
+        'Ito ang lawa. May mga salita ang mga dahon ng liryo na may dalawang tunog na magkadikit, gaya ng st sa step.'),
+      tap({ skin: 'pads', goal: 128012,
+        p: T('Listen for both sounds at the start. Then hop on the lily pad with that word.', 'Pakinggan ang dalawang tunog sa simula. Tapos tumalon sa dahong may salitang iyon.'),
+        win: T('Splash! You crossed the pond.', 'Splash! Nakatawid ka sa lawa.'),
+        rounds: [['stop', 'top', 'shop'], ['clap', 'cap', 'lap'], ['frog', 'fog', 'from'], ['drip', 'dip', 'trip'], ['slip', 'sip', 'ship'], ['black', 'back', 'block']] }),
+      S('Skip', A.skip, 'I am Skip the snail. I am slow, but I paint fast! Whoosh blew the colors out of my pots. Help me paint?',
+        'Ako si Skip, ang suso. Mabagal ako, pero mabilis akong magpinta! Hinipan ni Whoosh ang mga kulay sa mga lata ko. Tulungan mo akong magpinta?'),
+      paint({ p: T('Read the line. Tap the pot with that color word. Then tap the thing to paint.', 'Basahin ang linya. Pindutin ang latang may salita ng kulay na iyon. Tapos pindutin ang pipintahan.'),
+        win: T('What bright colors!', 'Ang titingkad ng mga kulay!'),
+        pots: ['black', 'pink', 'red'], objs: ['flag', 'dress', 'drum', 'tent'],
+        steps: [['Paint the flag red.', 'flag', 'red'], ['Paint the dress pink.', 'dress', 'pink'], ['Paint the drum black.', 'drum', 'black'], ['Paint the tent pink.', 'tent', 'pink']] }),
+      fill({ p: T('Skip\'s labels lost their first sounds. Tap the picture to hear it. Pick the start of the word.', 'Nawala ang mga unang tunog sa mga etiketa ni Skip. Pindutin ang larawan para marinig. Piliin ang simula ng salita.'),
+        win: T('Every label is fixed!', 'Ayos na ang lahat ng etiketa!'),
+        rounds: [{ pic: 128056, pre: '', post: 'og', a: 'fr', o: ['fr', 'fl', 'f'] }, { pic: 128681, pre: '', post: 'ag', a: 'fl', o: ['fl', 'fr', 'f'] },
+          { pic: 128087, pre: '', post: 'ess', a: 'dr', o: ['dr', 'tr', 'd'] }, { pic: 129408, pre: '', post: 'ab', a: 'cr', o: ['cr', 'gr', 'c'] },
+          { pic: 127946, pre: '', post: 'im', a: 'sw', o: ['sw', 'sl', 's'] }] }),
+      S('Skip', A.skip, 'Now, a dance show! I am too slow to dance. Read my cards and do the moves for me!',
+        'Ngayon, sayawan naman! Masyado akong mabagal para sumayaw. Basahin ang mga kard ko at ikaw ang gumalaw para sa akin!'),
+      doIt({ hero: true, p: T('Read the card. Tap the move, and you will do it!', 'Basahin ang kard. Pindutin ang galaw, at gagawin mo ito!'),
+        win: T('What a dancer! Skip cheers.', 'Ang galing sumayaw! Naghihiyawan si Skip.'),
+        things: [{ k: 'clap', pic: '&#128079;' }, { k: 'spin', pic: '&#127744;' }, { k: 'jump', pic: '&#9195;' }, { k: 'stop', pic: '&#9995;' }, { k: 'swim', pic: '&#127946;' }, { k: 'step', pic: '&#128099;' }],
+        steps: [['Clap!', 'clap'], ['Spin!', 'spin'], ['Jump!', 'jump'], ['Step, step!', 'step'], ['Swim!', 'swim'], ['Stop!', 'stop']] }),
+      order({ p: T('Skip slides Page 4 to you! Mend its torn line. Tap the words in order.', 'Iniabot ni Skip ang Pahina 4! Ayusin ang punit na linya. Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is fixed!', 'Buo na ulit ang linya!'), s: 'The frog band had a flat drum.', x: ['fat', 'bad'] }),
+      page({ n: 4, key: 'c4',
+        q: T('Imagine you are Shan. How would you help the frog band?', 'Isipin mong ikaw si Shan. Paano mo tutulungan ang banda ng mga palaka?'),
+        opts: [
+          { l: 'Clap and stomp. Be the drum!', set: 'clap', r: T('Clap, stomp, clap! Shan is the drum now.', 'Palakpak, padyak, palakpak! Si Shan na ang tambol.') },
+          { l: 'Fix the split with a strap.', set: 'fix', r: T('Snap! The strap holds. The drum is fixed.', 'Ayos! Kumapit ang tali. Buo na ang tambol.') },
+          { l: 'Stop and nap.', no: true, r: T('A nap? The frog band still needs help! Try again.', 'Matulog? Kailangan pa rin ng tulong ng banda! Subukan ulit.') }] }),
+      feel(em(128056), 'The best drum split just before the big day. Imagine you are Fran the frog. How do you feel?', 'Nasira ang pinakamagandang tambol bago ang malaking araw. Isipin mong ikaw si Fran na palaka. Ano ang nararamdaman mo?', [
+        ['Worried', 'Nag-aalala', 'Worried. What if the band cannot play?', 'Nag-aalala. Paano kung hindi makatugtog ang banda?'],
+        ['Frustrated', 'Naiinis', 'Frustrated. It broke at the worst time!', 'Naiinis. Ngayon pa talaga nasira!'],
+        ['Nervous', 'Kinakabahan', 'Nervous. It helps when a friend steps in.', 'Kinakabahan. Buti na lang may kaibigang tumulong.']]),
+      S('Whoosh', WHOOSH, 'Four pages! You are fast. But can you skate? Page 5 is down Skate Lane, by the bay!',
+        'Apat na pahina na! Ang bilis mo. Pero marunong ka bang mag-skate? Nasa dulo ng Skate Lane ang Pahina 5, sa may look!')
+    ]
+  };
+
+  /* ---------- chapter 5: long vowels (magic e, ee, ai/ay, oa) ---------- */
+  var ch5 = {
+    id: 'en-bay',
+    title: T('Skate Lane', 'Skate Lane'),
+    scenes: [
+      IF('c4', 'clap', {
+        clap: S('Buklat', A.buklat, 'Page 4 is in! Shan clapped and stomped like a drum. Half of the book is back!', 'Nasa aklat na ang Pahina 4! Pumalakpak at pumadyak si Shan na parang tambol. Kalahati na ng aklat ang nakabalik!'),
+        fix: S('Buklat', A.buklat, 'Page 4 is in! Shan fixed the drum with a strap. Half of the book is back!', 'Nasa aklat na ang Pahina 4! Inayos ni Shan ang tambol gamit ang tali. Kalahati na ng aklat ang nakabalik!') }),
+      S('Tala', A.spark, 'Meet the magic e, {name}. It sits at the end of a word and stays quiet. But it makes the vowel say its name!',
+        'Kilalanin ang magic e, {name}. Nasa dulo ito ng salita at tahimik. Pero dahil dito, binibigkas ng patinig ang sarili nitong pangalan!'),
+      wand({ p: T('Listen to the word you need. Tap a short word to give it the magic e.', 'Pakinggan ang salitang kailangan. Pindutin ang maikling salita para bigyan ito ng magic e.'),
+        win: T('The magic e did it!', 'Nagawa ng magic e!'),
+        rounds: [['kite', 'kit', 'cap', 'hop'], ['cape', 'cap', 'cub', 'pin'], ['hope', 'hop', 'hat', 'rid'], ['ride', 'rid', 'rod', 'cut'], ['cube', 'cub', 'cap', 'tub'], ['pine', 'pin', 'pan', 'man']] }),
+      tap({ skin: 'ramps', goal: 128011,
+        p: T('Now skate down Skate Lane! Listen. Then roll up the ramp with that word.', 'Mag-skate na pababa ng Skate Lane! Makinig. Tapos umakyat sa rampang may salitang iyon.'),
+        win: T('What a ride! You are at the bay.', 'Ang saya! Nasa look ka na.'),
+        rounds: [['cape', 'cap', 'cop'], ['kite', 'kit', 'Kate'], ['sheep', 'ship', 'shape'], ['rain', 'ran', 'run'], ['goat', 'got', 'gate'], ['white', 'wit', 'wheat']] }),
+      S('Jade', A.jade, 'I am Jade the whale. Your page is stuck on my tail! But I am so hungry. Feed me some words first?',
+        'Ako si Jade, ang balyena. Nakadikit sa buntot ko ang pahina mo! Pero gutom na gutom ako. Pakainin mo muna ako ng mga salita?'),
+      fill({ p: T('Jade eats words with two vowels side by side. Tap the picture to hear it. Pick the vowels.', 'Kumakain si Jade ng mga salitang may dalawang patinig na magkatabi. Pindutin ang larawan para marinig. Piliin ang mga patinig.'),
+        win: T('Yum! Jade is full.', 'Sarap! Busog na si Jade.'), o: ['ee', 'ai', 'oa'],
+        rounds: [{ pic: 127795, pre: 'tr', post: '', a: 'ee' }, { pic: 9973, pre: 'b', post: 't', a: 'oa' }, { pic: 9748, pre: 'r', post: 'n', a: 'ai' },
+          { pic: 128017, pre: 'sh', post: 'p', a: 'ee' }, { pic: 128016, pre: 'g', post: 't', a: 'oa' }] }),
+      memo({ p: T('Jade hid treats under the cards! Flip two. Match each word with its picture.', 'Nagtago si Jade ng mga regalo sa ilalim ng mga kard! Baligtarin ang dalawa. Itugma ang bawat salita sa larawan nito.'),
+        win: T('You found every treat!', 'Nahanap mo ang lahat!'),
+        pairs: [['cake', 127874], ['bike', 128690], ['rose', 127801], ['whale', 128011], ['snail', 128012]] }),
+      paint({ p: T('Jade wants a show on the bay! Read the line. Tap the paint pot, then the thing.', 'Gusto ni Jade ng palabas sa look! Basahin ang linya. Pindutin ang lata ng pintura, tapos ang bagay.'),
+        win: T('The bay looks so bright!', 'Ang liwanag na ng look!'),
+        pots: ['green', 'gray', 'white'], objs: ['skate', 'kite', 'boat'],
+        steps: [['Paint the skate green.', 'skate', 'green'], ['Paint the boat gray.', 'boat', 'gray'], ['Paint the kite white.', 'kite', 'white']] }),
+      order({ p: T('Jade flips Page 5 to you! Mend its torn line. Tap the words in order.', 'Inihagis ni Jade ang Pahina 5 sa iyo! Ayusin ang punit na linya. Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is fixed!', 'Buo na ulit ang linya!'), s: 'The road to the lake was steep.', x: ['step', 'lack'] }),
+      page({ n: 5, key: 'c5',
+        q: T('Imagine you are Shan. What would you do?', 'Isipin mong ikaw si Shan. Ano ang gagawin mo?'),
+        opts: [
+          { l: 'Skate so fast!', set: 'skates', r: T('Zoom! Shan skates down the steep road.', 'Suuum! Nag-skate si Shan pababa ng matarik na daan.') },
+          { l: 'Ride the bike.', set: 'bike', r: T('Whee! Shan rides the bike, and Chip holds on tight.', 'Wiii! Nagbisikleta si Shan, at kumapit nang mahigpit si Chip.') },
+          { l: 'Take a nap in the shade.', no: true, r: T('But they are late! No time to sleep. Try again.', 'Pero huli na sila! Walang oras para matulog. Subukan ulit.') }] }),
+      feel(null, 'Imagine you race down a steep road on wheels. How would you feel?', 'Isipin mong humaharurot ka pababa ng matarik na daan. Ano ang mararamdaman mo?', [
+        ['Thrilled', 'Tuwang-tuwa', 'Thrilled! The wind is in your hair.', 'Tuwang-tuwa! Humahampas ang hangin sa buhok mo.'],
+        ['A bit scared', 'Medyo takot', 'A bit scared. That is okay. Brave people feel that too.', 'Medyo takot. Ayos lang iyan. Nararamdaman din iyan ng matatapang.'],
+        ['Free', 'Malaya', 'Free! Like a kite in the sky.', 'Malaya! Parang saranggola sa langit.']]),
+      S('Whoosh', WHOOSH, 'Five pages... You read so well. I wish I could... oh, never mind! Page 6 is at the picnic hill!',
+        'Limang pahina na... Ang galing mong bumasa. Sana ako rin... ay, wala! Nasa burol ng piknik ang Pahina 6!')
+    ]
+  };
+
   I.addTrack('reading', {
     id: 'en',
     name: T('English Shelf', 'Estante ng Ingles'),
-    chapters: [ch1, ch2, ch3]
+    chapters: [ch1, ch2, ch3, ch4, ch5]
   });
 }());

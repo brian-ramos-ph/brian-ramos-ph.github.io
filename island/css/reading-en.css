@@ -20,6 +20,10 @@
 .re-bells .re-it { background: #ffd84d; border-radius: 60px 60px 14px 14px; }
 .re-ramps .re-it { background: #9be0d0; border-radius: 60px 10px 10px 10px; }
 .re-gusts .re-it { background: #dff1ff; border-radius: 44px; }
+.re-pads .re-it { background: #a9e29a; border-radius: 50% 50% 50% 14px; }
+.re-wand { background: #efe6ff !important; }
+.re-e { color: #c9b8ea; }
+.re-wand.lit .re-e { color: #e05a7a; }
 .re-pages .re-it, .re-gusts .re-it { -webkit-animation: re-bob 2.6s ease-in-out infinite; animation: re-bob 2.6s ease-in-out infinite; }
 .re-pages .re-it + .re-it, .re-gusts .re-it + .re-it { -webkit-animation-delay: 0.5s; animation-delay: 0.5s; }
 .re-pages .re-it + .re-it + .re-it, .re-gusts .re-it + .re-it + .re-it { -webkit-animation-delay: 1s; animation-delay: 1s; }
