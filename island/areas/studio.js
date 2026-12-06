@@ -53,6 +53,41 @@
   S.who = { lola: 'Lola Hiraya', pipo: 'Pipo', bino: 'Kuya Bino', ami: 'Amihan' };
   S.art = { lola: S.em(128117), pipo: S.em(128038), bino: S.em(128102), ami: S.em(128103) };
 
+  /* ---------- voice ----------
+     Most old iPads have no Filipino voice, so the English voice reads Filipino lines.
+     fsay() respells Filipino by syllable ("pindutin" -> "peen-doo-teen") so it sounds close. */
+  var SKIP = ' studio xylophone sketchbook pattern skate skateboard ice candy poster helmet rubber shoes shirt t shorts confetti robot gown splash wow ';
+  var VOW = { a: 'ah', e: 'eh', i: 'ee', o: 'oh', u: 'oo' };
+  function respell(w) {
+    var tk, i, out = [], cur = null, pend = [], hero = Island.state.hero;
+    var low = w.toLowerCase();
+    if (SKIP.indexOf(' ' + low + ' ') >= 0 || (hero && hero.name && hero.name.toLowerCase() === low)) { return w; }
+    if (low === 'ng') { return 'nahng'; }
+    if (low === 'mga') { return 'mah-ngah'; }
+    tk = low.match(/ng|[aeiou]|[^aeiou]/g) || [];
+    for (i = 0; i < tk.length; i++) {
+      if (VOW[tk[i]]) {
+        if (cur && pend.length > 1) { cur.c = pend.shift(); }
+        cur = { o: pend.join(''), v: tk[i], c: '' };
+        out.push(cur); pend = [];
+      } else { pend.push(tk[i]); }
+    }
+    if (!cur) { return w; }
+    cur.c = pend.join('');
+    for (i = 0; i < out.length; i++) {
+      cur = out[i];
+      if (cur.v === 'a' && cur.c === 'y') { out[i] = cur.o + 'ai'; }
+      else if (cur.v === 'a' && cur.c === 'w') { out[i] = cur.o + 'au'; }
+      else { out[i] = cur.o + VOW[cur.v] + cur.c; }
+    }
+    return out.join('-');
+  }
+  S.fsay = function (text) { return String(text).replace(/[A-Za-z]+/g, respell); };
+  S.speak = function (text) {
+    var lang = Island.state.lang;
+    Island.say(text, lang, lang === 'fil' ? { say: S.fsay(text) } : {});
+  };
+
   /* ---------- scene helpers ---------- */
   // Wraps a render function as a custom scene. Every line is a button that speaks itself.
   S.sc = function (render) {
@@ -62,8 +97,23 @@
       for (i = 0; i < timers.length; i++) { window.clearTimeout(timers[i]); }
       timers = [];
       S.want = null; // id of the next helpful thing to tap (used by the automatic play test)
+      var mine = {}, on = api.on;
+      el.className = 'custom studio';
       el.onclick = function () {}; // old iOS only sends taps on SVG shapes when a parent listens
-      api.on('say', function (b) { Island.say(b.getAttribute('data-t'), Island.state.lang); });
+      api.on = function (name, fn) { mine[name] = fn; on(name, fn); };
+      // Instruments answer on touch-down, so there is no tap delay on old iPads.
+      el.addEventListener('touchstart', function (ev) {
+        var t = ev.target, fn;
+        while (t && t !== el) {
+          if (typeof t.className === 'string' && /xbar|dedge|dmid/.test(t.className)) {
+            fn = mine[t.getAttribute('data-act')];
+            if (fn && !t.disabled) { ev.preventDefault(); fn(t, ev); }
+            return;
+          }
+          t = t.parentNode;
+        }
+      }, false);
+      api.on('say', function (b) { S.speak(b.getAttribute('data-t')); });
       api.on('next', function () { api.done(); });
       render(el, api);
     } };
@@ -107,7 +157,7 @@
       api.on('pick', function (b) {
         if (solved) { return; }
         var p = o.opts[+b.getAttribute('data-i')];
-        Island.say(T(p.l), Island.state.lang);
+        S.speak(T(p.l));
         if (o.open || p.ok) {
           solved = true;
           b.className += ' good';
@@ -161,7 +211,7 @@
     var i, h = '<div class="xylo">';
     for (i = 0; i < 8; i++) {
       h += '<button class="xbar' + (asleep ? ' off' : '') + '" id="bar' + i + '" data-act="bar" data-i="' + i +
-        '" style="height:' + (190 - i * 13) + 'px;background:' + S.hex(S.NC[i]) + '">' + S.NN[i] + '</button>';
+        '" style="height:' + (165 - i * 11) + 'px;background:' + S.hex(S.NC[i]) + '">' + S.NN[i] + '</button>';
     }
     return h + '</div>';
   };
@@ -201,7 +251,7 @@
       if ($('ink' + S.ink)) { $('ink' + S.ink).className = 'sdot'; }
       S.ink = b.getAttribute('data-c');
       b.className = 'sdot on';
-      Island.say(T(S.C[S.ink].n), Island.state.lang);
+      S.speak(T(S.C[S.ink].n));
       if (cb) { cb(); }
     });
   };
@@ -213,9 +263,10 @@
 
   /* ---------- finger-drawing canvas ----------
      Nothing drawn is ever saved as an image; only small facts about it (like the most used color). */
-  S.padHtml = function (keys, w, h) {
-    return '<canvas id="pad" class="pad" width="' + (w || 640) + '" height="' + (h || 270) + '"></canvas><div class="row">' +
-      S.pal(keys) + '<button class="btn sbtn" data-act="wipe">&#10006; ' + E(T(S.L.clear)) + '</button></div>';
+  // `.side` puts the colors beside the canvas on a wide, short screen and under it on a tall one.
+  S.padHtml = function (keys, extra) {
+    return '<div class="side"><canvas id="pad" class="pad" width="640" height="270"></canvas><div class="sidepal">' +
+      S.pal(keys) + '<button class="btn sbtn" data-act="wipe">&#10006; ' + E(T(S.L.clear)) + '</button>' + (extra || '') + '</div></div>';
   };
   // o: { size, guide(ctx), onDraw(x, y, pad), onWipe() }
   S.padOn = function (api, o) {

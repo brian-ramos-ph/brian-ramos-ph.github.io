@@ -33,7 +33,7 @@
     return S.sc(function (el, api) {
       var fills = '--------'.split('');
       S.ink = night ? 'b' : 'o';
-      S.lay(el, { who: 'Tala', text: text, body: '<div id="vw"></div><div class="row">' + S.pal(['r', 'o', 'y', 'p', 'b', 'g', 'v', 'n', 'k']) + '</div>' });
+      S.lay(el, { who: 'Tala', text: text, body: '<div class="side"><div id="vw"></div><div class="sidepal">' + S.pal(['r', 'o', 'y', 'p', 'b', 'g', 'v', 'n', 'k']) + '</div></div>' });
       function draw() {
         var i, n = 0;
         $('vw').innerHTML = S.view(fills.join(''), night, 400, 'fill');
@@ -67,7 +67,7 @@
     function show() {
       $('blob').style.background = at < list.length ? S.hex(list[at]) : 'none';
       $('blob').style.borderColor = at < list.length ? '#fff' : 'transparent';
-      if (at < list.length) { S.want = WARM.indexOf(list[at]) >= 0 ? 'hw' : 'hc'; Island.say(T(S.C[list[at]].n)); }
+      if (at < list.length) { S.want = WARM.indexOf(list[at]) >= 0 ? 'hw' : 'hc'; S.speak(T(S.C[list[at]].n)); }
     }
     show();
     api.on('home', function (b) {

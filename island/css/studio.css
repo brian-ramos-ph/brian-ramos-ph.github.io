@@ -24,7 +24,7 @@
 .pot { display: inline-block; width: 140px; height: 140px; margin: 0 18px; border: 9px solid #6b7780; border-radius: 50%; background: #eef2f4; vertical-align: middle; }
 
 /* xylophone */
-.xylo { display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; -webkit-align-items: flex-end; align-items: flex-end; height: 200px; margin: 6px auto; }
+.xylo { display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; -webkit-align-items: flex-end; align-items: flex-end; height: 172px; margin: 6px auto; }
 .xbar { width: 11%; max-width: 78px; margin: 0 4px; padding: 0 0 8px; border: 0; border-radius: 10px; color: #fff; font-size: 19px; font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,0.5); -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.25); box-shadow: 0 4px 0 rgba(0,0,0,0.25); }
 .xbar.off { background: #bdbdbd !important; }
 .xbar.lit { -webkit-transform: translateY(-10px) scale(1.06); transform: translateY(-10px) scale(1.06); -webkit-box-shadow: 0 0 0 5px #fff3a8; box-shadow: 0 0 0 5px #fff3a8; }
@@ -109,3 +109,29 @@
 .pfig.off { -webkit-filter: grayscale(1); filter: grayscale(1); opacity: 0.45; }
 .pfig.lit { -webkit-transform: translateY(-18px); transform: translateY(-18px); }
 #fbox polygon { cursor: pointer; }
+
+/* colors beside the canvas, and a tighter layout, on wide but short screens (an iPad on its side) */
+.sidepal { padding: 4px 0; }
+.dancers.inl { display: inline-block; vertical-align: middle; margin-left: 24px; }
+@media (orientation: landscape) and (max-height: 820px) {
+  .side { white-space: nowrap; }
+  .side > * { display: inline-block; vertical-align: middle; white-space: normal; }
+  .side > .pad { width: 580px; margin: 2px 8px 2px 0; }
+  .studio .view { width: 340px; }
+  .studio .gtxt .sline { font-size: 22px; }
+  .side > .sidepal { width: 288px; }
+  .side > .sidepal .btn { margin: 6px 2px; font-size: 18px; padding: 12px 12px; }
+  .custom.studio { padding: 2px 12px; }
+  .studio .sline { font-size: 24px; margin-bottom: 2px; }
+  .studio .bubble { margin: 5px auto; padding: 9px 18px 3px; }
+  .studio .feedback { min-height: 28px; margin: 3px 16px; }
+  .studio .btn.big { padding: 12px 34px; margin: 4px 8px; min-height: 60px; }
+  .studio .stage.small { padding: 2px 0 0; }
+  .studio .stage.small .emoji { font-size: 54px; }
+  .studio .stage.sbig .emoji { font-size: 80px; }
+  .studio .cell { width: 50px; height: 50px; }
+  .studio .jar { height: 104px; }
+  .studio .pot { width: 120px; height: 120px; }
+  .studio .drum { margin: -8px 0; }
+  .studio .dancers { height: 80px; font-size: 54px; }
+}

@@ -25,11 +25,11 @@
     S.want = 'jar0';
     api.on('dust', function (b) {
       var k = +b.getAttribute('data-i'), j;
-      if (left[k] <= 0) { Island.say(T(S.C[keys[k]].n)); return; }
+      if (left[k] <= 0) { S.speak(T(S.C[keys[k]].n)); return; }
       left[k]--;
       S.tik(0.12);
       $('du' + k).style.opacity = left[k] / 3;
-      if (left[k] === 0) { Island.say(T(S.C[keys[k]].n)); S.tone(392 + k * 100, 0, 0.5, 0.4); }
+      if (left[k] === 0) { S.speak(T(S.C[keys[k]].n)); S.tone(392 + k * 100, 0, 0.5, 0.4); }
       S.want = null;
       for (j = 0; j < 3; j++) { if (left[j] > 0 && !S.want) { S.want = 'jar' + j; } }
       if (!S.want) { S.win({ en: 'Red, yellow, blue! These are the primary colors.', fil: 'Pula, dilaw, asul! Ito ang mga pangunahing kulay.' }); }
@@ -73,7 +73,7 @@
         got.push(k);
         b.className = 'jar on';
         S.tone(300 + got.length * 120, 0, 0.3, 0.35);
-        if (got.length === 1) { $('pot').style.background = S.hex(k); Island.say(T(S.C[k].n)); S.want = need[0] === b.id ? need[1] : need[0]; return; }
+        if (got.length === 1) { $('pot').style.background = S.hex(k); S.speak(T(S.C[k].n)); S.want = need[0] === b.id ? need[1] : need[0]; return; }
         pair = got.slice(0).sort().join('');
         made = MIX[pair];
         busy = true;
@@ -83,7 +83,7 @@
         if (made === target) {
           $('mpic').innerHTML = pic(target, S.hex(made));
           S.tone(523, 0, 0.5, 0.4); S.tone(659, 0.15, 0.6, 0.4);
-          Island.say(T(S.C[made].n));
+          S.speak(T(S.C[made].n));
           S.win({ en: cap(S.cn(a, 'en')) + ' and ' + S.cn(c, 'en') + ' make ' + S.cn(made, 'en') + '!',
             fil: 'Ang ' + S.cn(a, 'fil') + ' at ' + S.cn(c, 'fil') + ' ay nagiging ' + S.cn(made, 'fil') + '!' });
         } else {

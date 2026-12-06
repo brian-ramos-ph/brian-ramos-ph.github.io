@@ -75,7 +75,7 @@
           '<button class="btn sopt" id="cyX" data-act="cyc" data-f="3" data-n="5">&#11088; ' + E(T({ en: 'Extra', fil: 'Palamuti' })) + ' &#9654;</button></span></div>' +
           '<div class="row">' + S.pal(['r', 'o', 'y', 'g', 'b', 'v', 'p']) + '</div>' });
       function draw() {
-        $('fig').innerHTML = S.fig(who, o.join(''), 150);
+        $('fig').innerHTML = S.fig(who, o.join(''), 132);
         if (n > 0) { S.win(S.L.done); }
         S.want = n < plan.length ? plan[n] : 'snext';
       }
@@ -83,7 +83,7 @@
       api.on('cyc', function (b) {
         var f = +b.getAttribute('data-f');
         o[f] = '' + ((+o[f] + 1) % (+b.getAttribute('data-n')));
-        if (f === 0) { Island.say(T(SHAPE[+o[0]])); }
+        if (f === 0) { S.speak(T(SHAPE[+o[0]])); }
         S.tone(392 + (+o[f]) * 50, 0, 0.2, 0.3);
         n++; draw();
       });
@@ -109,7 +109,7 @@
       want();
       api.on('item', function (b) {
         var it = o.items[+b.getAttribute('data-i')];
-        Island.say(T(it.l));
+        S.speak(T(it.l));
         if (it.got || left <= 0) { return; }
         if (!it.ok) { api.mistake(); b.className += ' bad'; b.disabled = true; S.note(it.r); return; }
         it.got = 1; left--;

@@ -69,7 +69,7 @@
     var cv, ctx, n = 0;
     S.ink = 'y';
     S.lay(el, { who: 'Tala', text: { en: 'Night is here. Tap the sky to paint it with lights!', fil: 'Gabi na. Pindutin ang langit para pintahan ito ng makukulay na ilaw!' },
-      body: '<canvas id="sky" class="pad" width="640" height="270"></canvas><div class="row">' + S.pal(['y', 'r', 'o', 'g', 'b', 'v', 'p', 'w']) + '</div>' });
+      body: '<div class="side"><canvas id="sky" class="pad" width="640" height="270"></canvas><div class="sidepal">' + S.pal(['y', 'r', 'o', 'g', 'b', 'v', 'p', 'w']) + '</div></div>' });
     cv = $('sky'); ctx = cv.getContext('2d');
     ctx.fillStyle = '#14213d'; ctx.fillRect(0, 0, 640, 270);
     S.inks(api);
@@ -104,7 +104,7 @@
     scenes: [
       S.talk('Tala', S.em(127881), { en: 'Today is the Fiesta of Colors! But the plaza is not ready. Quick, artist!', fil: 'Ngayon ang Pista ng mga Kulay! Pero hindi pa handa ang plasa. Bilis, pintor!' }),
       flags,
-      S.mix('v', S.who.lola, { en: 'The lantern makers ran out of VIOLET! Mix it for them.', fil: 'Naubusan ng LILA ang mga gumagawa ng parol! Ihalo mo ito para sa kanila.' }),
+      S.mix('v', S.who.lola, { en: 'The lantern makers need VIOLET! Mix it for them.', fil: 'Kailangan ng LILA ng mga gumagawa ng parol! Ihalo mo ito.' }),
       S.free({ who: S.who.lola, keys: ['r', 'o', 'y', 'g', 'b', 'v', 'p', 'k'],
         text: { en: 'Paint the Fiesta poster! Fill it with color.', fil: 'Ipinta ang poster ng Pista! Punuin ito ng kulay.' },
         save: function (pad) { S.D().fav = S.top(pad.used) || S.D().fav || 'r'; } }),

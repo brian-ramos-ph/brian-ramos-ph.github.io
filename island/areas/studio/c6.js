@@ -40,7 +40,7 @@
       api.on('thread', function (b) {
         var k = b.getAttribute('data-k'), slot;
         if (at >= total) { return; }
-        if (!MOTIF[k]) { Island.say(T(S.C[k].n)); }
+        if (!MOTIF[k]) { S.speak(T(S.C[k].n)); }
         if (k !== unit.charAt(at % unit.length)) { api.mistake(); S.note({ en: 'Not yet. Read the pattern from the start.', fil: 'Hindi pa. Basahin ang pattern mula sa simula.' }); return; }
         slot = $('th' + at);
         slot.className = 'th' + (MOTIF[k] ? ' mo' : '');
@@ -66,7 +66,7 @@
     }
     S.ink = 'r';
     S.lay(el, { who: S.who.lola, text: { en: 'Finish the right side. Make it the mirror of the left side.', fil: 'Tapusin ang kanang panig. Gawin itong salamin ng kaliwang panig.' },
-      body: h + '</div><div class="row">' + S.pal(['r', 'b']) + '</div>' });
+      body: '<div class="side">' + h + '</div><div class="sidepal">' + S.pal(['r', 'b']) + '</div></div>' });
     function want() {
       var rr, cc, t;
       for (rr = 0; rr < 4; rr++) {
@@ -94,8 +94,8 @@
   var design = S.sc(function (el, api) {
     var cloth = '---------'.split(''), demo = [0, 4, 8, 2];
     S.ink = 'r';
-    S.lay(el, { who: S.who.lola, text: { en: 'This is a magic mirror loom. Tap a square and watch! Design your own cloth.', fil: 'Mahiwagang habihan ito na may salamin. Pindutin ang isang parisukat at panoorin! Idisenyo ang sarili mong tela.' },
-      body: '<div class="mgrid" id="cg"></div><div class="row">' + S.pal(['r', 'o', 'y', 'g', 'b', 'v', 'w']) + '</div>' });
+    S.lay(el, { who: S.who.lola, text: { en: 'A magic mirror loom! Tap a square and watch. Design your own cloth.', fil: 'Mahiwagang habihan na may salamin! Pindutin ang isang parisukat. Idisenyo ang sarili mong tela.' },
+      body: '<div class="side"><div class="mgrid" id="cg"></div><div class="sidepal">' + S.pal(['r', 'o', 'y', 'g', 'b', 'v', 'w']) + '</div></div>' });
     function draw() {
       var r, c, k, n = 0, h = '';
       for (r = 0; r < 6; r++) {

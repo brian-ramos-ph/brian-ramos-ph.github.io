@@ -70,7 +70,7 @@
   var copy = S.sc(function (el, api) {
     var rounds = ['btt', 'bbt', 'btbt'], r = 0, k = 0, busy = true;
     S.lay(el, { who: S.who.bino, text: { en: 'Listen to my beat. Then play it back on the drum.', fil: 'Pakinggan ang kumpas ko. Pagkatapos, tugtugin mo ito sa tambol.' },
-      body: '<div id="pat"></div>' + S.drum() + '<div class="row"><button class="btn sbtn" data-act="hear">&#128266; ' + E(T(S.L.again)) + '</button></div>' });
+      body: '<div id="pat"></div><div class="row">' + S.drum() + ' <button class="btn sbtn" data-act="hear">&#128266; ' + E(T(S.L.again)) + '</button></div>' });
     function show() {
       busy = true; k = 0; S.want = null;
       $('pat').innerHTML = S.steps(rounds[r]);
@@ -173,7 +173,7 @@
     return S.sc(function (el, api) {
       var tune = S.tune(), beat = S.beat().split(''), busy = false;
       S.lay(el, { who: o.who, text: o.text,
-        body: S.score(tune) + '<div class="dancers"><span id="dn0">&#128131;</span><span id="dn1">&#128038;</span><span id="dn2">&#128103;</span></div>' + S.steps(beat.join('')) +
+        body: '<div class="row">' + S.score(tune) + '<span class="dancers inl"><span id="dn0">&#128131;</span><span id="dn1">&#128038;</span><span id="dn2">&#128103;</span></span></div>' + S.steps(beat.join('')) +
           '<div class="row"><button class="btn sopt" id="jplay" data-act="jplay">&#9654; ' + E(T({ en: 'Play together', fil: 'Sabay-sabay' })) + '</button></div>' });
       S.want = 'jplay';
       api.on('jplay', function () {

@@ -102,7 +102,7 @@
     draw();
     api.on('shape', function (b) {
       var s = b.getAttribute('data-s');
-      Island.say(T(SHAPES[s].n));
+      S.speak(T(SHAPES[s].n));
       if (at >= PARTS.length) { return; }
       if (s !== PARTS[at].s) { api.mistake(); S.note({ en: 'Not that one. Look at the corners and sides.', fil: 'Hindi iyan. Tingnan ang mga sulok at gilid.' }); return; }
       at++; S.tone(330 + at * 80, 0, 0.3, 0.35); S.note('');
@@ -139,8 +139,8 @@
       S.want = 'pad';
     }
     S.lay(el, { who: S.who.lola, text: { en: 'Let us draw a fish for the Fiesta, step by step.', fil: 'Gumuhit tayo ng isda para sa Pista, hakbang-hakbang.' },
-      body: '<div id="gtxt" class="gtxt"></div>' + S.padHtml(['k', 'r', 'y', 'b', 'o', 'g', 'v']) +
-        '<div class="row"><button class="btn sbtn hidden" id="gstep" data-act="gstep">' + E(T({ en: 'Next step', fil: 'Susunod na hakbang' })) + ' &#9654;</button></div>' });
+      body: '<div id="gtxt" class="gtxt"></div>' + S.padHtml(['k', 'r', 'y', 'b', 'o', 'g', 'v'],
+        '<button class="btn sbtn hidden" id="gstep" data-act="gstep">' + E(T({ en: 'Next step', fil: 'Susunod na hakbang' })) + ' &#9654;</button>') });
     pad = S.padOn(api, {
       guide: function (ctx) { guide(ctx, 0); },
       onDraw: function () {

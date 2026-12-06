@@ -57,7 +57,7 @@
   function echo(rounds, text) {
     return S.sc(function (el, api) {
       var r = 0, k = 0, busy = true;
-      S.lay(el, { who: S.who.lola, art: S.art.pipo, text: text,
+      S.lay(el, { who: S.who.lola, text: text,
         body: S.xylo() + '<div class="row"><button class="btn sbtn" data-act="hear">&#128266; ' + E(T(S.L.again)) + '</button></div>' });
       function show() {
         busy = true; k = 0; S.want = null;
@@ -106,9 +106,9 @@
   var compose = S.sc(function (el, api) {
     var tune = [], demo = [0, 2, 4, 7], played = false;
     S.lay(el, { who: S.who.lola, text: { en: 'Now make a NEW song for Pipo. Tap the bars. Any notes you like!', fil: 'Ngayon, gumawa ng BAGONG awit para kay Pipo. Pindutin ang mga bara. Kahit anong nota!' },
-      body: '<div id="sco">' + S.score(tune) + '</div>' + S.xylo() + '<div class="row">' +
+      body: '<div class="row"><span id="sco">' + S.score(tune) + '</span> ' +
         '<button class="btn sbtn" id="tplay" data-act="tplay">&#9654; ' + E(T(S.L.play)) + '</button>' +
-        '<button class="btn sbtn" data-act="undo">&#9100; ' + E(T(S.L.undo)) + '</button></div>' });
+        '<button class="btn sbtn" data-act="undo">&#9100; ' + E(T(S.L.undo)) + '</button></div>' + S.xylo() });
     function draw() {
       $('sco').innerHTML = S.score(tune);
       if (tune.length >= 3) { S.win({ en: 'Tap Play to hear your song.', fil: 'Pindutin ang Patugtugin para marinig ang awit mo.' }); } else { $('snext').className = 'btn big go hidden'; S.note(''); }
