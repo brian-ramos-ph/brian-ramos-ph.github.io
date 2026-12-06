@@ -277,37 +277,132 @@
   };
 
   /* ---------- the map ---------- */
+  // Spot positions in percent of the map box. The map art uses a 100 x 62 drawing space.
   var SPOTS = {
-    reading: [27, 30], math: [64, 27], science: [82, 56],
-    village: [50, 52], studio: [20, 66], plaza: [55, 80]
+    reading: [26, 31], math: [65, 28], science: [83, 57],
+    village: [49, 50], studio: [19, 66], plaza: [56, 82]
+  };
+  var MAPH = 62;
+  function tone(lit, color, gray) { return lit ? color : gray; }
+  // One small drawing per place, centered on 0,0 and about 12 units wide.
+  var LANDMARKS = {
+    reading: function (lit) {
+      return '<rect x="-1.4" y="0" width="2.8" height="6" fill="' + tone(lit, '#8a5a2b', '#8d8d8d') + '"/>' +
+        '<circle cx="-3.2" cy="-1.5" r="3.6" fill="' + tone(lit, '#4caf50', '#a9a9a9') + '"/>' +
+        '<circle cx="3.2" cy="-1.5" r="3.6" fill="' + tone(lit, '#43a047', '#a2a2a2') + '"/>' +
+        '<circle cx="0" cy="-4.4" r="4" fill="' + tone(lit, '#66bb6a', '#b4b4b4') + '"/>' +
+        '<rect x="-1" y="2.4" width="2" height="3.6" rx="1" fill="' + tone(lit, '#4a2f14', '#6f6f6f') + '"/>' +
+        '<rect x="-2.6" y="-4" width="2.2" height="1.6" fill="' + tone(lit, '#7b5cc4', '#8a8a8a') + '"/>' +
+        '<rect x="0.6" y="-2.2" width="2.2" height="1.6" fill="' + tone(lit, '#ffd54f', '#c9c9c9') + '"/>';
+    },
+    math: function (lit) {
+      var a = tone(lit, '#e8853a', '#8f8f8f'), b = tone(lit, '#fff3e0', '#d5d5d5');
+      return '<rect x="-5" y="-1" width="10" height="7" fill="' + tone(lit, '#ffe0b2', '#bdbdbd') + '"/>' +
+        '<path d="M-6 -1 L-4.5 -5 L4.5 -5 L6 -1 Z" fill="' + a + '"/>' +
+        '<path d="M-3 -5 L-3.6 -1 L-1.2 -1 L-1 -5 Z M1 -5 L1.2 -1 L3.6 -1 L3 -5 Z" fill="' + b + '"/>' +
+        '<rect x="-4" y="2" width="8" height="1.2" fill="' + tone(lit, '#8a5a2b', '#7d7d7d') + '"/>' +
+        '<circle cx="-2.4" cy="1.1" r="1" fill="' + tone(lit, '#e53935', '#8a8a8a') + '"/>' +
+        '<circle cx="0" cy="1.1" r="1" fill="' + tone(lit, '#fdd835', '#c2c2c2') + '"/>' +
+        '<circle cx="2.4" cy="1.1" r="1" fill="' + tone(lit, '#7cb342', '#9c9c9c') + '"/>';
+    },
+    science: function (lit) {
+      return '<circle cx="4" cy="-5" r="2.6" fill="' + tone(lit, '#ffca28', '#c4c4c4') + '"/>' +
+        '<ellipse cx="-2" cy="-4.6" rx="3.6" ry="1.8" fill="' + tone(lit, '#ffffff', '#dcdcdc') + '"/>' +
+        '<rect x="-6" y="3.6" width="12" height="2.4" rx="1" fill="' + tone(lit, '#795548', '#7f7f7f') + '"/>' +
+        '<path d="M-4 3.6 L-4 0.4 M0 3.6 L0 -1 M4 3.6 L4 0.8" stroke="' + tone(lit, '#2e7d32', '#8c8c8c') + '" stroke-width="0.7" fill="none"/>' +
+        '<circle cx="-4" cy="0" r="1.4" fill="' + tone(lit, '#ec407a', '#a6a6a6') + '"/>' +
+        '<circle cx="0" cy="-1.6" r="1.6" fill="' + tone(lit, '#ffee58', '#cdcdcd') + '"/>' +
+        '<circle cx="4" cy="0.4" r="1.4" fill="' + tone(lit, '#ab47bc', '#999999') + '"/>';
+    },
+    village: function (lit) {
+      return '<rect x="-6" y="0" width="5.4" height="5.6" fill="' + tone(lit, '#fff8e1', '#cfcfcf') + '"/>' +
+        '<path d="M-7 0 L-3.3 -3.6 L0.4 0 Z" fill="' + tone(lit, '#e05a7a', '#8e8e8e') + '"/>' +
+        '<rect x="-4.2" y="2.4" width="1.8" height="3.2" fill="' + tone(lit, '#8a5a2b', '#777777') + '"/>' +
+        '<rect x="0.8" y="-1.4" width="5.6" height="7" fill="' + tone(lit, '#e1f5fe', '#c4c4c4') + '"/>' +
+        '<path d="M-0.2 -1.4 L3.6 -5.2 L7.4 -1.4 Z" fill="' + tone(lit, '#f4a340', '#9a9a9a') + '"/>' +
+        '<rect x="2.6" y="0.4" width="2" height="2" fill="' + tone(lit, '#4fc3f7', '#aaaaaa') + '"/>';
+    },
+    studio: function (lit) {
+      return '<rect x="-5" y="-2" width="10" height="8" rx="1" fill="' + tone(lit, '#e3f2fd', '#cacaca') + '"/>' +
+        '<path d="M-6 -2 L0 -6 L6 -2 Z" fill="' + tone(lit, '#2f9bd6', '#8b8b8b') + '"/>' +
+        '<ellipse cx="0" cy="2" rx="3.4" ry="2.6" fill="' + tone(lit, '#d7a86e', '#9d9d9d') + '"/>' +
+        '<circle cx="-1.6" cy="1.2" r="0.7" fill="' + tone(lit, '#e53935', '#777777') + '"/>' +
+        '<circle cx="0.2" cy="0.6" r="0.7" fill="' + tone(lit, '#fdd835', '#dddddd') + '"/>' +
+        '<circle cx="1.8" cy="1.6" r="0.7" fill="' + tone(lit, '#1e88e5', '#858585') + '"/>' +
+        '<circle cx="0" cy="3.2" r="0.7" fill="' + tone(lit, '#43a047', '#909090') + '"/>';
+    },
+    plaza: function (lit) {
+      return '<ellipse cx="0" cy="3" rx="7" ry="3.4" fill="' + tone(lit, '#f0d58a', '#c6c6c6') + '"/>' +
+        '<path d="M-4 3 L4 3" stroke="' + tone(lit, '#ffffff', '#e2e2e2') + '" stroke-width="0.5"/>' +
+        '<path d="M0 3 L0 -4" stroke="' + tone(lit, '#6d4c41', '#7b7b7b') + '" stroke-width="0.6"/>' +
+        '<path d="M0 -4 L4.4 -2.8 L0 -1.4 Z" fill="' + tone(lit, '#d6a62f', '#8f8f8f') + '"/>' +
+        '<circle cx="-3.4" cy="1.6" r="1.3" fill="' + tone(lit, '#ffffff', '#dedede') + '" stroke="' + tone(lit, '#555', '#888') + '" stroke-width="0.3"/>';
+    }
+  };
+  function palm(x, y, lit) {
+    return '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<path d="M0 0 Q0.6 -2.6 0.2 -5" stroke="' + tone(lit, '#8a5a2b', '#8a8a8a') + '" stroke-width="0.7" fill="none"/>' +
+      '<path d="M0.2 -5 Q-2.4 -6.2 -3.4 -4.2 M0.2 -5 Q2.8 -6.4 3.8 -4.2 M0.2 -5 Q-1 -7.6 -2.6 -7 M0.2 -5 Q1.6 -7.8 3 -6.8" stroke="' + tone(lit, '#2e9d4f', '#9c9c9c') + '" stroke-width="0.8" fill="none" stroke-linecap="round"/></g>';
+  }
+  Island.mapArt = function (lit, awake) {
+    var any = awake > 0, all = awake >= 6, id, i, s = '', sx, sy;
+    var c = SPOTS.village;
+    s += '<rect x="0" y="0" width="100" height="' + MAPH + '" fill="' + tone(any, '#7fd0ea', '#b9c3c9') + '"/>';
+    // waves and a little boat
+    s += '<path d="M4 8 q2 -1.4 4 0 t4 0 M84 6 q2 -1.4 4 0 t4 0 M3 56 q2 -1.4 4 0 t4 0 M86 50 q2 -1.4 4 0 t4 0" stroke="' + tone(any, '#d9f3fb', '#d0d6da') + '" stroke-width="0.5" fill="none"/>';
+    s += '<g transform="translate(91 14)"><path d="M-3 0 L3 0 L2 1.6 L-2 1.6 Z" fill="' + tone(any, '#8a5a2b', '#888') + '"/><path d="M0 0 L0 -4 L2.6 -0.6 Z" fill="' + tone(any, '#fff', '#ddd') + '"/></g>';
+    // beach and land
+    s += '<path d="M6 32 Q4 9 32 6 Q60 1 80 9 Q98 17 95 37 Q93 56 66 58 Q40 63 19 54 Q6 47 6 32 Z" fill="' + tone(any, '#f0e2a8', '#cfcfc7') + '"/>';
+    s += '<path d="M11 32 Q10 13 34 10 Q60 6 77 13 Q92 20 90 36 Q88 51 64 53 Q40 57 22 50 Q11 44 11 32 Z" fill="' + ['#aab3a6', '#a3c79c', '#94cf8c', '#85d57d', '#76da70', '#69de64', '#5fe35c'][Math.min(awake, 6)] + '"/>';
+    // mountain at the back
+    s += '<path d="M38 20 L46 7 L54 20 Z" fill="' + tone(awake >= 2, '#7d9a7a', '#989898') + '"/><path d="M43.4 11.2 L46 7 L48.6 11.2 Q46 12.6 43.4 11.2 Z" fill="' + tone(awake >= 2, '#ffffff', '#d8d8d8') + '"/>';
+    s += '<path d="M47 20 L53 11 L59 20 Z" fill="' + tone(awake >= 2, '#8fae8a', '#a6a6a6') + '"/>';
+    // rainbow when every place has its color back
+    if (all) {
+      s += '<path d="M30 20 Q46 -2 62 20" stroke="#e53935" stroke-width="0.9" fill="none"/><path d="M31.4 20 Q46 0.4 60.6 20" stroke="#fdd835" stroke-width="0.9" fill="none"/><path d="M32.8 20 Q46 2.8 59.2 20" stroke="#43a047" stroke-width="0.9" fill="none"/><path d="M34.2 20 Q46 5.2 57.8 20" stroke="#1e88e5" stroke-width="0.9" fill="none"/>';
+    }
+    // paths from the village to every other place
+    for (i = 0; i < Island.order.length; i++) {
+      id = Island.order[i];
+      if (id === 'village' || !SPOTS[id]) { continue; }
+      sx = SPOTS[id][0]; sy = SPOTS[id][1] * MAPH / 100;
+      s += '<path d="M' + c[0] + ' ' + (c[1] * MAPH / 100) + ' Q' + ((c[0] + sx) / 2 + 3) + ' ' + ((c[1] * MAPH / 100 + sy) / 2 - 2) + ' ' + sx + ' ' + sy + '" stroke="' + tone(lit[id] || lit.village, '#f7e9b5', '#c9c9c0') + '" stroke-width="1.4" stroke-dasharray="1.6 1.2" fill="none" stroke-linecap="round"/>';
+    }
+    s += palm(14, 38, any) + palm(88, 30, any) + palm(38, 55, any) + palm(74, 52, any) + palm(33, 13, any);
+    // the six places
+    for (i = 0; i < Island.order.length; i++) {
+      id = Island.order[i];
+      if (!SPOTS[id] || !LANDMARKS[id]) { continue; }
+      s += '<g transform="translate(' + SPOTS[id][0] + ' ' + (SPOTS[id][1] * MAPH / 100 - 2.5) + ')">' +
+        '<ellipse cx="0" cy="6.2" rx="7" ry="1.6" fill="rgba(0,0,0,0.12)"/>' + LANDMARKS[id](!!lit[id]) + '</g>';
+    }
+    return '<svg class="mapart" viewBox="0 0 100 ' + MAPH + '">' + s + '</svg>';
   };
   Island.goMap = function () {
     current = Island.goMap;
-    var i, id, a, awake = 0, spots = '', total = 0, lit;
-    for (i = 0; i < Island.order.length; i++) { if (Island.chaptersDone(Island.order[i]) > 0) { awake++; } }
+    var i, id, a, awake = 0, spots = '', total = 0, lit = {}, here, stars;
+    for (i = 0; i < Island.order.length; i++) {
+      id = Island.order[i];
+      lit[id] = Island.chaptersDone(id) > 0;
+      if (lit[id]) { awake++; }
+    }
     for (i = 0; i < Island.order.length; i++) {
       id = Island.order[i]; a = Island.areas[id];
-      if (!a) { continue; }
+      if (!a || !SPOTS[id]) { continue; }
       total++;
-      lit = Island.chaptersDone(id) > 0;
-      spots += '<button class="spot' + (lit ? ' lit' : '') + '" data-act="area" data-id="' + id + '" style="left:' + SPOTS[id][0] + '%;top:' + SPOTS[id][1] + '%;' + (lit ? 'background:' + a.color : '') + '">' +
-        '<span class="spoticon">' + a.icon + '</span><span class="spotname">' + esc(t(a.name)) + '</span>' +
-        (Island.starsFor(id) ? '<span class="spotstars">&#11088; ' + Island.starsFor(id) + '</span>' : '') + '</button>';
+      stars = Island.starsFor(id);
+      spots += '<button class="spot' + (lit[id] ? ' lit' : '') + '" data-act="area" data-id="' + id + '" style="left:' + SPOTS[id][0] + '%;top:' + SPOTS[id][1] + '%">' +
+        '<span class="spotname" style="background:' + (lit[id] ? a.color : '#8c8c8c') + '">' + esc(t(a.name)) +
+        (stars ? ' <span class="spotstars">&#9733;' + stars + '</span>' : '') + '</span></button>';
     }
-    var greens = ['#aab3a6', '#9dbb98', '#8cc487', '#7bcc78', '#69d267', '#5ad65a', '#4fdc55'];
-    var sands = ['#cfcfc7', '#e6dcae'];
-    var seas = ['#b9c3c9', '#7fd0ea'];
+    here = SPOTS[Island.state.lastArea] || null;
     Island.show(
       '<div class="screen mapscreen">' + bar(t(L.title), '#35618f', 'title') +
       '<p class="hint">' + esc(t(L.mapHint)) + ' &nbsp; ' + esc(t(L.restored)) + ': ' + awake + ' / ' + total + '</p>' +
-      '<div class="map" style="background:' + seas[awake > 0 ? 1 : 0] + '">' +
-      '<svg class="mapart" viewBox="0 0 100 75" preserveAspectRatio="none">' +
-      '<path d="M8 40 Q6 12 34 9 Q60 2 80 12 Q98 22 94 46 Q92 68 66 71 Q40 78 20 66 Q8 58 8 40 Z" fill="' + sands[awake > 0 ? 1 : 0] + '"/>' +
-      '<path d="M13 40 Q12 17 36 14 Q60 8 77 17 Q92 26 89 45 Q87 63 64 66 Q40 72 23 62 Q13 55 13 40 Z" fill="' + greens[Math.min(awake, 6)] + '"/>' +
-      '</svg>' + spots +
-      '<div class="mapme">' + Island.heroSvg(Island.state.hero, 60) + '</div>' +
+      '<div class="map">' + Island.mapArt(lit, awake) + spots +
+      '<div class="mapme" style="' + (here ? 'left:' + (here[0] - 14) + '%;top:' + (here[1] - 13) + '%' : 'left:3%;top:74%') + '">' + Island.heroSvg(Island.state.hero, 56) + '</div>' +
       '</div></div>',
-      { area: function (el) { Island.goArea(el.getAttribute('data-id')); } });
+      { area: function (el) { Island.state.lastArea = el.getAttribute('data-id'); Island.save(); Island.goArea(el.getAttribute('data-id')); } });
   };
 
   /* ---------- an area and its chapters ---------- */

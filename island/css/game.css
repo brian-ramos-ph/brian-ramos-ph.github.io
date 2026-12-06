@@ -54,18 +54,21 @@ button { font-family: inherit; font-size: inherit; color: inherit; margin: 0; cu
 
 /* map */
 .hint { font-size: 18px; margin: 10px; color: #4c6375; }
-.map { position: relative; margin: 0 12px; border-radius: 22px; overflow: hidden; height: 0; padding-top: 62%; }
+.map { position: relative; margin: 0 12px; border-radius: 22px; overflow: hidden; height: 0; padding-top: 62%; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.12); box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
 .mapart { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .spot {
-  position: absolute; width: 21%; margin: -7% 0 0 -10.5%; padding: 8px 4px 9px; border: 4px solid #fff; border-radius: 18px;
-  background: #b4b4b4; color: #fff; text-align: center;
-  -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.22); box-shadow: 0 4px 0 rgba(0,0,0,0.22);
+  position: absolute; width: 22%; height: 30%; padding: 0; border: 0; background: none;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
 }
-.spot .spoticon { display: block; font-size: 40px; line-height: 1.15; -webkit-filter: grayscale(1); filter: grayscale(1); }
-.spot.lit .spoticon { -webkit-filter: none; filter: none; }
-.spotname { display: block; font-size: 16px; font-weight: bold; line-height: 1.15; }
-.spotstars { display: block; font-size: 14px; }
-.mapme { position: absolute; left: 4%; bottom: 3%; }
+.spotname {
+  position: absolute; left: 50%; bottom: 0; white-space: nowrap; padding: 5px 12px; border-radius: 14px; border: 3px solid #fff;
+  color: #fff; font-size: 17px; font-weight: bold; line-height: 1.15;
+  -webkit-transform: translateX(-50%); transform: translateX(-50%);
+  -webkit-box-shadow: 0 3px 0 rgba(0,0,0,0.2); box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+}
+.spot:active .spotname { bottom: -3px; }
+.spotstars { color: #ffe066; }
+.mapme { position: absolute; pointer-events: none; }
 
 /* area */
 .areahead { padding: 12px; }
@@ -119,9 +122,8 @@ button { font-family: inherit; font-size: inherit; color: inherit; margin: 0; cu
   .passage { font-size: 24px; }
   .btn.opt, .btn.tile { font-size: 26px; min-width: 120px; padding: 14px; }
   .slot { min-width: 70px; height: 66px; font-size: 30px; }
-  .spot .spoticon { font-size: 26px; }
-  .spotname { font-size: 11px; }
-  .spot { padding: 4px 2px; border-width: 3px; }
+  .spotname { font-size: 10px; padding: 2px 6px; border-width: 2px; }
+  .mapme .art { width: 34px; height: 34px; }
   .btn.big { font-size: 21px; min-width: 200px; }
 }
 .track { font-size: 22px; margin: 18px 0 4px; color: #4c6375; }
