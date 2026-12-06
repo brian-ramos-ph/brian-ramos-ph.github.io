@@ -526,6 +526,61 @@
     S('kiko', K.pic.duo('&#128102;', '&#127928;'), 'Every game needs cheering and music! My band will play on Lantern Night. Help us build a stage!', 'Kailangan ng bawat laro ang hiyawan at musika! Tutugtog ang banda ko sa Gabi ng mga Parol. Tulungan mo kaming gumawa ng entablado!')
   ]);
 
+  /* ===== 11. The Music Stage: sound and number patterns, thirds, longer times, a vote ===== */
+  var N = { c: K.item('clap'), b: K.item('bell'), n: K.item('note') };
+  var songs = [{ id: 'a', art: K.em('&#127928;'), label: x('Guitar song', 'Awit sa gitara'), n: 6 }, { id: 'b', art: K.em('&#128276;'), label: x('Bell song', 'Awit sa kampana'), n: 4 },
+    { id: 'c', art: K.em('&#128079;'), label: x('Clapping song', 'Awit na may palakpak'), n: 7 }, { id: 'd', art: K.em('&#127908;'), label: x('Solo song', 'Awit na solo'), n: 3 }];
+  chapter('music-stage', 'The Music Stage', 'Ang Entablado ng Musika', [
+    S('kiko', K.pic.duo('&#128102;', '&#127928;'), 'This is my band, the Rolling Notes. Music is full of patterns. Listen, look, and play along!', 'Ito ang banda ko, ang Rolling Notes. Puno ng pattern ang musika. Makinig, tumingin, at sumabay!'),
+    K.pattern({ who: 'kiko', seq: ['c', 'c', 'b', 'c', 'c', 'b', 'c', 'c', 'b'], show: 4, tiles: N, extra: ['n'],
+      text: x('Our first beat goes clap, clap, bell. Keep the beat going!', 'Ang unang kumpas namin ay palakpak, palakpak, kampana. Ituloy ang kumpas!'),
+      win: x('Clap, clap, bell. Clap, clap, bell. You have rhythm!', 'Palakpak, palakpak, kampana. Paulit-ulit. May ritmo ka!') }),
+    K.pattern({ who: 'maya', seq: ['n', 'b', 'n', 'c', 'n', 'b', 'n', 'c'], show: 5, tiles: N,
+      text: x('I sing this part. It is a longer pattern. Find where it starts again.', 'Ako ang kakanta sa bahaging ito. Mas mahaba ang pattern. Hanapin kung saan ito umuulit.'),
+      win: x('Note, bell, note, clap. Then it starts again.', 'Nota, kampana, nota, palakpak. Tapos uulit.') }),
+    K.pattern({ who: 'kiko', cls: 'num', seq: ['3', '6', '9', '12', '15', '18'], show: 3, extra: ['14', '16'],
+      text: x('Numbers can make patterns too. The drum hits on these counts. What comes next?', 'May pattern din ang mga bilang. Sa mga bilang na ito pumapalo ang tambol. Ano ang kasunod?'),
+      hint: x('Each number is 3 more than the one before.', 'Dagdag na 3 ang bawat bilang mula sa nauna.'),
+      win: x('Add 3 each time: 3, 6, 9, 12, 15, 18.', 'Dagdag 3 bawat isa: 3, 6, 9, 12, 15, 18.') }),
+    K.pattern({ who: 'liza', cls: 'num', seq: ['50', '45', '40', '35', '30', '25'], show: 3, extra: ['20', '32'],
+      text: x('I count down the seats still empty. This pattern goes down. Finish it!', 'Binibilang ko pababa ang mga bakanteng upuan. Pababa ang pattern na ito. Tapusin mo!'),
+      hint: x('Each number is 5 less than the one before.', 'Bawas na 5 ang bawat bilang mula sa nauna.'),
+      win: x('Take away 5 each time.', 'Bawas 5 bawat isa.') }),
+    K.groups({ who: 'ben', plates: 4, each: 6, item: 'star', rows: true,
+      text: x('I built 4 rows for the seats. Put 6 seats in every row. A star marks a seat.', 'Gumawa ako ng 4 na hanay para sa mga upuan. Maglagay ng 6 na upuan sa bawat hanay. Bituin ang tanda ng upuan.'),
+      ask: { text: x('How many seats are there in all?', 'Ilan lahat ang upuan?'), hint: x('Count by sixes, or add 6 + 6 + 6 + 6.', 'Magbilang nang anim-anim, o pagsamahin ang 6 + 6 + 6 + 6.') } }),
+    K.cut({ who: 'sela', shape: 'bar', parts: 3, need: 1, kind: 'ube', face: '&#128102;', to: x('Kiko\'s plate', 'Plato ni Kiko'),
+      text: x('A snack for the three band members! This ube cake has 3 equal parts. Each part is one third. Give Kiko one third.', 'Meryenda para sa tatlong miyembro ng banda! May 3 magkasinlaking bahagi ang ube cake. Sangkatlo ang bawat isa. Bigyan si Kiko ng sangkatlo.'),
+      hint: x('One third is 1 of the 3 equal parts.', 'Ang sangkatlo ay 1 sa 3 magkasinlaking bahagi.'),
+      win: x('One third for Kiko. Two thirds are left for his friends.', 'Sangkatlo para kay Kiko. Dalawang sangkatlo ang natira para sa mga kaibigan niya.') }),
+    K.count({ who: 'sela', wants: [{ item: 'puto', n: 4, pile: 12 }], to: x('For the band', 'Para sa banda'),
+      text: x('I made 12 puto. One third of them are for the band. Put the band\'s share in the basket.', 'Gumawa ako ng 12 puto. Sangkatlo nito ay para sa banda. Ilagay sa basket ang parte ng banda.'),
+      hint: x('Think of 3 equal groups of puto. One group is one third.', 'Isipin ang 3 magkakaparehong pangkat ng puto. Sangkatlo ang isang pangkat.'),
+      win: x('One third of 12 is 4.', 'Ang sangkatlo ng 12 ay 4.') }),
+    K.clock({ who: 'kiko', h: 5, m: 30, from: { h: 4, m: 0 }, step: 30, sign: false,
+      text: x('Practice starts at 4:00. We play for 1 hour and 30 minutes. Show the time we finish.', 'Alas-4:00 ang simula ng ensayo. 1 oras at 30 minuto kaming tutugtog. Ipakita ang oras ng tapos namin.'),
+      hint: x('One hour after 4:00 is 5:00. Then add 30 minutes.', 'Isang oras pagkatapos ng 4:00 ay 5:00. Saka idagdag ang 30 minuto.'),
+      win: x('4:00 and 1 hour 30 minutes more is 5:30.', 'Ang 4:00 at 1 oras at 30 minuto pa ay 5:30.') }),
+    K.clock({ who: 'maya', mode: 'read', h: 6, m: 20, step: 5,
+      text: x('The show begins when the clock looks like this. Set the sign so people know.', 'Magsisimula ang palabas kapag ganito ang orasan. Itakda ang karatula para malaman ng mga tao.'),
+      hint: x('The long hand is on 4. Count by fives: 5, 10, 15, 20.', 'Nasa 4 ang mahabang kamay. Magbilang nang lima-lima: 5, 10, 15, 20.'),
+      win: x('6:20. Twenty minutes past six.', '6:20. Dalawampung minuto makalipas ang alas-sais.') }),
+    K.make({ who: 'nena', tags: [{ art: K.em('&#127915;'), p: 15 }, { art: K.em('&#127915;'), p: 15 }, { art: K.em('&#127915;'), p: 15 }], target: 45, pieces: [5, 10, 20], go: pay,
+      text: x('Three tickets for the show, please! Each ticket is ₱15. How much do I pay?', 'Tatlong tiket para sa palabas! ₱15 ang bawat tiket. Magkano ang babayaran ko?'),
+      hint: x('15 + 15 + 15. Two fifteens are 30.', '15 + 15 + 15. Ang dalawang 15 ay 30.'),
+      win: x('3 × ₱15 = ₱45.', '3 × ₱15 = ₱45.') }),
+    K.chart({ who: 'kiko', rows: songs, build: true, pick: { text: x('Which song got the most votes? Tap its picture.', 'Aling awit ang may pinakamaraming boto? Pindutin ang larawan nito.'), id: 'c', hint: x('Find the tallest bar.', 'Hanapin ang pinakamataas na bar.') },
+      text: x('People voted for the last song. Turn the tally into a graph. Tap + to raise each bar.', 'Bumoto ang mga tao para sa huling awit. Gawing graph ang tally. Pindutin ang + para itaas ang bawat bar.'),
+      win: x('The clapping song wins with 7 votes!', 'Panalo ang awit na may palakpak, 7 boto!') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('Imagine you are on the stage and you forget the words of the song. What would you do?', 'Isipin mong nasa entablado ka at nakalimutan mo ang mga salita ng awit. Ano ang gagawin mo?'),
+      options: [
+        { label: x('Smile and hum the tune', 'Ngumiti at i-hum ang himig'), reply: x('The beat goes on, and so do you.', 'Tuloy ang kumpas, tuloy ka rin.') },
+        { label: x('Look at a friend for help', 'Tumingin sa kaibigan para humingi ng tulong'), reply: x('That is what a band is for.', 'Para diyan ang banda.') },
+        { label: x('Clap the pattern instead', 'Pumalakpak na lang ayon sa pattern'), reply: x('Clap, clap, bell! The crowd joins in.', 'Palakpak, palakpak, kampana! Sasabay ang mga tao.') }] }),
+    S('nena', K.pic.duo('&#128105;', '&#127982;'), 'The stage is ready, the stalls are full. Tomorrow night we light the lanterns. The whole island is coming!', 'Handa na ang entablado, puno na ang mga puwesto. Bukas ng gabi, sisindihan natin ang mga parol. Darating ang buong isla!')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },
