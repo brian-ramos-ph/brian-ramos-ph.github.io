@@ -219,6 +219,17 @@
 .rf-opt.rf-pick { font-size: 34px; min-width: 200px; background: #fff; }
 .rf-opt.rf-pick .rf-pic { font-size: 70px; }
 
+/* who is asking, what you have collected, which step comes first */
+.rf-asker { display: inline-block; vertical-align: middle; font-size: 62px; line-height: 1; margin-right: 8px; }
+.rf-asker + .rf-cword { vertical-align: middle; background: #f1e8ff; border-radius: 22px 22px 22px 4px; }
+.rf-tray { padding: 2px 0 0; }
+.rf-got { display: inline-block; width: 52px; height: 52px; line-height: 52px; margin: 0 4px; border-radius: 50%; background: #dfe8ee; font-size: 30px; overflow: hidden; vertical-align: middle; }
+.rf-got.on { background: #fff; -webkit-box-shadow: 0 0 0 3px #58c47a; box-shadow: 0 0 0 3px #58c47a; }
+.rf-got .rf-many, .rf-got .rf-pair, .rf-got .rf-stack { font-size: 0.45em; }
+.rf-num { display: inline-block; width: 36px; height: 36px; line-height: 36px; margin: 0 6px; border-radius: 50%; background: #c9cfd6; color: #fff; font-size: 20px; font-weight: bold; vertical-align: middle; }
+.rf-go > .rf-num { background: #7b3fbf; -webkit-animation: rf-pulse 0.9s infinite; animation: rf-pulse 0.9s infinite; }
+.rf-nudge { -webkit-animation: rf-bob 0.8s ease-in-out 5; animation: rf-bob 0.8s ease-in-out 5; }
+
 /* dress-up */
 .rf-dress { margin: 4px auto; padding: 8px; border-radius: 22px; background: #fff0f5; max-width: 900px; }
 .rf-dside { display: inline-block; vertical-align: middle; }
