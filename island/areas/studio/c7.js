@@ -2,7 +2,7 @@
 (function () {
   var S = Island.studio, T = Island.t, E = Island.esc, $ = S.$, uid = 0;
   var SKINS = ['#f3c9a0', '#d9a066', '#a8703f'], HAIRS = ['short', 'pony', 'pig'];
-  var DEF = { a: '0p00', b: '3b00', me: '2g00', k: '2o00', s: '1y00', w: '3b00', p: '0r00' };
+  var DEF = { a: '0p00', b: '3b00', me: '2g00', k: '2o00', s: '1y05', w: '3b07', p: '0r06' };
 
   // An outfit is 4 characters: shape number, color letter, pattern number, extra number.
   S.outfit = function (who) { var o = S.D()['out' + who]; return (o && o.length === 4) ? o : DEF[who]; };
