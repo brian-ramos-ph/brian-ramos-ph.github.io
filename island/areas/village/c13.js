@@ -9,7 +9,7 @@
     return V.game(function (el, api) {
       var on = [], n = 0;
       function draw() {
-        var i, s = h.bubble(h.T(B('Help Nene make a card for Papa. Tap three or more stickers.', 'Tulungan si Nene na gumawa ng kard para kay Papa. Pumindot ng tatlo o higit pang sticker.'))) + '<div class="v-split"><div class="v-card2">' + h.who('nene', n >= 3 ? 'happy' : 'sad', 80) + '<div class="v-stk">';
+        var i, s = h.bubble(h.T(B('Help Nene make a card for Papa. Add three stickers or more.', 'Tulungan si Nene na gumawa ng kard para kay Papa. Maglagay ng tatlong sticker o higit pa.'))) + '<div class="v-split"><div class="v-card2">' + h.who('nene', n >= 3 ? 'happy' : 'sad', 80) + '<div class="v-stk">';
         for (i = 0; i < S.length; i++) { if (on[i]) { s += '<span>' + S[i] + '</span>'; } }
         s += '</div></div><div class="v-mk">';
         for (i = 0; i < S.length; i++) { s += '<button class="dot v-tr' + (on[i] ? ' on' : '') + '" data-act="stk" data-i="' + i + '">' + S[i] + '</button>'; }
@@ -28,22 +28,22 @@
     id: 'ulan',
     title: B('Nene\'s Rainy Day', 'Ang Maulang Araw ni Nene'),
     scenes: [
-      V.say('lola', 'sad', B('Rain, rain, rain. The beach picnic is canceled. And look, Nene is sitting all alone by the window.', 'Ulan nang ulan. Hindi na tuloy ang piknik sa dalampasigan. At tingnan mo, mag-isang nakaupo si Nene sa may bintana.'), { art: h.em('&#9748;') }),
+      V.say('lola', 'sad', B('Rain, rain, rain. The picnic is canceled, and Nene sits alone by the window.', 'Ulan nang ulan. Wala nang piknik, at mag-isa si Nene sa may bintana.'), { art: h.em('&#9748;') }),
       V.ask({ who: 'nene', mood: 'sad',
-        prompt: B('Nene waited all week for the picnic. Now it cannot happen. What is this feeling called?', 'Buong linggong hinintay ni Nene ang piknik. Ngayon, hindi na ito matutuloy. Ano ang tawag sa damdaming ito?'),
+        prompt: B('Nene waited all week for the picnic. Now it cannot happen.', 'Buong linggong hinintay ni Nene ang piknik. Ngayon, hindi na ito matutuloy.'),
         options: [
-          { w: B('disappointed', 'nadismaya'), mood: 'sad', ok: true, reply: B('Yes. Disappointed is when something you hoped for does not happen.', 'Tama. Nadidismaya ka kapag hindi nangyari ang inaasahan mo.') },
+          { w: B('disappointed', 'nadismaya'), mood: 'sad', ok: true, reply: B('Disappointed is when something you hoped for does not happen.', 'Nadidismaya ka kapag hindi nangyari ang inaasahan mo.') },
           { w: B('scared', 'natatakot'), mood: 'scared', reply: B('Scared is when something feels unsafe. Look at Nene again.', 'Natatakot ka kapag parang hindi ka ligtas. Tingnan ulit si Nene.') },
-          { w: B('proud', 'ipinagmamalaki ang sarili'), mood: 'proud', reply: B('Proud is feeling good about what you did. Look at Nene again.', 'Masaya ka sa nagawa mo kapag ganoon. Tingnan ulit si Nene.') }] }),
-      V.say('nene', 'cry', B('And Papa was going to call today from his ship. But the storm cut the signal. I miss him.', 'At tatawag sana si Papa ngayon mula sa barko niya. Pero nawalan ng signal dahil sa bagyo. Nami-miss ko siya.')),
+          { w: B('proud', 'taas-noo'), mood: 'proud', reply: B('Proud is feeling good about what you did. Look at Nene again.', 'Masaya ka sa nagawa mo kapag ganoon. Tingnan ulit si Nene.') }] }),
+      V.say('nene', 'cry', B('Papa was going to call from his ship, but the storm cut the signal. I miss him.', 'Tatawag sana si Papa mula sa barko, pero nawalan ng signal. Miss ko na siya.')),
       V.body({ who: 'nene', mood: 'cry',
-        prompt: B('Tap the glowing spots. What is Nene\'s body telling her?', 'Pindutin ang mga umiilaw. Ano ang sinasabi ng katawan ni Nene?'),
+        prompt: B('What is Nene\'s body telling her?', 'Ano ang sinasabi ng katawan ni Nene?'),
         spots: [
           { at: 'chest', icon: '&#128153;', text: B('Her chest aches.', 'Parang kumikirot ang dibdib niya.') },
           { at: 'head', icon: '&#128167;', text: B('Tears want to come out.', 'Gusto nang tumulo ng luha niya.') },
           { at: 'legs', icon: '&#128012;', text: B('Her body feels slow and heavy.', 'Mabagal at mabigat ang katawan niya.') }],
         end: B('Sad feels slow and heavy. Missing someone means you love them.', 'Mabagal at mabigat ang lungkot. Nami-miss mo ang isang tao dahil mahal mo siya.') }),
-      V.say('tala', 'happy', B('It is okay to cry. Tears help the sadness come out. Girls, boys and grown-ups all cry sometimes.', 'Ayos lang umiyak. Tinutulungan ng luha na lumabas ang lungkot. Umiiyak din minsan ang mga babae, lalaki, at matatanda.')),
+      V.say('tala', 'happy', B('It is okay to cry. Girls, boys and grown-ups all cry sometimes.', 'Ayos lang umiyak. Umiiyak din minsan ang babae, lalaki, at matatanda.')),
       V.imagine({ who: 'nene', mood: 'cry',
         prompt: B('Nene is crying. You want to help.', 'Umiiyak si Nene. Gusto mong tumulong.'),
         ask: B('What will you do?', 'Ano ang gagawin mo?'),
@@ -54,18 +54,18 @@
             text: B('Nene leans on you. She still feels sad, but not alone.', 'Sumandal si Nene sa iyo. Malungkot pa rin siya, pero hindi na nag-iisa.') }],
         win: B('We do not have to fix a sad feeling. We can just stay close.', 'Hindi natin kailangang alisin ang lungkot. Puwedeng samahan lang natin.') }),
       V.find({ who: 'nene', mood: 'sad',
-        prompt: B('What helps a sad friend? Tap the kind things.', 'Ano ang nakakatulong sa malungkot na kaibigan? Pindutin ang mga mabait na gawain.'),
+        prompt: B('What helps a sad friend?', 'Ano ang nakakatulong sa malungkot na kaibigan?'),
         tiles: [
-          { icon: '&#128107;', label: B('sit with them', 'samahan sila'), ok: true, reply: B('Yes. Just being there helps.', 'Tama. Nakakatulong na ang pagsama mo.') },
-          { icon: '&#128066;', label: B('listen', 'makinig'), ok: true, reply: B('Yes. Listening is a gift.', 'Tama. Regalo ang pakikinig.') },
-          { icon: '&#128172;', label: B('ask what they need', 'itanong kung ano ang kailangan nila'), ok: true, reply: B('Yes. Everyone needs something different.', 'Tama. Iba-iba ang kailangan ng bawat isa.') },
-          { icon: '&#128149;', label: B('offer a hug, and ask first', 'mag-alok ng yakap, at magtanong muna'), ok: true, reply: B('Yes. Ask first, then hug.', 'Tama. Magtanong muna, saka yumakap.') },
+          { icon: '&#128107;', label: B('sit with them', 'samahan sila'), ok: true, reply: B('Just being there helps.', 'Nakakatulong na ang pagsama mo.') },
+          { icon: '&#128066;', label: B('listen', 'makinig'), ok: true, reply: B('Listening is a gift.', 'Regalo ang pakikinig.') },
+          { icon: '&#128172;', label: B('ask what they need', 'itanong kung ano ang kailangan nila'), ok: true, reply: B('Everyone needs something different.', 'Iba-iba ang kailangan ng bawat isa.') },
+          { icon: '&#128149;', label: B('offer a hug, and ask first', 'mag-alok ng yakap, at magtanong muna'), ok: true, reply: B('Ask first, then hug.', 'Magtanong muna, saka yumakap.') },
           { icon: '&#128683;', label: B('say "big kids do not cry"', 'sabihing "hindi umiiyak ang malaki na"'), reply: B('Everyone cries. Those words make sad feelings hide.', 'Lahat ay umiiyak. Itinatago lang ang lungkot kapag ganyan ang sinabi.') },
           { icon: '&#128227;', label: B('tell everyone about it', 'ikuwento sa lahat'), reply: B('Her feelings are hers to share.', 'Siya ang magpapasya kung kanino niya sasabihin ang nararamdaman niya.') }],
         end: B('You know how to comfort a friend.', 'Marunong kang umaliw ng kaibigan.') }),
       card(),
       V.pick({ key: 'sad', need: 2,
-        prompt: B('What helps YOU when you feel sad? Pick 2 or more.', 'Ano ang nakakatulong sa IYO kapag malungkot ka? Pumili ng 2 o higit pa.'),
+        prompt: B('What helps YOU when you feel sad?', 'Ano ang nakakatulong sa IYO kapag malungkot ka?'),
         options: [
           { id: 'cry', icon: '&#128167;', w: B('a good cry', 'umiyak') },
           { id: 'hug', icon: '&#128149;', w: B('a hug', 'yakap') },
@@ -86,7 +86,7 @@
             text: B('A blanket on the floor, rice and laughter. A different kind of fun!', 'Banig sa sahig, kanin, at tawanan. Ibang klaseng saya!') }],
         win: B('When a plan changes, we can feel sad AND make a new plan.', 'Kapag nagbago ang plano, puwede tayong malungkot AT gumawa ng bagong plano.') }),
       V.pick({ key: 'thanks', need: 3,
-        prompt: B('At the indoor picnic, everyone shares good things. What are you thankful for? Pick 3 or more.', 'Sa piknik sa loob, nagbahagi ang lahat ng mabubuting bagay. Ano ang ipinagpapasalamat mo? Pumili ng 3 o higit pa.'),
+        prompt: B('What are you thankful for today?', 'Ano ang ipinagpapasalamat mo ngayon?'),
         options: [
           { id: 'family', icon: '&#128106;', w: B('my family', 'pamilya ko') },
           { id: 'friends', icon: '&#128107;', w: B('my friends', 'mga kaibigan ko') },
@@ -97,11 +97,11 @@
           { id: 'body', icon: '&#128170;', w: B('my strong body', 'malakas kong katawan') },
           { id: 'learn', icon: '&#128218;', w: B('learning new things', 'pagkatuto ng bago') }],
         end: B('Noticing good things lights small lanterns inside you.', 'Nagsisindi ng maliliit na parol sa loob mo ang pagpansin sa mabubuting bagay.') }),
-      V.say('nene', 'proud', B('The phone is ringing! The signal is back. It is Papa! I will tell him about my card.', 'Tumutunog ang telepono! May signal na ulit. Si Papa! Ikukuwento ko sa kanya ang kard ko.'), { art: h.em('&#128222;') }),
+      V.say('nene', 'proud', B('The phone is ringing, and it is Papa! I will tell him about my card.', 'Tumutunog ang telepono, at si Papa! Ikukuwento ko ang kard ko.'), { art: h.em('&#128222;') }),
       V.glow({ who: 'nene',
         prompt: B('Tap the lantern to make it shine brighter!', 'Pindutin ang parol para lalo itong lumiwanag!'),
-        words: [B('disappointed', 'nadismaya'), B('missing someone', 'nangungulila'), B('comforted', 'naaliw'), B('thankful', 'nagpapasalamat')],
-        text: B('Nene\'s lantern shines brighter! Sad feelings are okay. Stay close, make a new plan, and notice the good.', 'Lalong lumiwanag ang parol ni Nene! Ayos lang malungkot. Samahan ang isa\'t isa, gumawa ng bagong plano, at pansinin ang mabuti.') })
+        words: [B('disappointed', 'nadismaya'), B('missing someone', 'may nami-miss'), B('comforted', 'naaliw'), B('thankful', 'nagpapasalamat')],
+        text: B('Sad feelings are okay. Stay close, make a new plan, and notice the good.', 'Ayos lang malungkot. Samahan ang isa\'t isa, gumawa ng bagong plano, at pansinin ang mabuti.') })
     ]
   });
 }());

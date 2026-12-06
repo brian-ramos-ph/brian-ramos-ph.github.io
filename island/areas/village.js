@@ -29,7 +29,15 @@
     inB: B('Breathe in', 'Langhap'),
     outB: B('Breathe out', 'Buga'),
     tapL: B('Tap the lantern!', 'Pindutin ang parol!'),
-    pickMore: B('Pick', 'Pumili ng')
+    pickMore: B('Pick {k} or more.', 'Pumili ng {k} o higit pa.'),
+    hSpots: B('Tap the glowing spots.', 'Pindutin ang mga umiilaw.'),
+    hFind: B('Tap the right ones.', 'Pindutin ang mga tama.'),
+    hSort: B('Tap the box where it goes.', 'Pindutin ang kahong paglalagyan.'),
+    hOrder: B('Tap what comes first.', 'Pindutin ang mauuna.'),
+    hWords: B('Tap the words in order.', 'Pindutin ang mga salita nang sunod-sunod.'),
+    hHelp: B('Tap what helps.', 'Pindutin ang makakatulong.'),
+    hWord: B('Tap a word to try it.', 'Pumindot ng salita para subukan.'),
+    findWord: B('Find the feeling word', 'Hanapin ang salita ng damdamin')
   };
   var NUM = {
     en: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
@@ -160,10 +168,12 @@
 
   /* ---------- shared pieces of a scene ---------- */
   // A line of text the player can tap to hear.
-  function line(text, cls) {
-    return '<button class="v-line' + (cls ? ' ' + cls : '') + '" data-act="vsay" data-t="' + E(text) + '">' + E(text) + ' <span class="v-spk">&#128266;</span></button>';
+  function line(text, cls, how) {
+    return '<button class="v-line' + (cls ? ' ' + cls : '') + '" data-act="vsay" data-t="' + E(text + (how ? ' ' + how : '')) + '">' + E(text) + ' <span class="v-spk">&#128266;</span>' +
+      (how ? '<span class="v-how">&#128070; ' + E(how) + '</span>' : '') + '</button>';
   }
-  function bubble(text, head) { return '<div class="bubble v-bub">' + (head ? '<b class="who">' + head + '</b>' : '') + line(text) + '</div>'; }
+  // head: a small label above the line. how: a short "what to tap" hint under it (also read aloud).
+  function bubble(text, head, how) { return '<div class="bubble v-bub">' + (head ? '<b class="who">' + head + '</b>' : '') + line(text, '', how ? T(how) : '') + '</div>'; }
   function nextBtn(show) { return '<div class="row"><button class="btn big go' + (show ? '' : ' hidden') + '" id="vnext" data-act="vnext">' + E(T(I.L.next)) + ' &#9654;</button></div>'; }
   function foot() { return '<div id="vfb" class="v-fb"></div>' + nextBtn(false); }
   function note(text, good) { var f = $('vfb'); if (f) { f.innerHTML = text ? line(text, good ? 'good' : 'warn') : ''; } }
@@ -219,7 +229,8 @@
   V.ask = function (o) {
     return scene(function (el, api) {
       var opts = o.fixed ? o.options : I.shuffle(o.options), i, c, done = false;
-      var h = top(o, 104) + bubble(T(o.prompt)) + '<div class="v-opts">';
+      var word = !o.open && opts[0].mood;
+      var h = top(o, 104) + bubble(T(o.prompt), word ? E(T(TX.findWord)) : '', word ? TX.hWord : null) + '<div class="v-opts">';
       for (i = 0; i < opts.length; i++) {
         c = opts[i];
         h += '<button class="btn v-opt" data-act="pick" data-i="' + i + '">' +
@@ -242,7 +253,7 @@
   V.body = function (o) {
     var P = { head: [50, 14], chest: [50, 37], tummy: [50, 57], hands: [13, 55], legs: [50, 84] };
     return scene(function (el, api) {
-      var found = 0, i, p, h = bubble(T(o.prompt)) + '<div class="v-split"><div class="v-fig"><span class="' + (o.g ? 'v-g' + o.g : '') + '">' + bodySvg(cOf(o.who), o.mood, null, 210) + '</span>';
+      var found = 0, i, p, h = bubble(T(o.prompt), '', TX.hSpots) + '<div class="v-split"><div class="v-fig"><span class="' + (o.g ? 'v-g' + o.g : '') + '">' + bodySvg(cOf(o.who), o.mood, null, 210) + '</span>';
       for (i = 0; i < o.spots.length; i++) {
         p = P[o.spots[i].at];
         h += '<button class="v-spot" data-act="spot" data-i="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%">?</button>';
@@ -325,7 +336,7 @@
     return scene(function (el, api) {
       var items = I.shuffle(o.items), k = 0, wait = false, counts = [], msg = '', good = false;
       function draw() {
-        var it = items[k], i, last = (k === items.length - 1), h = bubble(T(o.prompt));
+        var it = items[k], i, last = (k === items.length - 1), h = bubble(T(o.prompt), '', TX.hSort);
         h += '<p class="v-step">' + (k + 1) + ' / ' + items.length + '</p>';
         h += '<div class="v-card' + (wait ? ' done' : '') + '">' + (it.icon ? '<span class="v-oi">' + it.icon + '</span>' : '') + line(T(it.label)) + '</div><div class="v-bins">';
         for (i = 0; i < o.bins.length; i++) {
@@ -353,7 +364,7 @@
     return scene(function (el, api) {
       var tiles = o.fixed ? o.tiles : I.shuffle(o.tiles), need = 0, got = 0, i, t, h;
       for (i = 0; i < tiles.length; i++) { if (tiles[i].ok) { need++; } }
-      h = top(o, 90) + bubble(T(o.prompt)) + '<div id="vdots">' + dots(0, need) + '</div><div class="v-grid' + (tiles.length === 6 ? ' v-tight' : '') + '">';
+      h = top(o, 90) + bubble(T(o.prompt), '', o.how || TX.hFind) + '<div id="vdots">' + dots(0, need) + '</div><div class="v-grid' + (tiles.length === 6 ? ' v-tight' : '') + '">';
       for (i = 0; i < tiles.length; i++) {
         t = tiles[i];
         h += '<button class="btn v-tile" data-act="tile" data-i="' + i + '">' + (t.who ? faces(t.who, 62) : '<span class="v-oi">' + t.icon + '</span>') +
@@ -382,7 +393,7 @@
       for (i = 0; i < o.steps.length; i++) { idx.push(i); }
       idx = I.shuffle(idx);
       function draw() {
-        var j, s, h = top(o, 70) + bubble(T(o.prompt)) + '<div class="v-slots">';
+        var j, s, h = top(o, 70) + bubble(T(o.prompt), '', TX.hOrder) + '<div class="v-slots">';
         for (j = 0; j < o.steps.length; j++) {
           s = o.steps[j];
           h += '<div class="v-slot' + (j < k ? ' full' : '') + '"><b>' + (j + 1) + '</b> ' + (j < k ? '<span class="v-si">' + s.icon + '</span> ' + line(T(s.label)) : '') + '</div>';
@@ -430,7 +441,7 @@
       tiles = I.shuffle(tiles);
       function used(t) { var j; for (j = 0; j < picked.length; j++) { if (picked[j] === t) { return true; } } return false; }
       function draw() {
-        var j, h = top(o, 76) + bubble(T(o.prompt)) + '<div class="v-strip">';
+        var j, h = top(o, 76) + bubble(T(o.prompt), '', TX.hWords) + '<div class="v-strip">';
         for (j = 0; j < o.parts.length; j++) {
           h += '<button class="v-pslot' + (picked[j] ? ' full' : '') + (solved ? ' good' : '') + '" data-act="undo">' + (picked[j] ? E(T(picked[j].w)) : '&nbsp;') + '</button>';
         }
@@ -473,7 +484,7 @@
       el.innerHTML = h + '</div>' + foot();
       function check() {
         if (n >= o.need) { win(T(o.end)); }
-        else { $('vnext').className = 'btn big go hidden'; $('vfb').innerHTML = '<p class="v-tip">' + E(T(TX.pickMore)) + ' ' + o.need + '</p>'; }
+        else { $('vnext').className = 'btn big go hidden'; $('vfb').innerHTML = '<p class="v-tip">&#128070; ' + E(T(TX.pickMore).split('{k}').join(o.need)) + '</p>'; }
       }
       api.on('tog', function (b) {
         var c = o.options[+b.getAttribute('data-i')], list = [], j;
@@ -494,7 +505,7 @@
       var lv = o.start || 5, used = {}, msg = '', good = false, low = o.low || 1;
       var tools = I.shuffle(o.tools), colors = ['#5bb8e8', '#8fd0a0', '#ffe066', '#ffa64d', '#e0392b'];
       function draw() {
-        var i, t, h = top({ who: o.who, mood: lv >= 4 ? (o.hot || 'angry') : (lv === 3 ? 'flat' : 'calm'), g: o.g }, 100) + bubble(T(o.prompt)) + '<div class="v-meter">';
+        var i, t, h = top({ who: o.who, mood: lv >= 4 ? (o.hot || 'angry') : (lv === 3 ? 'flat' : 'calm'), g: o.g }, 100) + bubble(T(o.prompt), '', TX.hHelp) + '<div class="v-meter">';
         for (i = 4; i >= 0; i--) { h += '<span class="v-seg" style="background:' + (i < lv ? colors[i] : '#e3ebf0') + '">' + (i + 1) + '</span>'; }
         h += '</div><div class="v-grid' + (tools.length === 6 ? ' v-tight' : '') + '">';
         for (i = 0; i < tools.length; i++) {

@@ -45,20 +45,20 @@
     id: 'tinay',
     title: B('Tinay\'s Blank Banner', 'Ang Blangkong Bandila ni Tinay'),
     scenes: [
-      V.say('lola', 'happy', B('Three lanterns! For the festival, each child makes a banner that shows who they are. But Tinay\'s banner is blank.', 'Tatlong parol na! Para sa pista, gumagawa ang bawat bata ng bandilang nagpapakita kung sino sila. Pero blangko ang kay Tinay.'), { g: 2 }),
-      V.say('tinay', 'sad', B('Mira sings. Dado skates. Luz plays badminton. I am not good at anything.', 'Umaawit si Mira. Nag-i-skate si Dado. Nagba-badminton si Luz. Wala akong galing sa kahit ano.'), { g: 3 }),
+      V.say('lola', 'happy', B('Each child makes a banner that shows who they are. But Tinay\'s banner is blank.', 'Gumagawa ang bawat bata ng bandilang tungkol sa sarili nila. Pero blangko ang kay Tinay.'), { g: 2 }),
+      V.say('tinay', 'sad', B('My friends sing, skate and play. I am not good at anything.', 'Kumakanta, nag-i-skate, at naglalaro ang mga kaibigan ko. Ako, walang galing.'), { g: 3 }),
       V.ask({ who: 'tinay', mood: 'sad', g: 2,
-        prompt: B('Tinay looks at her friends and wishes she could be like them. What is this feeling called?', 'Tinitingnan ni Tinay ang mga kaibigan niya at gusto niyang maging katulad nila. Ano ang tawag sa damdaming ito?'),
+        prompt: B('Tinay wishes she could be like her friends.', 'Gusto ni Tinay na maging katulad ng mga kaibigan niya.'),
         options: [
-          { w: B('jealous', 'naiinggit'), mood: 'sad', ok: true, reply: B('Yes. Jealous is when you wish you had what someone else has. It is okay to feel it.', 'Tama. Naiinggit ka kapag gusto mo ang mayroon ang iba. Ayos lang maramdaman iyon.') },
-          { w: B('proud', 'ipinagmamalaki ang sarili'), mood: 'proud', reply: B('Proud is feeling good about yourself. Look at Tinay again.', 'Masaya ka sa sarili mo kapag ganoon. Tingnan ulit si Tinay.') },
+          { w: B('jealous', 'naiinggit'), mood: 'sad', ok: true, reply: B('Jealous is when you wish you had what someone else has. It is okay to feel it.', 'Naiinggit ka kapag gusto mo ang mayroon ang iba. Ayos lang maramdaman iyon.') },
+          { w: B('proud', 'taas-noo'), mood: 'proud', reply: B('Proud is feeling good about yourself. Look at Tinay again.', 'Masaya ka sa sarili mo kapag ganoon. Tingnan ulit si Tinay.') },
           { w: B('relieved', 'nakahinga nang maluwag'), mood: 'calm', reply: B('Relieved is when a worry is over. Look at Tinay again.', 'Ganoon kapag tapos na ang kaba. Tingnan ulit si Tinay.') }] }),
-      V.say('tala', 'happy', B('Everyone is good at some things and finds other things hard. Let us show Tinay. You go first, {name}!', 'Lahat ay may galing, at lahat ay may nahihirapang gawin. Ipakita natin kay Tinay. Ikaw muna, {name}!')),
+      V.say('tala', 'happy', B('Everyone is good at some things. Everyone finds some things hard.', 'Lahat ay may galing. Lahat ay may nahihirapang gawin.')),
       V.pick({ key: 'likes', need: 3, options: LIKES,
-        prompt: B('What do you like? Pick 3 or more.', 'Ano ang mga gusto mo? Pumili ng 3 o higit pa.'),
+        prompt: B('What do you like?', 'Ano ang mga gusto mo?'),
         end: B('Those are the things that make you smile!', 'Iyan ang mga nagpapangiti sa iyo!') }),
       V.pick({ key: 'good', need: 2,
-        prompt: B('What are you good at? Pick 2 or more.', 'Saan ka magaling? Pumili ng 2 o higit pa.'),
+        prompt: B('What are you good at?', 'Saan ka magaling?'),
         options: [
           { id: 'friend', icon: '&#128149;', w: B('being a kind friend', 'pagiging mabait na kaibigan') },
           { id: 'draw', icon: '&#127912;', w: B('drawing', 'pagguhit') },
@@ -71,7 +71,7 @@
           { id: 'music', icon: '&#127925;', w: B('music', 'musika') }],
         end: B('Yes! Those are your strengths.', 'Tama! Iyan ang mga galing mo.') }),
       V.pick({ key: 'hard', need: 1,
-        prompt: B('What is hard for you right now? Everyone has some! Pick 1 or more.', 'Ano ang mahirap para sa iyo ngayon? Lahat ay mayroon niyan! Pumili ng 1 o higit pa.'),
+        prompt: B('What is hard for you right now? Everyone has some!', 'Ano ang mahirap para sa iyo ngayon? Lahat ay mayroon niyan!'),
         options: [
           { id: 'words', icon: '&#128218;', w: B('reading long words', 'pagbasa ng mahahabang salita') },
           { id: 'wait', icon: '&#9203;', w: B('waiting for my turn', 'paghihintay ng turno') },
@@ -81,11 +81,11 @@
           { id: 'still', icon: '&#128186;', w: B('sitting still', 'pag-upo nang tahimik') },
           { id: 'speak', icon: '&#128172;', w: B('speaking up', 'pagsasabi ng nasa isip') },
           { id: 'wake', icon: '&#9200;', w: B('waking up early', 'paggising nang maaga') }],
-        end: B('That is hard for you... for now. Hard things get easier with practice.', 'Mahirap iyan para sa iyo... sa ngayon. Dumadali ang mahirap kapag sinasanay.') }),
+        end: B('That is hard for now. Hard things get easier with practice.', 'Mahirap iyan sa ngayon. Dumadali ang mahirap kapag sinasanay.') }),
       maker(),
       V.say('tinay', 'wow', B('Your banner is all about YOU! But what would I put on mine?', 'Tungkol sa IYO ang bandila mo! Pero ano kaya ang ilalagay ko sa akin?'), { g: 2 }),
       V.find({ soft: true, who: 'tinay', mood: 'uneasy', g: 2,
-        prompt: B('What is Tinay good at? Look closely and tap the clues.', 'Saan magaling si Tinay? Tingnang mabuti at pindutin ang mga palatandaan.'),
+        prompt: B('What is Tinay good at? Look for clues.', 'Saan magaling si Tinay? Hanapin ang mga palatandaan.'),
         tiles: [
           { icon: '&#127912;', label: B('her sketchbook', 'ang sketchbook niya'), ok: true, reply: B('She draws beautiful dresses!', 'Magaganda ang iginuguhit niyang mga bestida!') },
           { icon: '&#128095;', label: B('Nene\'s shoes', 'sapatos ni Nene'), ok: true, reply: B('She helped little Nene tie her shoes.', 'Tinulungan niya si Nene na magsintas ng sapatos.') },
@@ -94,7 +94,7 @@
           { icon: '&#127795;', label: B('a tree', 'puno'), reply: B('Just a tree. Look for something Tinay did.', 'Puno lang iyan. Hanapin ang ginawa ni Tinay.') }],
         end: B('Tinay is good at drawing and at helping others!', 'Magaling si Tinay sa pagguhit at sa pagtulong sa iba!') }),
       V.sort({
-        prompt: B('Some words help us grow. Some words keep us stuck. Where does this one go?', 'May mga salitang nagpapalago sa atin. May mga salitang pumipigil sa atin. Saan ito ilalagay?'),
+        prompt: B('Some words help us grow. Some keep us stuck.', 'May salitang nagpapalago sa atin. May salitang pumipigil.'),
         bins: [{ icon: '&#127793;', label: B('growing words', 'salitang nagpapalago') }, { icon: '&#128274;', label: B('stuck words', 'salitang pumipigil') }],
         hint: B('Say it to yourself. Does it help you try, or make you stop?', 'Sabihin ito sa sarili. Tinutulungan ka ba nitong sumubok, o pinahihinto ka?'),
         items: [
@@ -112,11 +112,11 @@
           { icon: '&#127912;', label: B('Tinay shows what SHE loves.', 'Ipapakita ni Tinay ang mga gusto NIYA.'), good: true, faces: [['tinay', 'proud'], ['mira', 'wow'], ['dado', 'wow']],
             text: B('Her banner fills with her own designs. Her friends say, "Wow!"', 'Napuno ng sarili niyang disenyo ang bandila. Sabi ng mga kaibigan niya, "Wow!"') }],
         win: B('You do not have to be like anyone else. Be you.', 'Hindi mo kailangang maging katulad ng iba. Maging ikaw.') }),
-      V.say('tinay', 'proud', B('I am good at drawing and helping. Singing is hard for me, for now. And that is okay!', 'Magaling ako sa pagguhit at pagtulong. Mahirap pa sa akin ang pag-awit, sa ngayon. At ayos lang iyon!'), { g: 1 }),
+      V.say('tinay', 'proud', B('I am good at drawing and helping. Singing is hard for me, for now!', 'Magaling ako sa pagguhit at pagtulong. Mahirap pa sa akin ang pagkanta, sa ngayon!'), { g: 1 }),
       V.glow({ who: 'tinay',
         prompt: B('Tap the lantern to bring back Tinay\'s colors!', 'Pindutin ang parol para ibalik ang mga kulay ni Tinay!'),
-        words: [B('jealous', 'naiinggit'), B('one of a kind', 'natatangi'), B('confident', 'may tiwala sa sarili'), B('proud', 'ipinagmamalaki ang sarili')],
-        text: B('Tinay\'s lantern is glowing! There is only one you, and that is your power.', 'Umiilaw na ang parol ni Tinay! Nag-iisa ka lang sa mundo, at iyan ang lakas mo.') })
+        words: [B('jealous', 'naiinggit'), B('one of a kind', 'natatangi'), B('confident', 'may tiwala sa sarili'), B('proud', 'taas-noo')],
+        text: B('There is only one you, and that is your power.', 'Nag-iisa ka lang sa mundo, at iyan ang lakas mo.') })
     ]
   });
 }());

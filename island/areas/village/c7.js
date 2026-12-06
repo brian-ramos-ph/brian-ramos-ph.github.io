@@ -21,7 +21,7 @@
       B('You hear an engine! A jeepney is coming.', 'May naririnig kang makina! May parating na dyip.'),
       B('The jeepney has passed. Look again to be sure.', 'Nakalampas na ang dyip. Tumingin ulit para sigurado.'),
       B('All clear on both sides!', 'Walang sasakyan sa magkabilang panig!'),
-      B('You walked straight across. No running. Safe!', 'Tumawid ka nang diretso. Walang takbuhan. Ligtas!')];
+      B('You walked straight across, with no running. Safe!', 'Tumawid ka nang diretso, walang takbuhan. Ligtas!')];
     return V.game(function (el, api) {
       var k = 0, msg = '', good = true;
       function draw() {
@@ -51,14 +51,14 @@
     id: 'nene',
     title: B('Nene at the Market', 'Si Nene sa Palengke'),
     scenes: [
-      V.say('lola', 'happy', B('Six lanterns! Today we buy food for the festival. Nene and {name}, stay close to me.', 'Anim na parol na! Mamimili tayo ngayon ng pagkain para sa pista. Nene at {name}, huwag kayong lalayo sa akin.'), { w: ['nene', 'happy', 3] }),
+      V.say('lola', 'happy', B('Today we buy food for the festival. Stay close to me!', 'Mamimili tayo ng pagkain para sa pista. Huwag kayong lalayo sa akin!'), { w: ['nene', 'happy', 3] }),
       road(),
-      V.say('nene', 'wow', B('Look, balloons! Nene runs to see them. You follow her. Then you both look back...', 'Uy, mga lobo! Tumakbo si Nene para tingnan. Sumunod ka. Tapos lumingon kayong dalawa...'), { g: 3, art: h.em('&#127880;') }),
+      V.say('nene', 'wow', B('Balloons! Nene runs to see, and you follow her...', 'Mga lobo! Tumakbo si Nene para tingnan, at sumunod ka...'), { g: 3, art: h.em('&#127880;') }),
       V.say('nene', 'scared', B('Where is Lola? I cannot see her anywhere!', 'Nasaan si Lola? Hindi ko siya makita!'), { g: 3 }),
       V.ask({ who: 'nene', mood: 'scared', g: 2,
-        prompt: B('Nene cannot find Lola. What is this feeling called?', 'Hindi mahanap ni Nene si Lola. Ano ang tawag sa damdaming ito?'),
+        prompt: B('Nene cannot find Lola.', 'Hindi mahanap ni Nene si Lola.'),
         options: [
-          { w: B('scared', 'natatakot'), mood: 'scared', ok: true, reply: B('Yes. Scared is your body telling you that something feels unsafe.', 'Tama. Natatakot ka kapag sinasabi ng katawan mo na parang hindi ka ligtas.') },
+          { w: B('scared', 'natatakot'), mood: 'scared', ok: true, reply: B('Scared is your body telling you something feels unsafe.', 'Natatakot ka kapag sinasabi ng katawan mo na parang hindi ka ligtas.') },
           { w: B('jealous', 'naiinggit'), mood: 'sad', reply: B('Jealous is wishing for what someone else has. Look at Nene again.', 'Naiinggit ka kapag gusto mo ang mayroon ang iba. Tingnan ulit si Nene.') },
           { w: B('excited', 'sabik'), mood: 'proud', reply: B('Excited is a happy, bouncy feeling. Look at Nene again.', 'Masaya at masigla ang sabik. Tingnan ulit si Nene.') }] }),
       V.breathe({ who: 'nene', mood: 'scared', g: 2, rounds: 2,
@@ -74,36 +74,39 @@
             text: B('Lola walks back the way she came, and finds you fast.', 'Binalikan ni Lola ang dinaanan niya, at nakita kayo agad.') }],
         win: B('When you are lost: stop, and stay where you are.', 'Kapag naligaw ka: huminto, at manatili kung nasaan ka.') }),
       V.order({
-        prompt: B('Make the lost-and-found plan. Put the steps in order.', 'Gawin ang plano kapag naligaw. Ayusin ang mga hakbang.'),
+        prompt: B('What do we do when we are lost?', 'Ano ang gagawin kapag naligaw tayo?'),
         steps: [
           { icon: '&#9995;', label: B('STOP. Stay where you are.', 'HUMINTO. Manatili kung nasaan ka.') },
-          { icon: '&#128064;', label: B('LOOK for a safe helper.', 'HUMANAP ng ligtas na mahihingan ng tulong.') },
+          { icon: '&#128064;', label: B('LOOK for a safe helper.', 'HUMANAP ng taong ligtas lapitan.') },
           { icon: '&#128172;', label: B('TELL the helper, "I am lost."', 'SABIHIN: "Nawawala po ako."') }],
-        end: B('Stop. Look. Tell. That is the plan!', 'Huminto. Humanap. Magsabi. Iyan ang plano!') }),
+        end: B('Stop, look, tell. That is the plan!', 'Huminto, humanap, magsabi. Iyan ang plano!') }),
       V.find({
-        prompt: B('Who is a safe helper to ask? Tap them.', 'Sino ang ligtas na mahihingan ng tulong? Pindutin sila.'),
+        prompt: B('Who is a safe helper to ask?', 'Sino ang taong ligtas lapitan?'),
         tiles: [
-          { who: [['guard', 'happy']], label: B('a guard or police officer', 'guwardiya o pulis'), ok: true, reply: B('Yes. Helping is their job.', 'Tama. Trabaho nila ang tumulong.') },
-          { icon: '&#127978;', label: B('a store worker at the counter', 'tindera sa may kaha'), ok: true, reply: B('Yes. Store workers at the counter can call for help.', 'Tama. Makakatawag ng tulong ang tindera sa kaha.') },
-          { icon: '&#128106;', label: B('a mother with children', 'nanay na may kasamang mga anak'), ok: true, reply: B('Yes. A mother with children is a good person to ask.', 'Tama. Mabuting hingan ng tulong ang nanay na may mga anak.') },
+          { who: [['guard', 'happy']], label: B('a guard or police officer', 'guwardiya o pulis'), ok: true, reply: B('Helping is their job.', 'Trabaho nila ang tumulong.') },
+          { icon: '&#127978;', label: B('a store worker at the counter', 'tindera sa may kaha'), ok: true, reply: B('Store workers at the counter can call for help.', 'Makakatawag ng tulong ang tindera sa kaha.') },
+          { icon: '&#128106;', label: B('a mother with children', 'nanay na may kasamang mga anak'), ok: true, reply: B('A mother with children is a good person to ask.', 'Mabuting hingan ng tulong ang nanay na may mga anak.') },
           { icon: '&#128663;', label: B('someone who offers a ride', 'taong nag-aalok ng sakay'), reply: B('We never get into a car with someone we do not know.', 'Hindi tayo sumasakay sa sasakyan ng hindi natin kilala.') },
           { icon: '&#127852;', label: B('someone who offers candy to come along', 'taong nag-aalok ng kendi para sumama ka'), reply: B('We do not go with someone because of candy or gifts.', 'Hindi tayo sumasama kahit kanino dahil sa kendi o regalo.') },
           { icon: '&#128021;', label: B('a stray dog', 'asong gala'), reply: B('A dog cannot help us find Lola.', 'Hindi tayo matutulungan ng aso na hanapin si Lola.') }],
-        end: B('You found the three safe helpers!', 'Nahanap mo ang tatlong ligtas na mahihingan ng tulong!') }),
-      V.ask({ who: 'me', mood: 'uneasy', w: ['man', 'happy'],
-        prompt: B('A man you do not know says, "Come with me. I will take you to your Lola." What do you do?', 'May lalaking hindi mo kilala na nagsabing, "Sumama ka sa akin. Dadalhin kita sa Lola mo." Ano ang gagawin mo?'),
-        options: [
-          { icon: '&#9995;', w: B('Say "No, thank you" and stay with the guard.', 'Sabihing "Huwag na po, salamat" at manatili sa guwardiya.'), ok: true, reply: B('Yes. Stay where you are, with a safe helper. Lola will come to you.', 'Tama. Manatili sa kinaroroonan mo, kasama ang ligtas na mahihingan ng tulong. Pupuntahan ka ni Lola.') },
-          { icon: '&#128694;', w: B('Go with him.', 'Sumama sa kanya.'), reply: B('We never go anywhere with someone we do not know, even if they seem nice. Try again.', 'Hindi tayo sumasama sa hindi natin kilala, kahit mukha silang mabait. Subukan ulit.') },
-          { icon: '&#127852;', w: B('Ask him for candy first.', 'Humingi muna ng kendi sa kanya.'), reply: B('We do not take things from people we do not know. Try again.', 'Hindi tayo tumatanggap ng bagay mula sa hindi natin kilala. Subukan ulit.') }] }),
+        end: B('You found the three safe helpers!', 'Nahanap mo ang tatlong taong ligtas lapitan!') }),
+      V.imagine({ who: 'me', mood: 'uneasy', w: ['man', 'happy'],
+        prompt: B('A man you do not know says, "Come, I will take you to your Lola."', 'Sabi ng lalaking hindi mo kilala, "Halika, dadalhin kita sa Lola mo."'),
+        ask: B('What will you do?', 'Ano ang gagawin mo?'),
+        paths: [
+          { icon: '&#128694;', label: B('Go with him.', 'Sumama sa kanya.'), faces: [['lola', 'uneasy'], '&#10067;'],
+            text: B('You leave the spot where Lola is looking. Now it is harder for her to find you.', 'Umalis ka sa lugar na hinahanapan ni Lola. Mas mahirap ka na niyang makita.') },
+          { icon: '&#9995;', label: B('Say "No, thank you" and stay with the guard.', 'Sabihing "Huwag na po, salamat" at manatili sa guwardiya.'), good: true, faces: [['guard', 'happy'], ['me', 'happy'], ['lola', 'happy']],
+            text: B('The guard calls Lola, and she comes right away.', 'Tinawag ng guwardiya si Lola, at dumating siya agad.') }],
+        win: B('We never go with someone we do not know, even if they seem nice.', 'Hindi tayo sumasama sa hindi natin kilala, kahit mukhang mabait.') }),
       V.phrase({ who: 'guard', mood: 'happy', w: ['nene', 'uneasy', 2],
-        prompt: B('Tell the guard what happened. Build your words.', 'Sabihin sa guwardiya ang nangyari. Buuin ang sasabihin mo.'),
+        prompt: B('Tell the guard what happened.', 'Sabihin sa guwardiya ang nangyari.'),
         parts: [B('I am lost.', 'Nawawala po ako.'), B('I came with my Lola.', 'Kasama ko po ang Lola ko.'), B('Please help me find her.', 'Tulungan po ninyo akong hanapin siya.')],
         extra: [{ w: B('It is nothing.', 'Wala po.'), reply: B('The guard needs to know you are lost. Try again.', 'Kailangang malaman ng guwardiya na nawawala ka. Subukan ulit.') }],
-        end: B('It also helps to know a grown-up\'s phone number by heart. Practice it at home!', 'Makakatulong din kung kabisado mo ang numero ng telepono ng isang nakatatanda. Sanayin ito sa bahay!') }),
-      V.say('lola', 'proud', B('There you are! May I hug you? You stayed in one place and asked a safe helper. That was smart.', 'Nandiyan pala kayo! Puwede ko ba kayong yakapin? Nanatili kayo sa isang lugar at humingi ng tulong sa tamang tao. Ang galing!'), { w: ['nene', 'happy', 1] }),
+        end: B('It helps to know a grown-up\'s phone number by heart. Practice at home!', 'Mabuti ring kabisado mo ang numero ng isang matanda. Sanayin sa bahay!') }),
+      V.say('lola', 'proud', B('There you are! You stayed in one place and asked a safe helper.', 'Nandiyan pala kayo! Hindi kayo umalis at humingi kayo ng tulong sa tamang tao.'), { w: ['nene', 'happy', 1] }),
       V.find({ who: 'dado', mood: 'happy',
-        prompt: B('On the way home, Dado invites you to skate! Tap what keeps you safe.', 'Pauwi, niyaya ka ni Dado na mag-skate! Pindutin ang mga magpapanatili sa iyong ligtas.'),
+        prompt: B('Dado invites you to skate! What keeps you safe?', 'Niyaya ka ni Dado na mag-skate! Ano ang kailangan para ligtas ka?'),
         tiles: [
           { icon: V.ic.helmet, label: B('a helmet', 'helmet'), ok: true, reply: B('A helmet protects your head.', 'Pinoprotektahan ng helmet ang ulo mo.') },
           { icon: V.ic.pads, label: B('knee and elbow pads', 'pad sa tuhod at siko'), ok: true, reply: B('Pads protect you when you fall.', 'Pinoprotektahan ka ng pad kapag natumba ka.') },
@@ -115,7 +118,7 @@
       V.glow({ who: 'nene',
         prompt: B('Tap the lantern to bring back Nene\'s colors!', 'Pindutin ang parol para ibalik ang mga kulay ni Nene!'),
         words: [B('scared', 'natatakot'), B('calm', 'kalmado'), B('careful', 'maingat'), B('safe', 'ligtas')],
-        text: B('Nene\'s lantern is glowing! When lost: stop, look for a safe helper, and tell.', 'Umiilaw na ang parol ni Nene! Kapag naligaw: huminto, humanap ng ligtas na mahihingan ng tulong, at magsabi.') })
+        text: B('When lost: stop, look for a safe helper, and tell.', 'Kapag naligaw: huminto, humanap ng tutulong, at magsabi.') })
     ]
   });
 }());
