@@ -48,18 +48,61 @@
 .re-things { padding: 4px 0; }
 .btn.re-th { width: 112px; height: 104px; padding: 0; margin: 8px; font-size: 58px; line-height: 104px; overflow: hidden; }
 .re-th span { display: inline-block; }
-.re-thin span { -webkit-transform: scaleX(0.4); transform: scaleX(0.4); }
+.re-thin span { -webkit-transform: scaleX(0.55); transform: scaleX(0.55); }
 .re-thick span { -webkit-transform: scaleX(1.5); transform: scaleX(1.5); }
 .re-long span { -webkit-transform: scaleX(1.6) scaleY(0.6); transform: scaleX(1.6) scaleY(0.6); }
 .re-far { opacity: 0.75; -webkit-transform: scale(0.6); transform: scale(0.6); }
 
 /* the book page */
-.re-page { position: relative; max-width: 660px; margin: 6px auto 4px; padding: 26px 16px 10px; text-align: left; background: #fffdf2; border: 3px solid #d8cfa8; border-left: 14px solid #7b5cc4; border-radius: 6px 18px 18px 6px; }
+.re-page { position: relative; max-width: 860px; margin: 6px auto 4px; padding: 26px 16px 10px; text-align: left; background: #fffdf2; border: 3px solid #d8cfa8; border-left: 14px solid #7b5cc4; border-radius: 6px 18px 18px 6px; }
 .re-pn { position: absolute; top: 4px; right: 12px; font-size: 15px; color: #8a7f5a; }
-.re-pl { display: block; width: 100%; min-height: 60px; padding: 4px 8px; border: 0; border-bottom: 2px dashed #e6dfc0; background: none; text-align: left; font-size: 31px; font-weight: bold; color: #1f4f6e; }
+.re-pl { display: block; width: 100%; min-height: 60px; line-height: 1.2; padding: 4px 8px; border: 0; border-bottom: 2px dashed #e6dfc0; background: none; text-align: left; font-size: 29px; font-weight: bold; color: #1f4f6e; }
 .btn.re-o { font-size: 27px; min-height: 64px; padding: 14px 18px; }
 .re-tight .bubble { margin: 4px auto; padding: 6px 16px 2px; }
 .re-tight .line { font-size: 24px; margin: 2px 0; }
+
+/* memory cards */
+.re-mem { max-width: 760px; margin: 0 auto; }
+.re-cd { width: 132px; height: 92px; margin: 6px; padding: 0; border: 4px solid #fff; border-radius: 14px; background: #7b5cc4; color: #fff; font-size: 34px; font-weight: bold; vertical-align: middle; -webkit-box-shadow: 0 3px 0 rgba(0,0,0,0.18); box-shadow: 0 3px 0 rgba(0,0,0,0.18); }
+.re-cd.up, .re-cd.done { background: #fffdf2; color: #1f4f6e; border-color: #d8cfa8; }
+.re-cd.done { background: #d5f2de; border-color: #58c47a; }
+.re-cd.pic.up, .re-cd.pic.done { font-size: 52px; }
+
+/* paint */
+.re-obj { border: 0; background: none; padding: 4px; margin: 0 6px; min-height: 120px; }
+.btn.re-pot { min-width: 150px; min-height: 76px; font-size: 32px; background: #f1f3f5; border: 4px solid #aab3ba; border-top: 16px solid #aab3ba; border-radius: 8px 8px 22px 22px; }
+.re-pot.on { background: #fff3cf; border-color: #ffb629; }
+
+/* chop a word into chunks */
+.re-chop { padding: 10px 0; white-space: nowrap; }
+.re-l { display: inline-block; font-size: 56px; font-weight: bold; color: #1f4f6e; vertical-align: middle; }
+.re-gap { width: 34px; height: 84px; padding: 0; border: 0; background: none; vertical-align: middle; border-left: 3px dashed #c5d5df; margin-left: 2px; }
+.re-gap.cut { width: 46px; border-left: 6px solid #e05a7a; }
+
+/* drum beats */
+.re-drum { width: 170px; height: 120px; margin: 8px; border: 6px solid #a8703f; border-radius: 50%; background: #ffe9c2; font-size: 26px; font-weight: bold; color: #a8703f; }
+.re-beats { min-height: 34px; }
+.re-beat { display: inline-block; width: 26px; height: 26px; margin: 2px 5px; border-radius: 50%; background: #e05a7a; }
+.btn.re-ok { min-height: 64px; font-size: 24px; }
+.re-show { display: inline-block; padding: 14px 30px; margin: 6px; border-radius: 16px; font-weight: bold; }
+
+/* the hero doing things */
+.re-me { height: 118px; }
+.re-do-clap svg { -webkit-animation: re-clap 0.4s 3; animation: re-clap 0.4s 3; }
+.re-do-spin svg { -webkit-animation: re-spin 0.8s 2; animation: re-spin 0.8s 2; }
+.re-do-jump svg { -webkit-animation: re-jump 0.5s 3; animation: re-jump 0.5s 3; }
+.re-do-step svg, .re-do-skip svg { -webkit-animation: re-step 0.5s 3; animation: re-step 0.5s 3; }
+.re-do-swim svg { -webkit-animation: re-swim 1.4s 1; animation: re-swim 1.4s 1; }
+@-webkit-keyframes re-clap { 50% { -webkit-transform: scaleX(0.8); } }
+@keyframes re-clap { 50% { transform: scaleX(0.8); } }
+@-webkit-keyframes re-spin { 100% { -webkit-transform: rotate(360deg); } }
+@keyframes re-spin { 100% { transform: rotate(360deg); } }
+@-webkit-keyframes re-jump { 50% { -webkit-transform: translateY(-34px); } }
+@keyframes re-jump { 50% { transform: translateY(-34px); } }
+@-webkit-keyframes re-step { 25% { -webkit-transform: translateX(-26px) rotate(-8deg); } 75% { -webkit-transform: translateX(26px) rotate(8deg); } }
+@keyframes re-step { 25% { transform: translateX(-26px) rotate(-8deg); } 75% { transform: translateX(26px) rotate(8deg); } }
+@-webkit-keyframes re-swim { 25% { -webkit-transform: translateX(-90px) rotate(-70deg); } 75% { -webkit-transform: translateX(90px) rotate(70deg); } }
+@keyframes re-swim { 25% { transform: translateX(-90px) rotate(-70deg); } 75% { transform: translateX(90px) rotate(70deg); } }
 
 @media (max-width: 600px) {
   .btn.re-it { font-size: 26px; min-width: 110px; }
@@ -67,4 +110,7 @@
   .re-word.re-sen, .re-note { font-size: 26px; }
   .re-pl { font-size: 23px; }
   .btn.re-bin { min-width: 130px; }
+  .re-l { font-size: 34px; }
+  .re-gap { width: 20px; }
+  .re-cd { width: 96px; font-size: 24px; }
 }
