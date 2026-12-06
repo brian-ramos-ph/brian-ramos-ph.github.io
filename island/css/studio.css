@@ -55,3 +55,19 @@
 /* shapes and step-by-step drawing */
 .btn.shp { min-width: 130px; font-size: 21px; padding: 8px 10px; line-height: 1.1; }
 .gtxt .sline { font-weight: bold; color: #7b3fa0; margin: 0; font-size: 24px; }
+
+/* beat boxes, cards and dancers */
+.stps { padding: 4px 0; }
+.stage .stps { padding: 20px 0; }
+.stp { width: 64px; height: 64px; margin: 3px; padding: 0; border: 4px solid #c9a36c; border-radius: 12px; background: #fff; vertical-align: middle; }
+.stp.lit { background: #ffe08a; -webkit-transform: scale(1.1); transform: scale(1.1); }
+.stp span { display: inline-block; border-radius: 50%; vertical-align: middle; }
+.sb { width: 40px; height: 40px; background: #a0522d; }
+.stk { width: 16px; height: 16px; background: #e8853a; }
+.card { display: inline-block; vertical-align: middle; width: 300px; max-width: 94%; margin: 4px 14px; padding: 8px 10px; background: #fff; border-radius: 16px; border: 4px solid #ffd98a; }
+.cardart { font-size: 56px; line-height: 1.15; }
+.card .sline { font-size: 22px; margin: 0; }
+.dancers { font-size: 62px; line-height: 1.3; height: 90px; }
+.dancers span { display: inline-block; margin: 0 12px; -webkit-transition: -webkit-transform 0.12s; transition: transform 0.12s; }
+.dancers span.lit { -webkit-transform: translateY(-16px) rotate(8deg); transform: translateY(-16px) rotate(8deg); }
+@media (max-width: 600px) { .stp { width: 34px; height: 44px; margin: 1px; border-width: 3px; } .sb { width: 22px; height: 22px; } }
