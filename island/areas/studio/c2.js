@@ -14,7 +14,7 @@
 
   var wake = S.sc(function (el, api) {
     var on = [], n = 0;
-    S.lay(el, { who: S.who.lola, text: { en: 'My old xylophone is asleep. Tap every bar to wake it up!', fil: 'Tulog ang luma kong xylophone. Pindutin ang bawat bara para gisingin!' }, body: S.xylo(1) });
+    S.lay(el, { who: S.who.lola, text: { en: 'My xylophone is asleep. Tap every bar to wake it up!', fil: 'Tulog ang xylophone ko. Pindutin ang bawat bara para gisingin!' }, body: S.xylo(1) });
     S.want = 'bar0';
     api.on('bar', function (b) {
       var i = +b.getAttribute('data-i'), j;
@@ -29,7 +29,7 @@
 
   var hilo = S.sc(function (el, api) {
     var rounds = [7, 0, 6, 1], r = 0, busy = false;
-    S.lay(el, { who: 'Tala', text: { en: 'Listen! Is the sound HIGH or LOW? Help Pipo fly to it.', fil: 'Makinig! MATAAS ba o MABABA ang tunog? Tulungan si Pipo na lumipad doon.' },
+    S.lay(el, { who: 'Tala', text: { en: 'Is the sound HIGH or LOW? Help Pipo fly to it.', fil: 'MATAAS ba o MABABA ang tunog? Paliparin si Pipo doon.' },
       body: '<div class="perch"><span class="pbird" id="pb">&#128038;</span></div><div class="row">' +
         '<button class="btn sopt" id="hi" data-act="hl" data-v="1">&#11014; ' + E(T({ en: 'High', fil: 'Mataas' })) + '</button>' +
         '<button class="btn sbtn" id="hear" data-act="hear">&#128266; ' + E(T(S.L.again)) + '</button>' +
@@ -90,7 +90,7 @@
 
   var stairs = S.sc(function (el, api) {
     var k = 0;
-    S.lay(el, { who: 'Tala', text: { en: 'Songs climb like stairs. Play the bars from LOWEST to HIGHEST.', fil: 'Umaakyat ang awit na parang hagdan. Tugtugin ang mga bara mula PINAKAMABABA hanggang PINAKAMATAAS.' }, body: S.xylo(1) });
+    S.lay(el, { who: 'Tala', text: { en: 'Climb the stairs! Play from the LOWEST bar to the HIGHEST.', fil: 'Umakyat sa hagdan! Tugtugin mula PINAKAMABABA hanggang PINAKAMATAAS.' }, body: S.xylo(1) });
     S.want = 'bar0';
     api.on('bar', function (b) {
       var i = +b.getAttribute('data-i');
@@ -105,7 +105,7 @@
 
   var compose = S.sc(function (el, api) {
     var tune = [], demo = [0, 2, 4, 7], played = false;
-    S.lay(el, { who: S.who.lola, text: { en: 'Now make a NEW song for Pipo. Tap the bars. Any notes you like!', fil: 'Ngayon, gumawa ng BAGONG awit para kay Pipo. Pindutin ang mga bara. Kahit anong nota!' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Make a NEW song for Pipo. Tap any bars you like!', fil: 'Gumawa ng BAGONG awit para kay Pipo. Pindutin ang kahit anong bara!' },
       body: '<div class="row"><span id="sco">' + S.score(tune) + '</span> ' +
         '<button class="btn sbtn" id="tplay" data-act="tplay">&#9654; ' + E(T(S.L.play)) + '</button>' +
         '<button class="btn sbtn" data-act="undo">&#9100; ' + E(T(S.L.undo)) + '</button></div>' + S.xylo() });
@@ -144,11 +144,11 @@
     id: 'bird',
     title: { en: 'The Bird Without a Song', fil: 'Ang Ibong Walang Awit' },
     scenes: [
-      S.talk('Tala', S.art.pipo, { en: 'This is Pipo the maya bird. When the colors left, Pipo lost his song.', fil: 'Ito si Pipo, ang ibong maya. Nang mawala ang mga kulay, nawala rin ang awit ni Pipo.' }),
+      S.talk('Tala', S.art.pipo, { en: 'This is Pipo the maya bird. Pipo lost his song.', fil: 'Ito si Pipo, ang ibong maya. Nawala ang awit niya.' }),
       wake,
       hilo,
-      S.talk(S.who.pipo, S.art.pipo, { en: 'Tweet? ... Tweet! Pipo made a tiny sound! He wants to learn a tune.', fil: 'Twit? ... Twit! May munting tunog si Pipo! Gusto niyang matuto ng himig.' }),
-      echo([[0, 2, 4], [4, 2, 0]], { en: 'Listen to my tune. Then play it back for Pipo.', fil: 'Pakinggan ang himig ko. Pagkatapos, tugtugin mo ito para kay Pipo.' }),
+      S.talk(S.who.pipo, S.art.pipo, { en: 'Tweet! Pipo wants to learn a tune.', fil: 'Twit! Gusto ni Pipo na matuto ng himig.' }),
+      echo([[0, 2, 4], [4, 2, 0]], { en: 'Listen to my tune. Then play it back for Pipo.', fil: 'Pakinggan ang himig ko. Tapos tugtugin mo para kay Pipo.' }),
       echo([[0, 1, 2, 0], [4, 5, 4, 2]], { en: 'A longer tune now. Listen well!', fil: 'Mas mahabang himig naman. Makinig nang mabuti!' }),
       S.ask({ who: 'Tala', open: 1,
         text: { en: 'Imagine a song with only ONE note, again and again. How would it sound?', fil: 'Isipin ang awit na IISA lang ang nota, paulit-ulit. Ano kaya ang tunog nito?' },
@@ -159,7 +159,7 @@
       stairs,
       compose,
       react,
-      S.talk(S.who.lola, S.em(128211), { en: 'Pipo has a song again! He sings to my sketchbook. But its pages are empty. Next, we draw!', fil: 'May awit na ulit si Pipo! Kinakantahan niya ang sketchbook ko. Pero blangko ang mga pahina nito. Sunod, guguhit tayo!' })
+      S.talk(S.who.lola, S.em(128211), { en: 'Pipo can sing again! But look, my sketchbook is empty.', fil: 'Nakakaawit na ulit si Pipo! Pero tingnan mo, blangko ang sketchbook ko.' })
     ]
   });
 }());

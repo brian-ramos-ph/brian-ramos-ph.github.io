@@ -16,7 +16,7 @@
   var flags = S.sc(function (el, api) {
     var f = '--------'.split('');
     S.ink = 'r';
-    S.lay(el, { who: S.who.lola, text: { en: 'Hang the banderitas! Color every flag. Can you make a pattern?', fil: 'Isabit ang mga banderitas! Kulayan ang bawat bandila. Kaya mo bang gumawa ng pattern?' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Color every flag. Can you make a pattern?', fil: 'Kulayan ang bawat banderitas. Kaya mo bang gumawa ng pattern?' },
       body: '<div id="fbox"></div><div class="row">' + S.pal(['r', 'o', 'y', 'g', 'b', 'v', 'p']) + '</div>' });
     function draw() {
       var i, p, ok, left = f.join('').indexOf('-');
@@ -102,7 +102,7 @@
     id: 'fiesta',
     title: { en: 'The Fiesta of Colors', fil: 'Ang Pista ng mga Kulay' },
     scenes: [
-      S.talk('Tala', S.em(127881), { en: 'Today is the Fiesta of Colors! But the plaza is not ready. Quick, artist!', fil: 'Ngayon ang Pista ng mga Kulay! Pero hindi pa handa ang plasa. Bilis, pintor!' }),
+      S.talk('Tala', S.em(127881), { en: 'Today is the Fiesta of Colors! Quick, the plaza is not ready!', fil: 'Ngayon ang Pista ng mga Kulay! Bilis, hindi pa handa ang plasa!' }),
       flags,
       S.mix('v', S.who.lola, { en: 'The lantern makers need VIOLET! Mix it for them.', fil: 'Kailangan ng LILA ng mga gumagawa ng parol! Ihalo mo ito.' }),
       S.free({ who: S.who.lola, keys: ['r', 'o', 'y', 'g', 'b', 'v', 'p', 'k'],
@@ -117,15 +117,15 @@
         win: { en: 'The whole plaza is dancing!', fil: 'Sumasayaw na ang buong plasa!' } }),
       parade,
       S.ask({ who: 'Tala', open: 1,
-        text: { en: 'Imagine an island with NO art. No pictures, no songs, no patterns. What would be missing?', fil: 'Isipin ang islang WALANG sining. Walang larawan, walang awit, walang pattern. Ano kaya ang mawawala?' },
+        text: { en: 'Imagine an island with NO pictures and NO songs. What would be missing?', fil: 'Isipin ang islang WALANG larawan at WALANG awit. Ano kaya ang mawawala?' },
         opts: [
           { l: { en: 'The colors', fil: 'Ang mga kulay' }, r: { en: 'Yes. Art gives the world its colors.', fil: 'Oo. Sining ang nagbibigay-kulay sa mundo.' } },
           { l: { en: 'The fun', fil: 'Ang saya' }, r: { en: 'Yes. Art makes ordinary days feel special.', fil: 'Oo. Pinapasaya ng sining ang karaniwang araw.' } },
           { l: { en: 'Our stories', fil: 'Ang mga kuwento natin' }, r: { en: 'Yes. Art is how we tell who we are.', fil: 'Oo. Sa sining natin naikukuwento kung sino tayo.' } }] }),
       lights,
-      S.talk(S.who.lola, S.art.lola, { en: 'The studio is yours now, {name}. An artist is someone who keeps on making things.', fil: 'Sa iyo na ang studio, {name}. Ang pintor ay taong patuloy na lumilikha.' }),
+      S.talk(S.who.lola, S.art.lola, { en: 'The studio is yours now, {name}. An artist keeps on making things.', fil: 'Sa iyo na ang studio, {name}. Patuloy na lumilikha ang isang pintor.' }),
       S.talk('Tala', function () { return S.flagsSvg(S.flags(), 420) + '<br>' + S.clothSvg(S.cloth(), 90) + ' ' + S.fig('me', S.outfit('me'), 80) + ' ' + S.score(S.tune()); },
-        { en: 'The colors are home. The songs are home. Thank you, artist of Isla Liwanag!', fil: 'Nakauwi na ang mga kulay. Nakauwi na ang mga awit. Salamat, pintor ng Isla Liwanag!' })
+        { en: 'The colors and songs are home. Thank you, artist of Isla Liwanag!', fil: 'Nakauwi na ang mga kulay at awit. Salamat, pintor ng Isla Liwanag!' })
     ]
   });
 }());

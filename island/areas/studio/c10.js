@@ -18,7 +18,7 @@
 
   var longShort = S.sc(function (el, api) {
     var rounds = [1, 0, 0, 1], r = 0, busy = false;
-    S.lay(el, { who: 'Tala', text: { en: 'Some sounds are LONG like a snake. Some are SHORT like an ant. Which do you hear?', fil: 'May tunog na MAHABA gaya ng ahas. May MAIKLI gaya ng langgam. Alin ang naririnig mo?' },
+    S.lay(el, { who: 'Tala', text: { en: 'LONG like a snake, or SHORT like an ant? Which do you hear?', fil: 'MAHABA gaya ng ahas, o MAIKLI gaya ng langgam? Alin ang naririnig mo?' },
       body: '<div class="row"><button class="btn sopt home" id="lg" data-act="ls" data-v="1"><span class="ico">&#128013;</span><br>' + E(T({ en: 'Long', fil: 'Mahaba' })) + '</button>' +
         '<button class="btn sbtn" data-act="hear">&#128266; ' + E(T(S.L.again)) + '</button>' +
         '<button class="btn sopt home" id="sh" data-act="ls" data-v="0"><span class="ico">&#128028;</span><br>' + E(T({ en: 'Short', fil: 'Maikli' })) + '</button></div>' });
@@ -86,34 +86,39 @@
     { q: [4, 5, 6], a: [[5, 4, 2, 1], [6, 5, 6, 7]], ok: 1 }
   ];
   var answer = S.sc(function (el, api) {
-    var r = 0, busy = false, i, h = '<div class="row"><button class="btn sbtn on" id="qq" data-act="q">&#10067; ' + E(T({ en: 'Hear the question', fil: 'Pakinggan ang tanong' })) + '</button></div>';
-    for (i = 0; i < 2; i++) {
-      h += '<div class="row"><button class="btn sbtn" id="ha' + i + '" data-act="ha" data-i="' + i + '">&#128266; ' + E(T({ en: 'Answer', fil: 'Sagot' })) + ' ' + (i + 1) + '</button>' +
-        '<button class="btn sopt" id="pa' + i + '" data-act="pa" data-i="' + i + '">&#10004; ' + E(T({ en: 'This one', fil: 'Ito' })) + '</button></div>';
-    }
-    S.lay(el, { who: S.who.lola, text: { en: 'A tune can ask a question. Which answer sounds FINISHED, like coming home?', fil: 'Kayang magtanong ng himig. Aling sagot ang parang TAPOS na, parang pag-uwi sa bahay?' }, body: h });
+    var r = 0, cur = -1, busy = false;
+    S.lay(el, { who: S.who.lola, text: { en: 'A tune can ask a question. Which answer sounds FINISHED?', fil: 'Kayang magtanong ng himig. Aling sagot ang parang TAPOS na?' },
+      body: '<div class="row"><button class="btn sbtn" id="qq" data-act="q">&#10067; ' + E(T({ en: 'Question', fil: 'Tanong' })) + '</button></div><div class="row">' +
+        '<button class="btn sopt home key2" id="an0" data-act="an" data-i="0"><span class="ico">&#128266;</span><br>1</button>' +
+        '<button class="btn sopt home key2" id="an1" data-act="an" data-i="1"><span class="ico">&#128266;</span><br>2</button>' +
+        '<button class="btn sopt" id="pa" data-act="pa" disabled>&#10004; ' + E(T({ en: 'This one', fil: 'Ito' })) + '</button></div>' });
     function tune(list) { S.seq(list, 400, function (n) { S.tone(S.N[n], 0, 0.5, 0.45); }); }
-    S.later(function () { tune(QA[r].q); S.want = 'pa' + QA[r].ok; }, 500);
+    function mark() {
+      $('an0').className = 'btn sopt home key2' + (cur === 0 ? ' on2' : '');
+      $('an1').className = 'btn sopt home key2' + (cur === 1 ? ' on2' : '');
+      $('pa').disabled = cur < 0;
+      if (r < QA.length) { S.want = cur === QA[r].ok ? 'pa' : 'an' + QA[r].ok; }
+    }
+    mark();
+    S.later(function () { tune(QA[r].q); }, 500);
     api.on('q', function () { if (r < QA.length) { tune(QA[r].q); } });
-    api.on('ha', function (b) { if (r < QA.length) { tune(QA[r].a[+b.getAttribute('data-i')]); } });
-    api.on('pa', function (b) {
-      var i2 = +b.getAttribute('data-i');
-      if (busy || r >= QA.length) { return; }
-      tune(QA[r].a[i2]);
-      if (i2 !== QA[r].ok) { api.mistake(); S.note({ en: 'That one is still waiting. Find the one that rests.', fil: 'Naghihintay pa ang isang iyan. Hanapin ang parang nagpapahinga na.' }); return; }
+    api.on('an', function (b) { if (!busy && r < QA.length) { cur = +b.getAttribute('data-i'); tune(QA[r].a[cur]); mark(); } });
+    api.on('pa', function () {
+      if (busy || cur < 0 || r >= QA.length) { return; }
+      if (cur !== QA[r].ok) { api.mistake(); S.note({ en: 'That one is still waiting. Try the other.', fil: 'Naghihintay pa ang isang iyan. Subukan ang isa pa.' }); return; }
       busy = true; S.want = null;
       S.note({ en: 'Yes! It comes home.', fil: 'Tama! Umuuwi ito.' });
       S.later(function () {
-        r++; busy = false;
+        r++; busy = false; cur = -1;
         if (r >= QA.length) { S.win({ en: 'Songs like to come home to do.', fil: 'Gustong umuwi ng mga awit sa do.' }); return; }
-        S.note(''); tune(QA[r].q); S.want = 'pa' + QA[r].ok;
-      }, 2200);
+        S.note(''); mark(); tune(QA[r].q);
+      }, 1600);
     });
   });
 
   var partB = S.sc(function (el, api) {
     var tune = [], demo = [4, 5, 4, 2], played = false;
-    S.lay(el, { who: S.who.lola, text: { en: 'Your first tune is part A. Now make part B. Make it different!', fil: 'Ang una mong himig ay bahagi A. Ngayon, gumawa ng bahagi B. Ibahin mo ito!' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Your first tune is part A. Now make a different part B!', fil: 'Bahagi A ang una mong himig. Gumawa naman ng ibang bahagi B!' },
       body: '<div class="row"><button class="btn sopt fA" data-act="heara">&#128266; A</button> &nbsp; <span class="fb fB">B</span> <span id="sco"></span> ' +
         '<button class="btn sbtn" id="tplay" data-act="tplay">&#9654; ' + E(T(S.L.play)) + '</button>' +
         '<button class="btn sbtn" data-act="undo">&#9100;</button></div>' + S.xylo() });
@@ -147,7 +152,7 @@
 
   var order = S.sc(function (el, api) {
     var form = '', played = false;
-    S.lay(el, { who: S.who.bino, text: { en: 'A song has parts. Tap A or B to choose the order of three parts.', fil: 'May mga bahagi ang awit. Pindutin ang A o B para piliin ang ayos ng tatlong bahagi.' },
+    S.lay(el, { who: S.who.bino, text: { en: 'Build your song! Tap A or B three times.', fil: 'Buuin ang awit mo! Pindutin ang A o B nang tatlong beses.' },
       body: '<div id="fbs" class="row"></div><div class="row"><button class="btn sopt fA" id="addA" data-act="add" data-p="A">A</button><button class="btn sopt fB" id="addB" data-act="add" data-p="B">B</button>' +
         '<button class="btn sbtn" data-act="undo">&#9100; ' + E(T(S.L.undo)) + '</button><button class="btn sbtn" id="fplay" data-act="fplay">&#9654; ' + E(T(S.L.play)) + '</button></div>' +
         '<div class="dancers hidden"><span id="dn0"></span><span id="dn1"></span><span id="dn2"></span></div>' });
@@ -198,7 +203,7 @@
         keys: {
           L: { id: 'L', h: '<span class="slong"></span><br>taa', ms: 1000, sym: 'slong', play: function () { S.tone(392, 0, 0.85, 0.45); } },
           S: { id: 'S', h: '<span class="stk"></span><br>ti', ms: 450, sym: 'stk', play: function () { S.tone(392, 0, 0.16, 0.45); } } } }),
-      S.talk(S.who.lola, S.em(128586), { en: 'Shh. Silence is music too. A quiet beat is called a REST.', fil: 'Shh. Musika rin ang katahimikan. PAHINGA ang tawag sa tahimik na kumpas.' }),
+      S.talk(S.who.lola, S.em(128586), { en: 'Silence is music too. A quiet beat is called a REST.', fil: 'Musika rin ang katahimikan. PAHINGA ang tawag sa tahimik na kumpas.' }),
       copy({ rounds: ['bb-b', 'b-b-', 'bbb-'],
         text: { en: 'Copy my beat. When I rest, tap Shh!', fil: 'Gayahin ang kumpas ko. Kapag nagpahinga ako, pindutin ang Shh!' },
         win: { en: 'You played the silence too!', fil: 'Natugtog mo pati ang katahimikan!' },
@@ -206,7 +211,7 @@
           b: { id: 'b', h: '<span class="sb"></span><br>BUM', ms: 520, sym: 'sb', play: function () { S.boom(); } },
           '-': { id: 'r', h: '<span class="ico">&#128586;</span><br>Shh', ms: 520, sym: 'sr', play: function () {} } } }),
       S.ask({ who: 'Tala', open: 1,
-        text: { en: 'Imagine a song with NO rests. The singer never stops to breathe! What would happen?', fil: 'Isipin ang awit na WALANG pahinga. Hindi humihinto ang mang-aawit para huminga! Ano kaya ang mangyayari?' },
+        text: { en: 'Imagine a singer who never stops to breathe. What would happen?', fil: 'Isipin ang mang-aawit na hindi humihinto para huminga. Ano kaya ang mangyayari?' },
         opts: [
           { l: { en: 'The singer gets tired', fil: 'Mapapagod ang mang-aawit' }, r: { en: 'Yes! Rests let singers breathe.', fil: 'Oo! Nakakahinga ang mang-aawit dahil sa pahinga.' } },
           { l: { en: 'The song gets messy', fil: 'Gugulo ang awit' }, r: { en: 'Yes! Rests keep the music clear.', fil: 'Oo! Pinalilinaw ng pahinga ang musika.' } },
@@ -216,7 +221,7 @@
       order,
       S.concert({ who: S.who.bino, text: { en: 'Here is your whole song, with your beat. Tap Play!', fil: 'Heto ang buo mong awit, kasama ang kumpas mo. Pindutin ang Patugtugin!' },
         win: { en: 'A long song with parts, rests and rhythm. Bravo!', fil: 'Mahabang awit na may mga bahagi, pahinga at ritmo. Bravo!' } }),
-      S.talk(S.who.lola, S.art.lola, { en: 'We have masks and a song. But look at the stage. It is empty and bare!', fil: 'May maskara at awit na tayo. Pero tingnan ang entablado. Wala itong laman!' })
+      S.talk(S.who.lola, S.art.lola, { en: 'We have masks and a song. But look, the stage is empty!', fil: 'May maskara at awit na tayo. Pero tingnan mo, walang laman ang entablado!' })
     ]
   });
 }());

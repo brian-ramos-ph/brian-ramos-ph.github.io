@@ -21,7 +21,7 @@
 
   var wake = S.sc(function (el, api) {
     var n = { b: 0, t: 0 };
-    S.lay(el, { who: S.who.bino, text: { en: 'Tap the MIDDLE for a loud BOOM. Tap the EDGE for a soft tik. Try each three times!', fil: 'Pindutin ang GITNA para sa malakas na BUM. Pindutin ang GILID para sa mahinang tik. Tig-tatlong beses!' }, body: S.drum() });
+    S.lay(el, { who: S.who.bino, text: { en: 'Tap the MIDDLE for a loud BOOM. Tap the EDGE for a soft tik.', fil: 'Pindutin ang GITNA para sa malakas na BUM. Pindutin ang GILID para sa mahinang tik.' }, body: S.drum() });
     S.want = 'db';
     api.on('hit', function (b) {
       var k = b.getAttribute('data-k');
@@ -39,7 +39,7 @@
   ];
   var loud = S.sc(function (el, api) {
     var c = 0, n = 0;
-    S.lay(el, { who: S.who.bino, text: { en: 'Loud or soft? Look at each picture. Play the drum the right way, three times.', fil: 'Malakas o mahina? Tingnan ang bawat larawan. Tugtugin nang tama ang tambol, tatlong beses.' },
+    S.lay(el, { who: S.who.bino, text: { en: 'Look at the picture. Play the drum loud or soft!', fil: 'Tingnan ang larawan. Tugtugin ang tambol nang malakas o mahina!' },
       body: '<div class="card" id="card"></div>' + S.drum() });
     function show() {
       n = 0;
@@ -53,12 +53,12 @@
       if (c >= CARDS.length) { return; }
       if (k !== CARDS[c].k) {
         api.mistake();
-        S.note(k === 'b' ? { en: 'Oh! Too loud. Try the soft edge.', fil: 'Naku! Masyadong malakas. Subukan ang mahinang gilid.' } :
-          { en: 'Too soft to hear. Try the loud middle.', fil: 'Masyadong mahina. Subukan ang malakas na gitna.' });
+        S.note(k === 'b' ? { en: 'Too loud! Try the soft edge.', fil: 'Masyadong malakas! Subukan ang gilid.' } :
+          { en: 'Too soft! Try the loud middle.', fil: 'Masyadong mahina! Subukan ang gitna.' });
         return;
       }
       n++; S.note('');
-      if (n < 3) { return; }
+      if (n < 2) { return; }
       c++;
       if (c >= CARDS.length) { S.win({ en: 'You know when to play loud and when to play soft!', fil: 'Alam mo na kung kailan malakas at kailan mahina!' }); return; }
       S.note({ en: 'Just right!', fil: 'Tamang-tama!' });
@@ -69,7 +69,7 @@
 
   var copy = S.sc(function (el, api) {
     var rounds = ['btt', 'bbt', 'btbt'], r = 0, k = 0, busy = true;
-    S.lay(el, { who: S.who.bino, text: { en: 'Listen to my beat. Then play it back on the drum.', fil: 'Pakinggan ang kumpas ko. Pagkatapos, tugtugin mo ito sa tambol.' },
+    S.lay(el, { who: S.who.bino, text: { en: 'Listen to my beat. Then play it back on the drum.', fil: 'Pakinggan ang kumpas ko. Tapos tugtugin mo sa tambol.' },
       body: '<div id="pat"></div><div class="row">' + S.drum() + ' <button class="btn sbtn" data-act="hear">&#128266; ' + E(T(S.L.again)) + '</button></div>' });
     function show() {
       busy = true; k = 0; S.want = null;
@@ -124,7 +124,7 @@
       if (busy) { return; }
       if (v !== rounds[r]) { api.mistake(); S.note({ en: 'Listen again.', fil: 'Pakinggan ulit.' }); play(false); return; }
       busy = true;
-      S.note(v ? { en: 'Yes! A fast beat. Look at them dance!', fil: 'Tama! Mabilis na kumpas. Tingnan mo silang sumayaw!' } : { en: 'Yes! A slow beat. Look at them sway!', fil: 'Tama! Mabagal na kumpas. Tingnan mo silang umindayog!' });
+      S.note(v ? { en: 'Yes, fast! Look at them dance.', fil: 'Tama, mabilis! Tingnan mo silang sumayaw.' } : { en: 'Yes, slow! Look at them sway.', fil: 'Tama, mabagal! Tingnan mo silang umindayog.' });
       play(true); S.want = null;
       S.later(function () {
         r++;
@@ -136,7 +136,7 @@
 
   var maker = S.sc(function (el, api) {
     var beat = '--------'.split(''), fast = 0, played = false, demo = { 0: 'b', 2: 't', 4: 'b', 6: 't' }, cyc = { '-': 'b', b: 't', t: '-' };
-    S.lay(el, { who: S.who.bino, text: { en: 'Make your own beat! Tap the boxes. Big dot is BOOM. Small dot is tik. Empty is a rest.', fil: 'Gumawa ng sarili mong kumpas! Pindutin ang mga kahon. Malaking tuldok ay BUM. Maliit ay tik. Walang laman ay pahinga.' },
+    S.lay(el, { who: S.who.bino, text: { en: 'Make your own beat! Tap the boxes to change them.', fil: 'Gumawa ng sarili mong kumpas! Pindutin ang mga kahon para palitan.' },
       body: '<div id="grid"></div><div class="row">' +
         '<button class="btn sbtn on" id="bs0" data-act="bsp" data-v="0">&#128034; ' + E(T({ en: 'Slow', fil: 'Mabagal' })) + '</button>' +
         '<button class="btn sbtn" id="bplay" data-act="bplay">&#9654; ' + E(T(S.L.play)) + '</button>' +
@@ -194,14 +194,14 @@
     id: 'drum',
     title: { en: 'The Fiesta Drum', fil: 'Ang Tambol ng Pista' },
     scenes: [
-      S.talk(S.who.bino, S.art.bino, { en: 'I am Kuya Bino. My drum forgot its beat. With no beat, nobody can dance at the Fiesta!', fil: 'Ako si Kuya Bino. Nakalimutan ng tambol ko ang kumpas nito. Kung walang kumpas, walang makakasayaw sa Pista!' }),
+      S.talk(S.who.bino, S.art.bino, { en: 'I am Kuya Bino. My drum forgot its beat!', fil: 'Ako si Kuya Bino. Nakalimutan ng tambol ko ang kumpas nito!' }),
       wake,
       loud,
-      S.talk(S.who.bino, S.art.bino, { en: 'Now the drum can whisper and shout. Next it needs a pattern. Boom, tik, tik!', fil: 'Kaya nang bumulong at sumigaw ng tambol. Sunod, kailangan nito ng pattern. Bum, tik, tik!' }),
+      S.talk(S.who.bino, S.art.bino, { en: 'The drum can whisper and shout! Now it needs a pattern.', fil: 'Kaya nang bumulong at sumigaw ng tambol! Kailangan naman nito ng pattern.' }),
       copy,
       speed,
       S.ask({ who: 'Tala', open: 1, art: S.em(128118),
-        text: { en: 'Imagine a lullaby played very FAST and very LOUD. What would the baby do?', fil: 'Isipin ang oyayi na tinugtog nang napaka-BILIS at napaka-LAKAS. Ano kaya ang gagawin ng sanggol?' },
+        text: { en: 'Imagine a lullaby played very FAST and very LOUD. What would the baby do?', fil: 'Isipin ang oyayi na napaka-BILIS at napaka-LAKAS. Ano kaya ang gagawin ng sanggol?' },
         opts: [
           { l: { en: 'Wake up and cry', fil: 'Magigising at iiyak' }, r: { en: 'Poor baby! A lullaby should be slow and soft.', fil: 'Kawawang sanggol! Dapat mabagal at mahina ang oyayi.' } },
           { l: { en: 'Dance in the crib', fil: 'Sasayaw sa kuna' }, r: { en: 'A dancing baby! But nobody would sleep.', fil: 'Sumasayaw na sanggol! Pero walang makakatulog.' } },
@@ -214,9 +214,9 @@
         if (nt > nb) { return { en: 'So many tiks! Your beat is light like rain on the roof.', fil: 'Ang daming tik! Magaan ang kumpas mo gaya ng ulan sa bubong.' }; }
         return { en: 'Booms and tiks together! Your beat walks like happy feet.', fil: 'Magkasama ang bum at tik! Parang masasayang paa ang kumpas mo.' };
       }),
-      S.jam({ who: S.who.bino, text: { en: 'Pipo sings your song. I play your beat. Tap Play together!', fil: 'Kakantahin ni Pipo ang awit mo. Tutugtugin ko ang kumpas mo. Pindutin ang Sabay-sabay!' },
+      S.jam({ who: S.who.bino, text: { en: 'Your song and your beat, together! Tap the button.', fil: 'Ang awit at kumpas mo, sabay! Pindutin ang buton.' },
         win: { en: 'A song and a beat. That is music!', fil: 'Awit at kumpas. Iyan ang musika!' } }),
-      S.talk('Tala', '<span class="gray">' + S.em(127749) + '</span>', { en: 'The studio is singing! But look outside. The sky has no color at all.', fil: 'Umaawit na ang studio! Pero tingnan mo sa labas. Walang kahit anong kulay ang langit.' })
+      S.talk('Tala', '<span class="gray">' + S.em(127749) + '</span>', { en: 'The studio is singing! But look, the sky has no color.', fil: 'Umaawit na ang studio! Pero tingnan mo, walang kulay ang langit.' })
     ]
   });
 }());

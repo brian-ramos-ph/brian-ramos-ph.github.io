@@ -15,7 +15,7 @@
 
   var wheel = S.sc(function (el, api) {
     var rounds = [0, 4, 2], r = 0, busy = false;
-    S.lay(el, { who: S.who.lola, text: { en: 'Find the opposite! Tap the color straight across the wheel.', fil: 'Hanapin ang kasalungat! Pindutin ang kulay na katapat sa gulong.' }, body: '<div id="pic"></div>' });
+    S.lay(el, { who: S.who.lola, text: { en: 'Find the opposite! Tap the color straight across the wheel.', fil: 'Hanapin ang kasalungat! Pindutin ang kulay na katapat nito.' }, body: '<div id="pic"></div>' });
     function draw(done) { $('pic').innerHTML = S.wheel(250, 'wedge', rounds[r], done); S.want = 'rg' + ((rounds[r] + 3) % 6); }
     draw();
     api.on('wedge', function (p) {
@@ -36,7 +36,7 @@
   var POP = [{ bg: 'v', opts: 'byr', ok: 'y' }, { bg: 'b', opts: 'gov', ok: 'o' }, { bg: 'r', opts: 'ogp', ok: 'g' }];
   var pop = S.sc(function (el, api) {
     var r = 0, busy = false;
-    S.lay(el, { who: S.who.ami, text: { en: 'On stage, a costume must POP. Which star stands out the most on this cloth?', fil: 'Sa entablado, dapat LUMITAW ang kasuotan. Aling bituin ang pinakalitaw sa telang ito?' },
+    S.lay(el, { who: S.who.ami, text: { en: 'Make the star POP! Which color stands out the most?', fil: 'Palitawin ang bituin! Aling kulay ang pinakalitaw?' },
       body: '<div class="side"><span id="pic"></span><span class="sidepal" id="opts"></span></div>' });
     function star(c) {
       return '<svg class="spic view" width="260" height="200" viewBox="0 0 130 100"><rect width="130" height="100" fill="' + S.hex(POP[r].bg) + '"/>' +
@@ -79,7 +79,7 @@
   var wears = S.sc(function (el, api) {
     var at = 0, i, h = '';
     for (i = 0; i < 3; i++) { h += '<button class="btn sopt home" id="wh' + i + '" data-act="who" data-i="' + i + '"><span class="ico">' + WHO[i].a + '</span><br>' + E(T(WHO[i].n)) + '<br><span id="got' + i + '"></span></button>'; }
-    S.lay(el, { who: S.who.lola, text: { en: 'A costume tells us who the character is. Who should wear each thing?', fil: 'Sinasabi ng kasuotan kung sino ang tauhan. Sino ang dapat magsuot ng bawat isa?' },
+    S.lay(el, { who: S.who.lola, text: { en: 'Pack the costumes! Who should wear each thing?', fil: 'Iayos ang mga kasuotan! Sino ang dapat magsuot ng bawat isa?' },
       body: '<div class="card" id="thing"></div><div class="row">' + h + '</div>' });
     function show() {
       if (at >= THINGS.length) { $('thing').innerHTML = '<span class="cardart">&#127917;</span>'; return; }
@@ -103,11 +103,11 @@
     title: { en: 'The Costume Trunk', fil: 'Ang Baul ng Kasuotan' },
     scenes: [
       S.talk(S.who.ami, S.art.ami, { en: 'Here is Lola\'s old costume trunk! But everything inside is plain white.', fil: 'Heto ang lumang baul ng kasuotan ni Lola! Pero puti lahat ng nasa loob.' }),
-      S.talk(S.who.lola, function () { return S.wheel(150); }, { en: 'This is the color wheel. Colors across from each other are OPPOSITES, like red and green.', fil: 'Ito ang gulong ng kulay. MAGKASALUNGAT ang mga kulay na magkatapat, gaya ng pula at berde.' }),
+      S.talk(S.who.lola, function () { return S.wheel(150); }, { en: 'This is the color wheel. Colors across from each other are OPPOSITES.', fil: 'Ito ang gulong ng kulay. MAGKASALUNGAT ang mga kulay na magkatapat.' }),
       wheel,
       pop,
       S.ask({ who: 'Tala', open: 1, art: S.em(128056),
-        text: { en: 'Imagine a green frog costume on a green stage. What would the people see?', fil: 'Isipin ang berdeng kasuotan ng palaka sa berdeng entablado. Ano ang makikita ng mga tao?' },
+        text: { en: 'Imagine a green frog on a green stage. What would the people see?', fil: 'Isipin ang berdeng palaka sa berdeng entablado. Ano ang makikita ng mga tao?' },
         opts: [
           { l: { en: 'Only two eyes', fil: 'Dalawang mata lang' }, r: { en: 'Blink, blink! The frog would disappear.', fil: 'Kurap, kurap! Maglalaho ang palaka.' } },
           { l: { en: 'Nothing at all', fil: 'Wala talaga' }, r: { en: 'A hiding frog! Great for a surprise.', fil: 'Nagtatagong palaka! Maganda para sa sorpresa.' } },
@@ -120,9 +120,9 @@
         var warm = 'royp'.indexOf(S.outfit('s').charAt(1)) >= 0, cool = 'bgv'.indexOf(S.outfit('w').charAt(1)) >= 0;
         return (warm && cool) ?
           { en: 'A warm Sun and a cool Sea. Everyone will know who is who!', fil: 'Mainit na Araw at malamig na Dagat. Makikilala agad sila ng lahat!' } :
-          { en: 'What surprising colors! In your show, YOU decide how the Sun and the Sea look.', fil: 'Nakakagulat na mga kulay! Sa palabas mo, IKAW ang magpapasya sa itsura ng Araw at Dagat.' };
+          { en: 'What surprising colors! In your show, YOU decide how they look.', fil: 'Nakakagulat na mga kulay! Sa palabas mo, IKAW ang bahala sa itsura nila.' };
       }),
-      S.talk(S.who.lola, S.em(127917), { en: 'Masks, a song, a stage and costumes. Everything is ready. Tomorrow is show night!', fil: 'Maskara, awit, entablado at kasuotan. Handa na ang lahat. Bukas ng gabi ang palabas!' })
+      S.talk(S.who.lola, S.em(127917), { en: 'Everything is ready. Tomorrow is show night!', fil: 'Handa na ang lahat. Bukas ng gabi ang palabas!' })
     ]
   });
 }());

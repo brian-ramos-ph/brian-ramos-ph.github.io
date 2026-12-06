@@ -84,7 +84,7 @@
       if (got[k]) { return; }
       got[k] = 1; n++;
       S.want = n < 3 ? 'pf' + (k + 1) % 3 : null;
-      if (n === 3) { S.later(function () { clap(); S.win({ en: 'Clap, clap, clap! Bravo! Bravo!', fil: 'Palakpakan! Bravo! Bravo!' }); }, 900); }
+      if (n === 3) { S.later(function () { clap(); S.win({ en: 'Clap, clap! Bravo!', fil: 'Palakpakan! Bravo!' }); }, 900); }
     });
   });
 
@@ -106,7 +106,7 @@
       b.className += ' good'; n++;
       S.tone(392 + n * 80, 0, 0.3, 0.35);
       S.want = 'it' + n;
-      if (n === 3) { S.win({ en: 'Three gifts of art! Now their island can make its own colors and songs.', fil: 'Tatlong regalong sining! Makakagawa na ang isla nila ng sarili nilang kulay at awit.' }); }
+      if (n === 3) { S.win({ en: 'Three gifts of art! Now their island can make its own.', fil: 'Tatlong regalong sining! Makakagawa na rin ang isla nila.' }); }
     });
   });
 
@@ -114,14 +114,14 @@
     id: 'show',
     title: { en: 'Show Night', fil: 'Gabi ng Palabas' },
     scenes: [
-      S.talk('Tala', S.em(127917), { en: 'It is show night! The visitors are in their seats. Are you ready, director?', fil: 'Gabi na ng palabas! Nakaupo na ang mga bisita. Handa ka na ba, direktor?' }),
+      S.talk('Tala', S.em(127917), { en: 'It is show night! Are you ready, director?', fil: 'Gabi na ng palabas! Handa ka na ba, direktor?' }),
       order,
       act({ best: 2, feel: SOFT, cast: function () { return [night(), bird()]; },
-        text: { en: 'Act 1. Night covers the island. The Bird cannot sing.', fil: 'Unang yugto. Binalot ng Gabi ang isla. Hindi makaawit ang Ibon.' },
+        text: { en: 'Act 1: Night covers the island. The Bird cannot sing.', fil: 'Unang yugto: Binalot ng Gabi ang isla. Hindi makaawit ang Ibon.' },
         win: { en: 'So dark and gloomy! The audience shivers.', fil: 'Ang dilim at ang lungkot! Kinilabutan ang mga manonood.' },
         odd: { en: 'A surprising light for the Night! The audience is curious.', fil: 'Nakakagulat na ilaw para sa Gabi! Nagtataka ang mga manonood.' } }),
       act({ best: 1, feel: PACE, b: 1, cast: function () { return [sun(), bird(), sea()]; },
-        text: { en: 'Act 2. The Sun and the Sea teach the Bird high and low.', fil: 'Ikalawang yugto. Tinuruan ng Araw at Dagat ang Ibon ng mataas at mababa.' },
+        text: { en: 'Act 2: The Sun and the Sea teach the Bird high and low.', fil: 'Ikalawang yugto: Tinuruan ng Araw at Dagat ang Ibon ng mataas at mababa.' },
         win: { en: 'Calm blue light. The audience leans in to listen.', fil: 'Payapang asul na ilaw. Nakikinig nang mabuti ang mga manonood.' },
         odd: { en: 'What a bold light! The audience leans in to listen.', fil: 'Matapang na ilaw! Nakikinig nang mabuti ang mga manonood.' } }),
       S.ask({ who: 'Tala', open: 1,
@@ -131,15 +131,15 @@
           { l: { en: 'Tell a joke', fil: 'Magbibiro' }, r: { en: 'Laughing in the dark! The audience would love it.', fil: 'Tawanan sa dilim! Magugustuhan iyan ng mga manonood.' } },
           { l: { en: 'Ask for help', fil: 'Hihingi ng tulong' }, r: { en: 'Smart! A show is teamwork.', fil: 'Matalino! Sama-samang gawa ang palabas.' } }] }),
       act({ best: 0, feel: SOFT, drum: 1, cast: function () { return [sun(), bird(), sea()]; },
-        text: { en: 'Act 3. The Bird sings! The colors come home.', fil: 'Ikatlong yugto. Umawit ang Ibon! Umuwi ang mga kulay.' },
+        text: { en: 'Act 3: The Bird sings! The colors come home.', fil: 'Ikatlong yugto: Umawit ang Ibon! Umuwi ang mga kulay.' },
         win: { en: 'Golden light! The audience jumps up and cheers!', fil: 'Gintong liwanag! Tumayo at naghiyawan ang mga manonood!' },
         odd: { en: 'A magical light! The audience jumps up and cheers!', fil: 'Mahiwagang ilaw! Tumayo at naghiyawan ang mga manonood!' } }),
       bow,
-      S.talk('Kiko', function () { return S.mask(S.maskCode(), 130); }, { en: 'I was not shy at all! Thank you. Now we know how to bring colors home.', fil: 'Hindi ako nahiya kahit kaunti! Salamat. Alam na namin kung paano mag-uwi ng mga kulay.' }),
+      S.talk('Kiko', function () { return S.mask(S.maskCode(), 130); }, { en: 'I was not shy at all! Now we can bring colors home.', fil: 'Hindi ako nahiya! Kaya na naming mag-uwi ng mga kulay.' }),
       gifts,
-      S.talk(S.who.lola, S.art.lola, { en: 'You painted, played, wove, designed and directed. You are a true artist, {name}.', fil: 'Nagpinta ka, tumugtog, humabi, nagdisenyo at nagdirehe. Tunay kang alagad ng sining, {name}.' }),
+      S.talk(S.who.lola, S.art.lola, { en: 'You made pictures, music, clothes and a show. You are a true artist, {name}.', fil: 'Gumawa ka ng larawan, musika, damit at palabas. Tunay kang pintor, {name}.' }),
       S.talk('Tala', function () { return S.mask(S.maskCode(), 90) + ' ' + S.drop(S.dropCode(), 190) + ' ' + bird(); },
-        { en: 'The boat sails away. Far across the sea, a tiny dot of color begins to glow.', fil: 'Lumayag na ang bangka. Sa malayong dagat, may munting kulay na nagsimulang kuminang.' })
+        { en: 'The boat sails away. Far across the sea, a tiny color begins to glow.', fil: 'Lumayag na ang bangka. Sa malayo, may munting kulay na kumikinang.' })
     ]
   });
 }());

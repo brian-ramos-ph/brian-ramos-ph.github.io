@@ -21,7 +21,7 @@
       h += '<button class="jar" id="jar' + i + '" data-act="dust" data-i="' + i + '" style="background:' + S.hex(keys[i]) +
         '"><span class="dust" id="du' + i + '"></span></button>';
     }
-    S.lay(el, { who: S.who.lola, text: { en: 'My paint jars are under the dust. Tap each jar to wipe it clean!', fil: 'Nasa ilalim ng alikabok ang mga pintura ko. Pindutin ang bawat garapon para linisin!' }, body: h });
+    S.lay(el, { who: S.who.lola, text: { en: 'My paints are dusty. Tap each jar to clean it!', fil: 'Maalikabok ang mga pintura ko. Pindutin ang bawat garapon para linisin!' }, body: h });
     S.want = 'jar0';
     api.on('dust', function (b) {
       var k = +b.getAttribute('data-i'), j;
@@ -87,8 +87,8 @@
           S.win({ en: cap(S.cn(a, 'en')) + ' and ' + S.cn(c, 'en') + ' make ' + S.cn(made, 'en') + '!',
             fil: 'Ang ' + S.cn(a, 'fil') + ' at ' + S.cn(c, 'fil') + ' ay nagiging ' + S.cn(made, 'fil') + '!' });
         } else {
-          S.note({ en: 'You made ' + S.cn(made, 'en') + '! Nice. But we need ' + S.cn(target, 'en') + '. Try again.',
-            fil: 'Nakagawa ka ng ' + S.cn(made, 'fil') + '! Maganda. Pero ' + S.cn(target, 'fil') + ' ang kailangan. Subukan ulit.' });
+          S.note({ en: 'That is ' + S.cn(made, 'en') + '! Try again for ' + S.cn(target, 'en') + '.',
+            fil: cap(S.cn(made, 'fil')) + ' iyan! Subukan ulit para sa ' + S.cn(target, 'fil') + '.' });
           S.later(reset, 1700);
         }
       });
@@ -106,15 +106,15 @@
     title: { en: 'The Blank Studio', fil: 'Ang Blangkong Studio' },
     scenes: [
       S.talk('Tala', '<span class="gray">' + S.em(127912) + '</span>',
-        { en: 'This is the Studio. Everything here is white. No color. No sound.', fil: 'Ito ang Studio. Puti ang lahat dito. Walang kulay. Walang tunog.' }),
+        { en: 'This is the Studio. It has no color and no sound.', fil: 'Ito ang Studio. Wala itong kulay at tunog.' }),
       S.talk(S.who.lola, S.art.lola,
-        { en: 'I am Lola Hiraya. My hands are tired. Will you be the island\'s artist, {name}?', fil: 'Ako si Lola Hiraya. Pagod na ang mga kamay ko. Ikaw ba ang magiging pintor ng isla, {name}?' }),
+        { en: 'I am Lola Hiraya. Will you be our artist, {name}?', fil: 'Ako si Lola Hiraya. Ikaw ba ang magiging pintor namin, {name}?' }),
       dust,
-      mix('o', S.who.lola, { en: 'I need ORANGE for the sun. Tap two jars to mix them!', fil: 'Kailangan ko ng KAHEL para sa araw. Pindutin ang dalawang garapon para paghaluin!' }),
+      mix('o', S.who.lola, { en: 'I need ORANGE for the sun. Tap two jars to mix!', fil: 'Kailangan ko ng KAHEL para sa araw. Pindutin ang dalawang garapon!' }),
       mix('g', S.who.lola, { en: 'Now GREEN for the leaf. Which two colors make green?', fil: 'Ngayon, BERDE para sa dahon. Aling dalawang kulay ang nagiging berde?' }),
       mix('v', S.who.lola, { en: 'Last one: VIOLET for the flower.', fil: 'Huli na: LILA para sa bulaklak.' }),
       S.talk(S.who.lola, S.em(127752),
-        { en: 'Orange, green and violet are the secondary colors. Two primary colors make each one.', fil: 'Kahel, berde at lila ang mga pangalawang kulay. Dalawang pangunahing kulay ang bumubuo sa bawat isa.' }),
+        { en: 'Orange, green and violet are SECONDARY colors. You made them by mixing!', fil: 'Kahel, berde at lila ang mga PANGALAWANG kulay. Nagawa mo sila sa paghahalo!' }),
       S.ask({ who: 'Tala', open: 1,
         text: { en: 'Imagine you mix ALL the paints together. What do you think happens?', fil: 'Isipin mong pinaghalo mo ang LAHAT ng pintura. Ano kaya ang mangyayari?' },
         opts: [
@@ -122,15 +122,17 @@
           { l: { en: 'Muddy brown', fil: 'Kulay putik' }, r: { en: 'Yes! All the paints together make muddy brown.', fil: 'Oo! Nagiging kulay putik ang lahat ng pintura.' } },
           { l: { en: 'A secret new color', fil: 'Lihim na bagong kulay' }, r: { en: 'The secret is... muddy brown! Mix only two for bright colors.', fil: 'Ang lihim ay... kulay putik! Dalawa lang ang ihalo para matingkad.' } }] }),
       S.free({ who: S.who.lola, keys: ['r', 'y', 'b', 'o', 'g', 'v', 'w'],
-        text: { en: 'This white wall is yours. Draw anything you like with your finger!', fil: 'Sa iyo ang puting pader na ito. Iguhit ang kahit anong gusto mo gamit ang daliri!' },
+        text: { en: 'This wall is yours. Draw anything you like!', fil: 'Sa iyo ang pader na ito. Iguhit ang kahit anong gusto mo!' },
         save: function (pad) { S.D().fav = S.top(pad.used) || 'r'; } }),
       S.talk('Tala', function () { return '<span class="sdot" style="display:inline-block;width:110px;height:110px;background:' + S.hex(S.D().fav || 'r') + '"></span>'; },
         function () {
           var k = S.D().fav || 'r';
           return { en: 'Wow! You used a lot of ' + S.cn(k, 'en') + '. ' + LIKE[k].en, fil: 'Wow! Marami kang ginamit na ' + S.cn(k, 'fil') + '. ' + LIKE[k].fil };
         }),
-      S.talk(S.who.lola, S.art.pipo,
-        { en: 'The wall is awake! But listen... it is so quiet. A little bird opens its beak. No song comes out.', fil: 'Gising na ang pader! Pero makinig ka... ang tahimik. Ibinuka ng munting ibon ang tuka niya. Walang awit na lumabas.' })
+      S.talk(S.who.lola, S.art.lola,
+        { en: 'The wall is awake! But it is so quiet here.', fil: 'Gising na ang pader! Pero ang tahimik dito.' }),
+      S.talk('Tala', S.art.pipo,
+        { en: 'A little bird opens its beak. No song comes out.', fil: 'Ibinuka ng munting ibon ang tuka niya. Walang awit na lumabas.' })
     ]
   });
 }());
