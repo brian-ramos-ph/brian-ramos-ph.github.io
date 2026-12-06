@@ -42,7 +42,7 @@
     '<circle cx="30" cy="50" r="5" fill="#f7b6c8"/><circle cx="72" cy="48" r="5" fill="#f7b6c8"/>' +
     '<path d="M44 52 Q52 60 60 51" stroke="#24323d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
   var A = {
-    shelf: em(128218), buklat: em(128027), kiko: em(129408), page: em(128220), book: em(128214), ping: em(128038), skip: em(128012), jade: em(128011), spark: em(10024),
+    shelf: em(128218), buklat: em(128027), kiko: em(129408), page: em(128220), book: em(128214), ping: em(128038), skip: em(128012), jade: em(128011), spark: em(10024), rocket: em(128048), motion: em(128018), station: em(128649),
     beth: '<svg class="art" width="150" height="150" viewBox="0 0 100 100"><path d="M50 50L14 20Q4 44 22 56ZM50 50L86 20Q96 44 78 56Z" fill="#c9a7e8"/>' +
       '<path d="M50 54L24 62Q20 84 42 78ZM50 54L76 62Q80 84 58 78Z" fill="#e3cdf5"/><ellipse cx="50" cy="54" rx="7" ry="22" fill="#6b4a8a"/>' +
       '<circle cx="47" cy="38" r="2" fill="#fff"/><circle cx="53" cy="38" r="2" fill="#fff"/>' +
@@ -112,7 +112,7 @@
           g.later(draw, 1100);
         } else {
           g.bad(); b.className += ' bad'; b.disabled = true;
-          fb(I.t(X.says) + ' “' + w + '”. ' + I.t(X.relisten));
+          fb(I.t(X.says) + ' \u201c' + w + '\u201d. ' + I.t(X.relisten));
         }
       });
       draw();
@@ -154,7 +154,7 @@
       var k = 0, n = c.rounds.length, r, lock, made = [];
       function word(o) { return r.pre.split(' ').pop() + o + r.post.split(/[ .,!?]/)[0]; }
       function draw() {
-        if (k >= n) { g.put('<p class="re-word re-sen">' + E(made.join('  ·  ')) + '</p>', true); return; }
+        if (k >= n) { g.put('<p class="re-word re-sen">' + E(made.join('  \u00b7  ')) + '</p>', true); return; }
         r = c.rounds[k]; lock = false; g.miss = false;
         var o = I.shuffle(r.o || c.o), i, h = '';
         h += r.pic ? '<div><button class="re-pic" data-act="hear">&#' + r.pic + ';<span class="re-spk">&#128266;</span></button></div>' : hearBtn();
@@ -171,8 +171,8 @@
           sayEn(r.pre + r.a + r.post); fb(I.t(X.yes) + ' ' + w, true);
           made.push(w); k++; g.later(draw, r.pic ? 1200 : 2200);
         } else {
-          g.bad(); sayEn(w); b.disabled = true;
-          fb(I.t(X.makes) + ' “' + w + '”. ' + I.t(X.relisten));
+          g.bad(); b.disabled = true;
+          if (c.bad) { fb(I.t(c.bad)); } else { sayEn(w); fb(I.t(X.makes) + ' \u201c' + w + '\u201d. ' + I.t(X.relisten)); }
         }
       });
       draw();
@@ -207,15 +207,16 @@
     });
   }
 
-  /* order: tap the words in order to mend a line. { p, s:'Shan has a ship.', x:['chip'] } */
+  /* order: tap the words in order to mend a line. { p, s:'Shan has a ship.', x:['chip'] }
+     Or the chunks of one long word: { p, s:'badminton', w:['bad','min','ton'], x:['bat'] } */
   function order(c) {
     return game(c, function (g, api) {
-      var words = c.s.split(' '), k = 0, tiles = [], i, mix = I.shuffle(words.concat(c.x || []));
+      var words = c.w || c.s.split(' '), k = 0, tiles = [], i, mix = I.shuffle(words.concat(c.x || []));
       for (i = 0; i < mix.length; i++) { tiles.push({ w: mix[i], used: false }); }
       function draw() {
         var j, line = [], h = hearBtn();
         for (j = 0; j < words.length; j++) { line.push(j < k ? E(words[j]) : '<span class="re-blank">&nbsp;</span>'); }
-        h += '<p class="re-word re-sen">' + line.join(' ') + '</p><div class="tiles">';
+        h += '<p class="re-word re-sen">' + line.join(c.w ? '' : ' ') + '</p><div class="tiles">';
         for (j = 0; j < tiles.length; j++) {
           if (!tiles[j].used && k < words.length) { h += '<button class="btn tile" data-act="pick" data-i="' + j + '">' + E(tiles[j].w) + '</button>'; }
         }
@@ -227,7 +228,7 @@
         if (tl.w === words[k]) {
           tl.used = true; k++; g.miss = false;
           sayEn(k >= words.length ? c.s : tl.w); draw();
-        } else { g.bad(); sayEn(tl.w); shake(b); fb(I.t(X.says) + ' “' + tl.w.replace(/[.!?,]/g, '') + '”. ' + I.t(X.relisten)); }
+        } else { g.bad(); sayEn(tl.w); shake(b); fb(I.t(X.says) + ' \u201c' + tl.w.replace(/[.!?,]/g, '') + '\u201d. ' + I.t(X.relisten)); }
       });
       draw();
     });
@@ -316,7 +317,7 @@
     return game(c, function (g, api) {
       var k = 0, n = c.words.length, w, cuts, got, lock;
       function draw() {
-        if (k >= n) { g.put('<p class="re-word re-sen">' + E(c.words.join('   ').replace(/-/g, ' · ')) + '</p>', true); return; }
+        if (k >= n) { g.put('<p class="re-word re-sen">' + E(c.words.join(',  ').replace(/-/g, '\u00b7')) + '</p>', true); return; }
         var parts = c.words[k].split('-'), i, at = 0, h;
         w = parts.join(''); cuts = {}; got = 0; lock = false; g.miss = false;
         for (i = 0; i < parts.length - 1; i++) { at += parts[i].length; cuts[at] = 1; }
@@ -334,7 +335,7 @@
         if (cuts[i]) {
           cuts[i] = 2; got++; b.className += ' cut';
           if (got === c.words[k].split('-').length - 1) {
-            lock = true; sayEn(w); fb(c.words[k].replace(/-/g, ' · '), true);
+            lock = true; sayEn(w); fb(c.words[k].replace(/-/g, ' \u00b7 '), true);
             k++; g.later(draw, 1900);
           }
         } else { g.bad(); shake(b); fb(I.t(T('Not there. Each chunk needs a vowel: a, e, i, o, u.', 'Hindi diyan. Kailangan ng bawat piraso ng patinig: a, e, i, o, u.'))); }
@@ -349,9 +350,9 @@
       var k = 0, n = c.words.length, cnt = 0, lock = false, hint = false;
       function dots() { var s = '', i; for (i = 0; i < cnt; i++) { s += '<span class="re-beat"></span>'; } return s || '&nbsp;'; }
       function draw() {
-        if (k >= n) { g.put('<p class="re-word re-sen">' + E(c.words.join('   ').replace(/-/g, ' · ')) + '</p>', true); return; }
+        if (k >= n) { g.put('<p class="re-word re-sen">' + E(c.words.join(',  ').replace(/-/g, '\u00b7')) + '</p>', true); return; }
         var w = c.words[k];
-        g.put('<div><button class="btn re-card" data-act="hear">' + E(hint ? w.replace(/-/g, ' · ') : w.replace(/-/g, '')) + ' <span class="re-spk">&#128266;</span></button></div>' +
+        g.put('<div><button class="btn re-card" data-act="hear">' + E(hint ? w.replace(/-/g, ' \u00b7 ') : w.replace(/-/g, '')) + ' <span class="re-spk">&#128266;</span></button></div>' +
           '<div><button class="re-drum" data-act="beat">BOOM</button></div><div class="re-beats" id="re-bt">' + dots() + '</div>' +
           '<div><button class="btn re-ok" data-act="clr">&#8634;</button><button class="btn go re-ok" data-act="ok">&#10004; ' + E(I.t(T('Done', 'Tapos na'))) + '</button></div>');
       }
@@ -362,7 +363,7 @@
         if (lock || k >= n || !cnt) { return; }
         var w = c.words[k];
         if (cnt === w.split('-').length) {
-          lock = true; sayEn(w.replace(/-/g, '')); fb(I.t(X.yes) + ' ' + w.replace(/-/g, ' · '), true);
+          lock = true; sayEn(w.replace(/-/g, '')); fb(I.t(X.yes) + ' ' + w.replace(/-/g, ' \u00b7 '), true);
           g.later(function () { k++; cnt = 0; lock = false; hint = false; g.miss = false; draw(); }, 1700);
         } else {
           g.bad(); cnt = 0; hint = true; draw();
@@ -392,7 +393,7 @@
         var r = c.rounds[k], same = r[0] === r[1];
         if ((b.getAttribute('data-v') === '1') === same) {
           lock = true; sayEn(r[0]);
-          fb(same ? I.t(T('Yes! Whoosh read it right:', 'Tama! Nabasa ito ni Whoosh:')) + ' ' + r[0] : I.t(T('Good catch! It says', 'Ang galing! Ang basa nito ay')) + ' “' + r[0] + '”.', true);
+          fb(same ? I.t(T('Yes! Whoosh read it right:', 'Tama! Nabasa ito ni Whoosh:')) + ' ' + r[0] : I.t(T('Good catch! It says', 'Ang galing! Ang basa nito ay')) + ' \u201c' + r[0] + '\u201d.', true);
           k++; g.later(draw, 1900);
         } else { g.bad(); shake(b); fb(I.t(T('Look at the word. Listen to Whoosh again.', 'Tingnan ang salita. Pakinggan ulit si Whoosh.'))); }
       });
@@ -406,7 +407,7 @@
     return game(c, function (g, api) {
       var k = 0, n = c.rounds.length, lock, made = [];
       function draw() {
-        if (k >= n) { g.put('<p class="re-word re-sen">' + E(made.join('  ·  ')) + '</p>', true); return; }
+        if (k >= n) { g.put('<p class="re-word re-sen">' + E(made.join('  \u00b7  ')) + '</p>', true); return; }
         var o = I.shuffle(c.rounds[k].slice(1)), i, h = hearBtn() + '<div class="re-items">';
         lock = false; g.miss = false;
         for (i = 0; i < o.length; i++) { h += '<button class="btn re-it re-wand" data-act="pick" data-w="' + o[i] + '">' + o[i] + '<span class="re-e">e</span></button>'; }
@@ -420,7 +421,7 @@
         if (w === c.rounds[k][0]) {
           lock = true; b.className += ' good'; fb(I.t(X.yes) + ' ' + w, true);
           made.push(w); k++; g.later(draw, 1400);
-        } else { g.bad(); b.className += ' bad'; b.disabled = true; fb(I.t(X.makes) + ' “' + w + '”. ' + I.t(X.relisten)); }
+        } else { g.bad(); b.className += ' bad'; b.disabled = true; fb(I.t(X.makes) + ' \u201c' + w + '\u201d. ' + I.t(X.relisten)); }
       });
       draw();
     });
@@ -447,6 +448,22 @@
     function () {
       return [mem().c4 === 'fix' ? 'Snap! The drum was fixed.' : 'Clap, stomp! Shan was the drum.', 'The frog band came with Shan and Chip.',
         '"The Big Bash is at five. We are late!" said Fran.', 'The road to the lake was steep. Shan had skates and a bike.'];
+    },
+    function () {
+      return [mem().c5 === 'bike' ? 'Shan went fast on the bike.' : 'Shan went fast on her skates.', 'At sunset, they got to the Big Bash.',
+        'A rabbit had a ticket for Shan. "Pick a contest!"', '"Badminton or volleyball?"'];
+    },
+    function () {
+      return [mem().c6 === 'volleyball' ? 'Shan played volleyball. She jumped and spiked!' : 'Shan played badminton. She jumped and smashed!',
+        '"Attention! Shan is the winner!" yelled the rabbit.', 'Then the celebration began. Fran was drumming. Chip was singing.',
+        'But a little crab sat alone. He had no invitation.'];
+    },
+    function () {
+      var end = { ship: 'Then Shan and Chip sailed home on the ship.', shop: 'Then Shan invited them all to her shop.', band: 'Then they made a band and played each week.' };
+      var l = [mem().c7 === 'ask' ? 'Shan asked the crab to dance.' : 'Shan made the crab an invitation.', 'The little crab jumped up. He was the best dancer!',
+        'They all sang and danced until bedtime.', 'It was a fantastic celebration.'];
+      if (end[mem().c8]) { l.push(end[mem().c8]); }
+      return l;
     }
   ];
 
@@ -476,6 +493,25 @@
         fb(I.t(o.r), true);
         byId('re-nx').className = 'btn big go';
       });
+    });
+  }
+
+  /* book: read several pages in a row, turning the page with an arrow. { p, ns:[1,2,3] } */
+  function book(c) {
+    return game(c, function (g, api) {
+      var pi = 0, lines;
+      function draw() {
+        var i, last = pi === c.ns.length - 1, h = '<div class="re-tight">' + head(c.p) + '</div><div class="re-page"><span class="re-pn">Shan and Chip &middot; ' + c.ns[pi] + '</span>';
+        lines = PAGES[c.ns[pi]]();
+        for (i = 0; i < lines.length; i++) { h += '<button class="re-pl" data-act="ln" data-i="' + i + '">' + E(lines[i]) + '</button>'; }
+        h += '</div><div class="row">' + (pi ? '<button class="btn re-ok" data-act="turn" data-d="-1">&#9664;</button>' : '') +
+          (last ? '<button class="btn big go" data-act="next">' + E(I.t(I.L.next)) + ' &#9654;</button>'
+            : '<button class="btn big re-ok" data-act="turn" data-d="1">' + E(I.t(T('Turn the page', 'Ilipat ang pahina'))) + ' &#9654;</button>') + '</div>';
+        g.raw(h);
+      }
+      api.on('ln', function (b) { sayEn(lines[+b.getAttribute('data-i')]); });
+      api.on('turn', function (b) { pi += +b.getAttribute('data-d'); draw(); });
+      draw();
     });
   }
 
@@ -553,7 +589,7 @@
       S('Tala', null, 'Whoosh went up the hill. The path is thin, and its planks have words. Listen well!',
         'Umakyat si Whoosh sa burol. Makitid ang daan, at may mga salita ang mga tabla. Makinig nang mabuti!'),
       tap({ skin: 'planks', goal: 9968,
-        p: T('For th, let your tongue peek out a little. Listen. Then step on the plank with that word.', 'Para sa th, ilabas nang kaunti ang dila. Makinig. Tapos tumapak sa tablang may salitang iyon.'),
+        p: T('For th, peek your tongue out a little. Listen. Then step on the plank with that word.', 'Para sa th, ilabas nang kaunti ang dila. Makinig. Tapos tumapak sa tablang may salitang iyon.'),
         win: T('You are up the hill!', 'Nasa itaas ka na ng burol!'),
         rounds: [['thin', 'tin', 'chin'], ['thick', 'tick', 'chick'], ['then', 'ten', 'den'], ['path', 'pat', 'pass'], ['with', 'wish', 'wit'], ['bath', 'bat', 'bash']] }),
       S('Beth', A.beth, 'I am Beth the moth. I make cloth. Whoosh left a page in my thread! Help me sort, and it is yours.',
@@ -729,9 +765,151 @@
     ]
   };
 
+  /* ---------- chapter 6: long words in chunks ---------- */
+  var ch6 = {
+    id: 'en-hill',
+    title: T('Picnic Hill', 'Ang Burol ng Piknik'),
+    scenes: [
+      IF('c5', 'skates', {
+        skates: S('Buklat', A.buklat, 'Page 5 is in! Shan skated down the steep road. Now for Page 6!', 'Nasa aklat na ang Pahina 5! Nag-skate si Shan pababa ng matarik na daan. Pahina 6 naman!'),
+        bike: S('Buklat', A.buklat, 'Page 5 is in! Shan rode the bike down the steep road. Now for Page 6!', 'Nasa aklat na ang Pahina 5! Nagbisikleta si Shan pababa ng matarik na daan. Pahina 6 naman!') }),
+      S('Tala', null, 'Long words look hard, {name}. Here is a trick: chop them into small chunks. Each chunk has a vowel.',
+        'Mukhang mahirap ang mahahabang salita, {name}. Heto ang paraan: hatiin sa maliliit na piraso. May patinig ang bawat piraso.'),
+      chop({ p: T('Chop each long word into chunks. Tap between two letters to cut there.', 'Hatiin ang bawat mahabang salita. Pindutin ang pagitan ng dalawang titik para hatiin doon.'),
+        win: T('Chop, chop! Now they are easy to read.', 'Hati, hati! Madali na silang basahin.'),
+        words: ['sun-set', 'bas-ket', 'rab-bit', 'pic-nic', 'bad-min-ton', 'fan-tas-tic'] }),
+      S('Rocket', A.rocket, 'I am Rocket the rabbit. Welcome to my picnic! Can you hear the beats in a word? My drum will tell.',
+        'Ako si Rocket, ang kuneho. Tuloy sa piknik ko! Naririnig mo ba ang mga kumpas sa isang salita? Malalaman natin sa tambol ko.'),
+      drum({ p: T('Tap the word to hear it. Tap the drum once for each chunk. Then tap Done.', 'Pindutin ang salita para marinig. Paluin ang tambol nang isang beses sa bawat piraso. Tapos pindutin ang Tapos na.'),
+        win: T('You have the beat!', 'Kuha mo ang kumpas!'),
+        words: ['chick', 'pic-nic', 'bad-min-ton', 'skate-board', 'vol-ley-ball', 'mu-sic'] }),
+      fill({ p: T('Rocket\'s picnic words broke in two! Tap the picture to hear it. Pick the other half.', 'Nahati sa dalawa ang mga salita ni Rocket! Pindutin ang larawan para marinig. Piliin ang kabilang kalahati.'),
+        win: T('The words are whole again!', 'Buo na ulit ang mga salita!'),
+        rounds: [{ pic: 127749, pre: 'sun', post: '', a: 'set', o: ['set', 'tub', 'pack'] }, { pic: 128705, pre: 'bath', post: '', a: 'tub', o: ['tub', 'set', 'cake'] },
+          { pic: 127890, pre: 'back', post: '', a: 'pack', o: ['pack', 'set', 'time'] }, { pic: 127856, pre: 'cup', post: '', a: 'cake', o: ['cake', 'tub', 'pack'] },
+          { pic: 127769, pre: 'bed', post: '', a: 'time', o: ['time', 'cake', 'set'] }] }),
+      order({ p: T('A badminton rally! Listen to the word. Hit its chunks back in order.', 'Laro ng badminton! Pakinggan ang salita. Ibalik ang mga piraso nito nang sunod-sunod.'),
+        win: T('Smash! What a rally.', 'Smash! Ang galing.'), s: 'badminton', w: ['bad', 'min', 'ton'], x: ['bat', 'mit', 'tin'] }),
+      doIt({ p: T('Rocket packs for the picnic. Read the note in chunks. Tap what he needs.', 'Nag-iimpake si Rocket para sa piknik. Basahin ang sulat nang pira-piraso. Pindutin ang kailangan niya.'),
+        win: T('The basket is packed!', 'Puno na ang basket!'),
+        things: [{ k: 'rabbit', pic: '&#128048;' }, { k: 'rocket', pic: '&#128640;' }, { k: 'ticket', pic: '&#127915;' }, { k: 'kitten', pic: '&#128049;' }, { k: 'pumpkin', pic: '&#127875;' }, { k: 'banana', pic: '&#127820;' }, { k: 'octopus', pic: '&#128025;' }, { k: 'umbrella', pic: '&#127746;' }],
+        steps: [['Tap the ticket.', 'ticket'], ['Tap the rocket.', 'rocket'], ['Tap the kitten.', 'kitten'], ['Tap the pumpkin.', 'pumpkin'], ['Tap the umbrella.', 'umbrella'], ['Tap the octopus.', 'octopus']] }),
+      order({ p: T('Rocket gives you Page 6! Mend its torn line. Tap the words in order.', 'Ibinigay ni Rocket ang Pahina 6! Ayusin ang punit na linya. Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is fixed!', 'Buo na ulit ang linya!'), s: 'A rabbit had a ticket for Shan.', x: ['rocket', 'basket'] }),
+      page({ n: 6, key: 'c6',
+        q: T('Which contest will Shan pick? You choose!', 'Aling paligsahan ang pipiliin ni Shan? Ikaw ang pumili!'),
+        opts: [
+          { l: 'Badminton', set: 'badminton', r: T('Swish! Shan grabs a racket.', 'Swish! Dinampot ni Shan ang raketa.') },
+          { l: 'Volleyball', set: 'volleyball', r: T('Bump, set, spike! Shan runs to the net.', 'Bump, set, spike! Tumakbo si Shan sa net.') },
+          { l: 'A picnic in a basket', no: true, r: T('Yum! But a picnic is not a contest. Read the page again.', 'Sarap! Pero hindi paligsahan ang piknik. Basahin ulit ang pahina.') }] }),
+      feel(null, 'Shan will play in front of everyone. Imagine you are Shan. How do you feel?', 'Maglalaro si Shan sa harap ng lahat. Isipin mong ikaw si Shan. Ano ang nararamdaman mo?', [
+        ['Excited', 'Sabik', 'Excited! You cannot wait to start.', 'Sabik! Hindi ka na makapaghintay.'],
+        ['Jittery', 'Kabado', 'Jittery. Butterflies in your tummy are normal.', 'Kabado. Normal lang ang kaba sa tiyan.'],
+        ['Determined', 'Buo ang loob', 'Determined! You will try your best.', 'Buo ang loob! Gagawin mo ang makakaya mo.']]),
+      S('Tala', null, 'Six pages! Only two are left. Whoosh flew off to the old station. It looked a little sad...',
+        'Anim na pahina na! Dalawa na lang ang kulang. Lumipad si Whoosh sa lumang istasyon. Parang malungkot ito...')
+    ]
+  };
+
+  /* ---------- chapter 7: -tion and the endings -ing, -ed, -er ---------- */
+  var ch7 = {
+    id: 'en-station',
+    title: T('Celebration Station', 'Celebration Station'),
+    scenes: [
+      IF('c6', 'badminton', {
+        badminton: S('Buklat', A.buklat, 'Page 6 is in! Shan picked badminton. I cannot wait to read what happens!', 'Nasa aklat na ang Pahina 6! Badminton ang pinili ni Shan. Gusto ko nang mabasa ang susunod!'),
+        volleyball: S('Buklat', A.buklat, 'Page 6 is in! Shan picked volleyball. I cannot wait to read what happens!', 'Nasa aklat na ang Pahina 6! Volleyball ang pinili ni Shan. Gusto ko nang mabasa ang susunod!') }),
+      S('Tala', A.station, 'This is the old station. See its signs? At the end of a word, the letters t-i-o-n say "shun". Sta-tion!',
+        'Ito ang lumang istasyon. Kita mo ang mga karatula? Sa dulo ng salita, ang mga titik na t-i-o-n ay binibigkas na "shun". Sta-tion!'),
+      fill({ p: T('The signs lost their endings. Listen to the word. Pick the ending that spells "shun".', 'Nawala ang dulo ng mga karatula. Pakinggan ang salita. Piliin ang dulong bumabaybay sa "shun".'),
+        win: T('The signs are fixed!', 'Ayos na ang mga karatula!'), o: ['tion', 'shun', 'ton'],
+        bad: T('It sounds close! But at the end of a word, we spell it t-i-o-n.', 'Malapit sa tunog! Pero sa dulo ng salita, t-i-o-n ang baybay.'),
+        rounds: [{ pre: 'sta', post: '', a: 'tion' }, { pre: 'ac', post: '', a: 'tion' }, { pre: 'mo', post: '', a: 'tion' }, { pre: 'ques', post: '', a: 'tion' }, { pre: 'po', post: '', a: 'tion' }] }),
+      S('Motion', A.motion, 'I am Motion the monkey. This is my station! A celebration is coming. Help me with the big words?',
+        'Ako si Motion, ang unggoy. Istasyon ko ito! May paparating na pagdiriwang. Tulungan mo ako sa mahahabang salita?'),
+      drum({ p: T('Big words! Tap the word to hear it. Drum once for each chunk. Then tap Done.', 'Mahahabang salita! Pindutin ang salita para marinig. Pumalo nang isang beses sa bawat piraso. Tapos pindutin ang Tapos na.'),
+        win: T('Even the big words have a beat!', 'Kahit mahahabang salita, may kumpas!'),
+        words: ['sta-tion', 'ques-tion', 'in-vi-ta-tion', 'dec-o-ra-tion', 'cel-e-bra-tion'] }),
+      doIt({ p: T('Motion is getting ready. Read the note. Tap what it says.', 'Naghahanda si Motion. Basahin ang sulat. Pindutin ang sinasabi nito.'),
+        win: T('The station is ready!', 'Handa na ang istasyon!'),
+        things: [{ k: 'station', pic: '&#128649;' }, { k: 'question', pic: '&#10067;' }, { k: 'invitation', pic: '&#128140;' }, { k: 'decoration', pic: '&#127880;' }, { k: 'action', pic: '&#127916;' }, { k: 'addition', pic: '&#10133;' }],
+        steps: [['Tap the invitation.', 'invitation'], ['Tap the question.', 'question'], ['Tap the decoration.', 'decoration'], ['Tap the station.', 'station'], ['Tap the addition.', 'addition']] }),
+      S('Motion', A.motion, 'Now we dress the words! A word can put on -ing, -ed or -er, like a new outfit.',
+        'Ngayon, bihisan natin ang mga salita! Puwedeng magsuot ang salita ng -ing, -ed o -er, parang bagong damit.'),
+      fill({ p: T('Dress each word in the right ending. Listen to the line. Which ending fits?', 'Bihisan ang bawat salita ng tamang dulo. Pakinggan ang linya. Aling dulo ang bagay?'),
+        win: T('Every word looks great!', 'Ang gaganda ng mga salita!'), o: ['ing', 'ed', 'er'],
+        rounds: [{ pre: 'Shan is jump', post: ' now.', a: 'ing' }, { pre: 'Chip is fast', post: ' than a snail.', a: 'er' }, { pre: 'Last week, Fran paint', post: ' a flag.', a: 'ed' },
+          { pre: 'A sing', post: ' sings songs.', a: 'er' }, { pre: 'The band is play', post: ' a song.', a: 'ing' }, { pre: 'Then Chip jump', post: ' on the drum.', a: 'ed' }] }),
+      tap({ skin: 'gusts', goal: 128220,
+        p: T('Whoosh blows word clouds at you! Listen. Catch the cloud with that word.', 'Hinihipan ka ni Whoosh ng mga ulap ng salita! Makinig. Saluhin ang ulap na may salitang iyon.'),
+        win: T('You caught them all!', 'Nasalo mo lahat!'),
+        rounds: [['jumping', 'jumped', 'jumper'], ['painted', 'painter', 'painting'], ['singer', 'singing', 'sing'], ['played', 'player', 'playing'], ['action', 'acting', 'actor'], ['skated', 'skater', 'skating']] }),
+      order({ p: T('Motion hands you Page 7! Mend its torn line. Tap the words in order.', 'Iniabot ni Motion ang Pahina 7! Ayusin ang punit na linya. Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is fixed!', 'Buo na ulit ang linya!'), s: 'Then the celebration began.', x: ['station', 'begin'] }),
+      page({ n: 7, key: 'c7',
+        q: T('Imagine you are Shan. What would you do?', 'Isipin mong ikaw si Shan. Ano ang gagawin mo?'),
+        opts: [
+          { l: 'Make him an invitation.', set: 'invite', r: T('So thoughtful! Shan makes an invitation for the crab.', 'Ang bait! Gumawa si Shan ng imbitasyon para sa alimango.') },
+          { l: 'Ask him to dance.', set: 'ask', r: T('So friendly! The crab\'s eyes light up.', 'Ang bait! Nagningning ang mga mata ng alimango.') },
+          { l: 'Keep on dancing.', no: true, r: T('Hmm. The little crab is still alone. Read the page again.', 'Hmm. Mag-isa pa rin ang munting alimango. Basahin ulit ang pahina.') }] }),
+      feel(A.kiko, 'A celebration is on, but you have no invitation. Imagine you are the little crab. How do you feel?', 'May pagdiriwang, pero wala kang imbitasyon. Isipin mong ikaw ang munting alimango. Ano ang nararamdaman mo?', [
+        ['Left out', 'Naiiwan', 'Left out. Everyone is having fun but you.', 'Naiiwan. Masaya ang lahat maliban sa iyo.'],
+        ['Lonely', 'Nalulungkot dahil mag-isa', 'Lonely. You wish someone would wave you over.', 'Mag-isa. Sana may kumaway at tumawag sa iyo.'],
+        ['Shy', 'Nahihiya', 'Shy. It is hard to ask to join in.', 'Nahihiya. Mahirap humiling na sumali.']]),
+      S('Whoosh', WHOOSH, 'Oh... I heard that. Nobody invites the wind. And I cannot read at all. That is why I took the pages.',
+        'Ay... Narinig ko iyon. Walang nag-iimbita sa hangin. At hindi ako marunong bumasa. Kaya ko kinuha ang mga pahina.')
+    ]
+  };
+
+  /* ---------- chapter 8: everything together ---------- */
+  var ch8 = {
+    id: 'en-wind',
+    title: T('A Story for the Wind', 'Isang Kuwento para sa Hangin'),
+    scenes: [
+      IF('c7', 'invite', {
+        invite: S('Buklat', A.buklat, 'Page 7 is in! Shan made an invitation for the little crab. Only the last page is missing.', 'Nasa aklat na ang Pahina 7! Gumawa si Shan ng imbitasyon para sa munting alimango. Huling pahina na lang ang kulang.'),
+        ask: S('Buklat', A.buklat, 'Page 7 is in! Shan asked the little crab to dance. Only the last page is missing.', 'Nasa aklat na ang Pahina 7! Niyaya ni Shan na sumayaw ang munting alimango. Huling pahina na lang ang kulang.') }),
+      S('Whoosh', WHOOSH, 'I have the last page. But what good is it? The letters are just squiggles to me.',
+        'Nasa akin ang huling pahina. Pero para saan pa? Mga guhit-guhit lang ang mga titik para sa akin.'),
+      feel(WHOOSH, 'Whoosh cannot read and feels left out. Imagine what would happen if you helped. What would you do?', 'Hindi marunong bumasa si Whoosh at pakiramdam niya ay naiiwan siya. Isipin kung ano ang mangyayari kapag tumulong ka. Ano ang gagawin mo?', [
+        ['Teach Whoosh to read', 'Turuan si Whoosh na bumasa', 'Yes! You know the sounds. You can be the teacher.', 'Oo! Alam mo ang mga tunog. Kaya mong maging guro.'],
+        ['Read the story to Whoosh', 'Basahan ng kuwento si Whoosh', 'Yes! Let us teach a little first, then read it all.', 'Oo! Magturo muna tayo nang kaunti, tapos basahin ang lahat.'],
+        ['Invite Whoosh to the shelf', 'Imbitahin si Whoosh sa estante', 'Yes! Everyone is welcome at the English Shelf.', 'Oo! Lahat ay malugod na tinatanggap sa Estante ng Ingles.']]),
+      teach({ p: T('You are the teacher now! Tap to hear Whoosh read the card. Did Whoosh read it right?', 'Ikaw na ang guro! Pindutin para marinig ang basa ni Whoosh sa kard. Tama ba ang basa ni Whoosh?'),
+        win: T('Whoosh is learning fast, thanks to you!', 'Ang bilis matuto ni Whoosh, salamat sa iyo!'),
+        rounds: [['ship', 'chip'], ['thin', 'thin'], ['king', 'kick'], ['frog', 'frog'], ['kite', 'kit'], ['sheep', 'ship'], ['rabbit', 'rabbit']] }),
+      tap({ skin: 'gusts', goal: 128214,
+        p: T('Now read with Whoosh. Listen. Tap the cloud with that word.', 'Bumasa na kasama si Whoosh. Makinig. Pindutin ang ulap na may salitang iyon.'),
+        win: T('You and Whoosh make a good team!', 'Magaling kayong magkasama ni Whoosh!'),
+        rounds: [['chin', 'shin', 'thin'], ['thick', 'chick', 'sick'], ['long', 'lock', 'log'], ['black', 'back', 'block'], ['shape', 'sheep', 'ship'], ['singing', 'singer', 'sing']] }),
+      chop({ p: T('Show Whoosh the chunk trick. Tap between two letters to chop the long words.', 'Ipakita kay Whoosh ang paraan ng paghahati. Pindutin ang pagitan ng dalawang titik para hatiin ang mahahabang salita.'),
+        win: T('Whoosh can read long words now!', 'Kaya nang basahin ni Whoosh ang mahahabang salita!'),
+        words: ['pic-nic', 'bad-min-ton', 'in-vi-ta-tion', 'cel-e-bra-tion'] }),
+      S('Whoosh', WHOOSH, 'Sta-tion. Cel-e-bra-tion. I can do it! Here, the last page is yours. Will you read me the whole story?',
+        'Sta-tion. Cel-e-bra-tion. Kaya ko! Heto, sa iyo na ang huling pahina. Babasahin mo ba sa akin ang buong kuwento?'),
+      book({ p: T('Read the story to Whoosh. Tap a line if you want help.', 'Basahin ang kuwento kay Whoosh. Pindutin ang linya kung kailangan mo ng tulong.'), ns: [1, 2, 3, 4, 5, 6, 7] }),
+      order({ p: T('The last page! Mend its torn line. Tap the words in order.', 'Ang huling pahina! Ayusin ang punit na linya. Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is fixed!', 'Buo na ulit ang linya!'), s: 'It was a fantastic celebration.', x: ['station', 'fan'] }),
+      page({ n: 8, key: 'c8',
+        q: T('The book has one empty line left. How should the story end? You choose!', 'May isa pang bakanteng linya ang aklat. Paano dapat magtapos ang kuwento? Ikaw ang pumili!'),
+        opts: [
+          { l: 'Then Shan and Chip sailed home on the ship.', set: 'ship', r: T('A cozy ending! Buklat writes it in the book.', 'Magandang wakas! Isinulat ito ni Buklat sa aklat.') },
+          { l: 'Then Shan invited them all to her shop.', set: 'shop', r: T('A friendly ending! Buklat writes it in the book.', 'Magiliw na wakas! Isinulat ito ni Buklat sa aklat.') },
+          { l: 'Then they made a band and played each week.', set: 'band', r: T('A musical ending! Buklat writes it in the book.', 'Masayang wakas! Isinulat ito ni Buklat sa aklat.') }] }),
+      feel(WHOOSH, 'Whoosh heard a whole story for the first time. Imagine you are Whoosh. How do you feel?', 'Ngayon lang nakarinig si Whoosh ng buong kuwento. Isipin mong ikaw si Whoosh. Ano ang nararamdaman mo?', [
+        ['Included', 'Kabilang', 'Included! Someone made room for you.', 'Kabilang! May nagbigay ng puwang para sa iyo.'],
+        ['Amazed', 'Namamangha', 'Amazed! Squiggles turned into a story.', 'Namamangha! Naging kuwento ang mga guhit-guhit.'],
+        ['Thankful', 'Nagpapasalamat', 'Thankful! A friend took time for you.', 'Nagpapasalamat! May kaibigang naglaan ng oras sa iyo.']]),
+      S('Whoosh', WHOOSH, 'Thank you, {name}. I will not take pages again. May I come back and read with you?',
+        'Salamat, {name}. Hindi na ako kukuha ng mga pahina. Puwede ba akong bumalik at bumasa kasama mo?'),
+      S('Buklat', A.book, 'The book is whole again! And the English Shelf has a new reader: the wind. Thank you, {name}!',
+        'Buo na ulit ang aklat! At may bagong mambabasa ang Estante ng Ingles: ang hangin. Salamat, {name}!')
+    ]
+  };
+
   I.addTrack('reading', {
     id: 'en',
     name: T('English Shelf', 'Estante ng Ingles'),
-    chapters: [ch1, ch2, ch3, ch4, ch5]
+    chapters: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8]
   });
 }());

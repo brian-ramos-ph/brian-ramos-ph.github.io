@@ -79,16 +79,16 @@
 
 /* chop a word into chunks */
 .re-chop { padding: 10px 0; white-space: nowrap; }
-.re-l { display: inline-block; font-size: 56px; font-weight: bold; color: #1f4f6e; vertical-align: middle; }
-.re-gap { width: 34px; height: 84px; padding: 0; border: 0; background: none; vertical-align: middle; border-left: 3px dashed #c5d5df; margin-left: 2px; }
-.re-gap.cut { width: 46px; border-left: 6px solid #e05a7a; }
+.re-l { display: inline-block; font-size: 50px; font-weight: bold; color: #1f4f6e; vertical-align: middle; }
+.re-gap { width: 30px; height: 84px; padding: 0; border: 0; background: none; vertical-align: middle; border-left: 3px dashed #c5d5df; margin-left: 2px; }
+.re-gap.cut { width: 40px; border-left: 6px solid #e05a7a; }
 
 /* drum beats */
 .re-drum { width: 170px; height: 120px; margin: 8px; border: 6px solid #a8703f; border-radius: 50%; background: #ffe9c2; font-size: 26px; font-weight: bold; color: #a8703f; }
 .re-beats { min-height: 34px; }
 .re-beat { display: inline-block; width: 26px; height: 26px; margin: 2px 5px; border-radius: 50%; background: #e05a7a; }
 .btn.re-ok { min-height: 64px; font-size: 24px; }
-.re-show { display: inline-block; padding: 14px 30px; margin: 6px; border-radius: 16px; font-weight: bold; }
+.re-show { display: inline-block; min-width: 220px; padding: 14px 30px; margin: 6px; border-radius: 16px; font-size: 56px; font-weight: bold; color: #1f4f6e; background: #fffdf2; border: 3px solid #e2b27c; }
 
 /* the hero doing things */
 .re-me { height: 118px; }
