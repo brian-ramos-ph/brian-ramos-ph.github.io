@@ -1,6 +1,852 @@
-/* Isla Liwanag - reading, Filipino track. Placeholder until built. See ../BUILDING.md */
-Island.addTrack('reading', {
-  id: 'fil',
-  name: { en: 'Filipino Shelf', fil: 'Estante ng Filipino' },
-  chapters: []
-});
+/* Isla Liwanag - reading, Filipino track (the Filipino Shelf). See ../BUILDING.md
+   Story: a wind blew every word out of Lola Sela's Big Book. The syllables became
+   fireflies. The player and Bibo, a baby firefly, bring the book back page by page.
+   Teaches reading by syllables (pantig): vowels, syllable families, two- and
+   three-syllable words, ng and mga, phrases, then short sentences.
+
+   This file holds (1) a voice helper that turns Filipino spelling into something the
+   English voice can say, (2) a small kit of mini-games, (3) the chapters.
+   Its styles are in ../css/reading-fil.css, which this file loads by itself so that
+   index.html does not need to change. Plain ES5 only. */
+(function () {
+  'use strict';
+  var I = window.Island;
+  if (!I) { return; }
+  var esc = I.esc, cur = null;
+
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = 'css/reading-fil.css';
+    (document.getElementsByTagName('head')[0] || document.body).appendChild(l);
+  }());
+
+  /* ================= voice =================
+     Filipino spelling is regular, so the respelling is worked out by rule:
+     split a word into syllables, then spell each one the way an English voice reads it.
+     bata -> bah-tah, payong -> pah-yohng, hangin -> hahng-een, mga -> mahng-ah        */
+  var VOW = 'aeiou';
+  var VS = { a: 'ah', e: 'eh', i: 'ee', o: 'oh', u: 'oo' };
+  var AY = { '': 'eye', b: 'bye', m: 'my', t: 'tie', n: 'nigh', l: 'lie', k: 'kye', p: 'pie', s: 'sigh', h: 'high', d: 'dye', g: 'guy', w: 'why', r: 'rye', y: 'yai' };
+  var AW = { '': 'ow', h: 'how', n: 'now', k: 'cow', p: 'pow', w: 'wow', d: 'dow', y: 'yow' };
+  var FIX = { mga: 'mahng-ah', ng: 'nahng', oo: 'oh-oh', tala: 'tah-lah' };
+
+  function units(w) {
+    var u = [], i;
+    for (i = 0; i < w.length; i++) {
+      if (w.charAt(i) === 'n' && w.charAt(i + 1) === 'g') { u.push('ng'); i++; } else { u.push(w.charAt(i)); }
+    }
+    return u;
+  }
+  function isV(c) { return c.length === 1 && VOW.indexOf(c) >= 0; }
+  // syl('kabayo') -> ['ka','ba','yo'];  syl('mangga') -> ['mang','ga']
+  function syl(word) {
+    var w = String(word).toLowerCase(), u, out = [], part = '', i, j, n, k;
+    if (w === 'mga' || w === 'ng') { return [w]; }
+    u = units(w);
+    for (i = 0; i < u.length; i++) {
+      part += u[i];
+      if (!isV(u[i])) { continue; }
+      n = 0; j = i + 1;
+      while (j < u.length && !isV(u[j])) { n++; j++; }
+      if (j >= u.length) { while (++i < u.length) { part += u[i]; } }
+      else if (n > 1) { for (k = 0; k < n - 1; k++) { part += u[++i]; } }
+      out.push(part); part = '';
+    }
+    if (part) { if (out.length) { out[out.length - 1] += part; } else { out.push(part); } }
+    return out;
+  }
+  function respSyl(s) {
+    var u = units(s), i = 0, on = '', v, co = '';
+    while (i < u.length && !isV(u[i])) { on += u[i]; i++; }
+    v = u[i] || ''; i++;
+    while (i < u.length) { co += u[i]; i++; }
+    if (!v) { return on; }
+    if (on === 'g' && (v === 'e' || v === 'i')) { on = 'gh'; }
+    if (v === 'a' && co === 'y') { return AY[on] || (on + 'eye'); }
+    if (v === 'a' && co === 'w') { return AW[on] || (on + 'ao'); }
+    if (v === 'o' && co === 'y') { return on + 'oy'; }
+    return on + VS[v] + co;
+  }
+  function respWord(word) {
+    var w = word.toLowerCase(), p, out = [], i, s;
+    if (FIX[w]) { return FIX[w]; }
+    p = syl(w);
+    for (i = 0; i < p.length; i++) {
+      s = p[i];
+      // an English voice cannot start a syllable with "ng": lean it on the syllable before
+      if (s.indexOf('ng') === 0 && s.length > 2) {
+        if (out.length && /(ah|eh|ee|oh|oo)$/.test(out[out.length - 1])) { out[out.length - 1] += 'ng'; s = s.substring(2); }
+        else { s = 'n' + s.substring(2); }
+      }
+      out.push(respSyl(s));
+    }
+    return out.join('-');
+  }
+  function resp(text) {
+    return String(text).replace(/\{name\}|[A-Za-z]+/g, function (w) { return w.charAt(0) === '{' ? w : respWord(w); });
+  }
+  // Say a Filipino syllable, word or short phrase.
+  function sayW(text) { I.say(text, 'fil', { say: resp(text) }); }
+  function slow(word) { return syl(word).join('. ') + '.'; }
+
+  function T(o) { return I.t(o); }
+  function heroName() { var h = I.state.hero; return (h && h.name) ? h.name : I.L.explorer[I.state.lang]; }
+  function rawOf(o) { return (typeof o === 'string') ? o : (o[I.state.lang] || o.en || ''); }
+  // Lines may mark Filipino words inside English text with [brackets].
+  function tx(o) { return esc(T(o)).replace(/\[([^\]]+)\]/g, '<b class="rf-w">$1</b>'); }
+  function sayLine(o) {
+    var raw = rawOf(o), nm = heroName();
+    if (I.state.lang === 'fil') {
+      raw = raw.replace(/[\[\]]/g, '');
+      I.say(raw.split('{name}').join(nm), 'fil', { say: resp(raw).split('{name}').join(nm) });
+    } else {
+      I.say(raw.replace(/\[([^\]]+)\]/g, function (m, w) { return resp(w); }).split('{name}').join(nm), 'en');
+    }
+  }
+
+  /* Small tones made by the device itself (no sound files). Silent if not supported. */
+  var AC = null;
+  function beep(f, d) {
+    try {
+      var C = window.AudioContext || window.webkitAudioContext, o, g, t;
+      if (!C) { return; }
+      if (!AC) { AC = new C(); }
+      if (AC.resume && AC.state === 'suspended') { AC.resume(); }
+      o = AC.createOscillator(); g = AC.createGain();
+      o.type = 'sine'; o.frequency.value = f; g.gain.value = 0.1;
+      o.connect(g); g.connect(AC.destination);
+      t = AC.currentTime; o.start(t); o.stop(t + (d || 0.16));
+    } catch (e) {}
+  }
+  var TONES = [262, 294, 330, 392, 440, 523];
+
+  /* ================= pictures ================= */
+  function e(n) { return '&#' + n + ';'; }
+  function sv(inner) { return '<svg class="rf-sv" viewBox="0 0 100 100">' + inner + '</svg>'; }
+  var SVG = {
+    duck: sv('<ellipse cx="44" cy="64" rx="30" ry="21" fill="#ffd84a"/><circle cx="68" cy="38" r="16" fill="#ffd84a"/><path d="M81 35 L98 41 L81 47 Z" fill="#f08a24"/><circle cx="71" cy="34" r="3" fill="#222"/><path d="M28 62 Q42 50 56 64" stroke="#e0b21c" stroke-width="4" fill="none" stroke-linecap="round"/>'),
+    rock: sv('<path d="M10 80 Q6 52 28 38 Q52 20 74 38 Q96 54 90 80 Z" fill="#9aa3ab"/><path d="M30 50 Q44 36 60 42" stroke="#c9d0d6" stroke-width="5" fill="none" stroke-linecap="round"/>'),
+    bone: sv('<path d="M32 68 L68 32" stroke="#f4ecd8" stroke-width="13" stroke-linecap="round"/><circle cx="24" cy="66" r="10" fill="#f4ecd8"/><circle cx="34" cy="76" r="10" fill="#f4ecd8"/><circle cx="66" cy="24" r="10" fill="#f4ecd8"/><circle cx="76" cy="34" r="10" fill="#f4ecd8"/><path d="M32 68 L68 32" stroke="#d8ccae" stroke-width="2"/>'),
+    table: sv('<rect x="8" y="34" width="84" height="12" rx="4" fill="#b97f48"/><rect x="16" y="46" width="9" height="42" fill="#8f5d30"/><rect x="75" y="46" width="9" height="42" fill="#8f5d30"/>'),
+    glass: sv('<path d="M26 14 L74 14 L66 88 L34 88 Z" fill="#e4f6ff" stroke="#8fb2c8" stroke-width="4"/><path d="M30 44 L70 44 L66 86 L34 86 Z" fill="#7fd0ea"/>'),
+    can: sv('<rect x="26" y="18" width="48" height="66" rx="6" fill="#b9c3c9"/><rect x="26" y="34" width="48" height="32" fill="#e05a5a"/><ellipse cx="50" cy="19" rx="24" ry="6" fill="#dfe6ea"/>'),
+    drum: sv('<rect x="20" y="40" width="60" height="42" fill="#e05a5a"/><ellipse cx="50" cy="82" rx="30" ry="9" fill="#c84646"/><ellipse cx="50" cy="40" rx="30" ry="9" fill="#fff3cf" stroke="#d6a62f" stroke-width="3"/><path d="M22 46 L36 78 L50 50 L64 78 L78 46" stroke="#ffe066" stroke-width="3" fill="none"/><path d="M14 10 L44 34 M86 10 L56 34" stroke="#8f5d30" stroke-width="5" stroke-linecap="round"/>'),
+    ball: sv('<circle cx="50" cy="50" r="38" fill="#fff" stroke="#35618f" stroke-width="4"/><path d="M14 44 Q50 30 86 52 M40 14 Q52 50 30 82 M70 18 Q60 56 76 78" stroke="#ffb629" stroke-width="5" fill="none"/>'),
+    racket: sv('<ellipse cx="38" cy="36" rx="24" ry="29" fill="#fff" stroke="#e05a7a" stroke-width="6" transform="rotate(-35 38 36)"/><path d="M26 22 L52 48 M20 34 L44 56 M34 14 L58 38" stroke="#f1b8c6" stroke-width="2"/><path d="M56 58 L84 88" stroke="#35618f" stroke-width="8" stroke-linecap="round"/>'),
+    board: sv('<rect x="10" y="50" width="80" height="12" rx="6" fill="#e05a7a"/><circle cx="28" cy="70" r="8" fill="#35618f"/><circle cx="72" cy="70" r="8" fill="#35618f"/>'),
+    chest: sv('<path d="M14 44 Q14 20 50 20 Q86 20 86 44 Z" fill="#a9713d"/><rect x="14" y="44" width="72" height="40" fill="#8f5d30"/><rect x="14" y="40" width="72" height="8" fill="#d6a62f"/><rect x="43" y="40" width="14" height="20" rx="3" fill="#ffe066"/><circle cx="50" cy="50" r="3" fill="#8f5d30"/>'),
+    mango: sv('<path d="M22 56 Q22 26 52 22 Q84 22 84 50 Q82 80 50 82 Q24 80 22 56 Z" fill="#ffc533"/><path d="M52 22 Q54 12 64 10" stroke="#3fa66b" stroke-width="5" fill="none" stroke-linecap="round"/>')
+  };
+  // word: [English meaning, picture]
+  var W = {
+    aso: ['dog', e(128021)], elepante: ['elephant', e(128024)], ibon: ['bird', e(128038)], oso: ['bear', e(128059)], ubas: ['grapes', e(127815)],
+    oo: ['yes', e(128077)],
+    mama: ['mother', e(128105)], ama: ['father', e(128104)], mami: ['noodle soup', e(127836)], bibe: ['duck', SVG.duck], mumu: ['ghost', e(128123)], ubo: ['cough', e(128567)],
+    bata: ['child', e(128103)], bato: ['stone', SVG.rock], buto: ['bone', SVG.bone], mata: ['eyes', e(128064)], mesa: ['table', SVG.table],
+    tasa: ['cup', e(9749)], baso: ['glass', SVG.glass], lata: ['can', SVG.can], laso: ['ribbon', e(127872)], lobo: ['balloon', e(127880)],
+    susi: ['key', e(128273)], tala: ['bright star', e(11088)], bota: ['boots', e(128098)], lola: ['grandmother', e(128117)], lolo: ['grandfather', e(128116)],
+    tuta: ['puppy', e(128054)], bola: ['ball', SVG.ball], sili: ['chili', e(127798)], labi: ['lips', e(128068)]
+  };
+  function it(x) {
+    var w;
+    if (typeof x !== 'string') { return x; }
+    w = W[x] || ['', ''];
+    return { f: x, e: w[0], p: w[1] };
+  }
+  function pic(x) { return '<span class="rf-pic">' + it(x).p + '</span>'; }
+  function gl(x) { return '<span class="rf-gl">' + esc(it(x).e) + '</span>'; }
+  function means(x) { var a = it(x); return '<b class="rf-w">' + esc(a.f) + '</b> = ' + a.p + ' ' + esc(a.e); }
+
+  /* characters */
+  var A = {};
+  A.tala = I.art.tala;
+  A.lola = '<svg class="art" width="150" height="150" viewBox="0 0 100 100">' +
+    '<circle cx="50" cy="15" r="11" fill="#dcdce2"/>' +
+    '<path d="M20 100 Q20 70 50 70 Q80 70 80 100 Z" fill="#8a4f9e"/><path d="M38 72 L50 86 L62 72" fill="#f3d9f7"/>' +
+    '<circle cx="50" cy="44" r="24" fill="#d9a066"/>' +
+    '<path d="M26 42 Q28 18 50 20 Q72 18 74 42 Q62 28 50 30 Q38 28 26 42 Z" fill="#dcdce2"/>' +
+    '<circle cx="40" cy="46" r="7.5" fill="#fff" stroke="#5a3418" stroke-width="2"/><circle cx="60" cy="46" r="7.5" fill="#fff" stroke="#5a3418" stroke-width="2"/>' +
+    '<path d="M47.5 46 L52.5 46" stroke="#5a3418" stroke-width="2"/>' +
+    '<circle cx="40" cy="46" r="2.5" fill="#222"/><circle cx="60" cy="46" r="2.5" fill="#222"/>' +
+    '<path d="M42 57 Q50 64 58 57" stroke="#7a3b2e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+  function bibo(size, dim) {
+    return '<svg class="art' + (dim ? '' : ' rf-glow') + '" width="' + size + '" height="' + size + '" viewBox="0 0 100 100">' +
+      '<circle cx="50" cy="62" r="34" fill="#ffe066" opacity="' + (dim ? '0.15' : '0.45') + '"/>' +
+      '<ellipse cx="28" cy="40" rx="20" ry="11" fill="#cfeeff" opacity="0.9" transform="rotate(-25 28 40)"/>' +
+      '<ellipse cx="72" cy="40" rx="20" ry="11" fill="#cfeeff" opacity="0.9" transform="rotate(25 72 40)"/>' +
+      '<ellipse cx="50" cy="66" rx="17" ry="20" fill="' + (dim ? '#c9b46a' : '#ffd21f') + '"/>' +
+      '<circle cx="50" cy="38" r="17" fill="#5a3418"/>' +
+      '<circle cx="43" cy="37" r="5" fill="#fff"/><circle cx="57" cy="37" r="5" fill="#fff"/>' +
+      '<circle cx="44" cy="38" r="2.5" fill="#222"/><circle cx="58" cy="38" r="2.5" fill="#222"/>' +
+      '<path d="M44 46 Q50 51 56 46" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M42 23 Q38 12 32 12 M58 23 Q62 12 68 12" stroke="#5a3418" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+  }
+  A.bibo = bibo(150);
+  A.biboDim = bibo(150, true);
+  A.hangin = '<svg class="art" width="150" height="150" viewBox="0 0 100 100">' +
+    '<circle cx="34" cy="52" r="20" fill="#dfeaf5"/><circle cx="56" cy="42" r="24" fill="#dfeaf5"/><circle cx="72" cy="56" r="17" fill="#dfeaf5"/><rect x="30" y="52" width="46" height="21" rx="10" fill="#dfeaf5"/>' +
+    '<circle cx="48" cy="48" r="3.5" fill="#35618f"/><circle cx="64" cy="48" r="3.5" fill="#35618f"/>' +
+    '<circle cx="56" cy="60" r="5" fill="#35618f"/>' +
+    '<path d="M4 80 Q20 70 34 82 Q44 90 54 82 M10 92 Q24 86 36 93" stroke="#9cc7df" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+  function em(code, extra) { return '<span class="emoji">' + e(code) + (extra || '') + '</span>'; }
+  A.book = em(128214);
+  A.dark = '<span class="emoji rf-dark">' + e(128214) + '</span>';
+  var NAMES = { tala: 'Tala', lola: 'Lola Sela', bibo: 'Bibo', hangin: 'Hangin', bibe: 'Bibe' };
+
+  /* ================= the mini-game kit ================= */
+  var L = {
+    tapFirst: { en: 'Tap a word first.', fil: 'Pumili muna ng salita.' },
+    pieceFirst: { en: 'Tap a new piece first.', fil: 'Pumili muna ng bagong pantig.' },
+    notYet: { en: 'Not yet. Listen and try again.', fil: 'Hindi pa. Makinig at subukan ulit.' },
+    says: { en: 'That one says', fil: 'Ang sabi niyan ay' },
+    yes: { en: 'Yes!', fil: 'Tama!' },
+    done: { en: 'Done', fil: 'Tapos' },
+    song: { en: 'Play the song', fil: 'Patugtugin ang awit' },
+    again: { en: 'Listen to the song again.', fil: 'Pakinggan ulit ang awit.' },
+    yourTurn: { en: 'Your turn!', fil: 'Ikaw naman!' }
+  };
+  function $(id) { return document.getElementById(id); }
+  function hearBtn() { return '<button class="btn hear rf-hear" id="rfHear" data-act="hear">&#128266; ' + esc(T(I.L.listen)) + '</button>'; }
+
+  function scene(fn) {
+    return { type: 'custom', render: function (el, api) {
+      var S = { el: el, api: api, lines: [], hint: null, wrong: 0 };
+      cur = S;
+      api.on('line', function (b) {
+        var l = S.lines[+b.getAttribute('data-k')];
+        if (typeof l === 'function') { l(b); } else if (l) { sayLine(l); }
+      });
+      api.on('next', function () { api.done(); });
+      S.line = function (o, cls) {
+        S.lines.push(o);
+        return '<button class="rf-line' + (cls ? ' ' + cls : '') + '" data-act="line" data-k="' + (S.lines.length - 1) + '">' + tx(o) + '<span class="rf-spk">&#128266;</span></button>';
+      };
+      S.draw = function (html) { el.innerHTML = '<div class="rf">' + html + '</div>'; };
+      S.next = function () { return '<div class="row"><button class="btn big go" id="rfNext" data-act="next">' + esc(T(I.L.next)) + ' &#9654;</button></div>'; };
+      S.alive = function () { return cur === S && $('custom') === el; };
+      S.later = function (ms, f) { window.setTimeout(function () { if (S.alive()) { f(); } }, ms); };
+      S.fb = function (html, good) { var f = $('rfFb'); if (f) { f.className = 'feedback' + (good ? ' good' : ''); f.innerHTML = html; } };
+      // a wrong try: count it, and after two in a row show where to tap
+      S.showHint = function () {
+        var h = (S.wrong >= 2 && S.hint) ? S.hint() : null;
+        if (h && h.className.indexOf('rf-hint') < 0) { h.className += ' rf-hint'; }
+      };
+      S.miss = function () { api.mistake(); S.wrong++; S.showHint(); };
+      fn(S, api);
+    } };
+  }
+  // Used by the after-two-mistakes hint, and handy when testing.
+  I.rfHint = function () { return (cur && cur.alive() && cur.hint) ? cur.hint() : null; };
+
+  /* talk: someone speaks. Tap the line to hear it. */
+  function talk(who, art, en, fil) {
+    return scene(function (S) {
+      S.draw('<div class="stage rf-stage">' + art + '</div>' +
+        '<div class="bubble rf-bub"><b class="who">' + esc(NAMES[who] || who) + '</b>' + S.line({ en: en, fil: fil }, 'rf-talk') + '</div>' + S.next());
+    });
+  }
+
+  /* imagine: an open question about feelings. Every answer is welcome. */
+  function imagine(art, prompt, options) {
+    return scene(function (S, api) {
+      var chosen = -1;
+      function draw() {
+        var i, h;
+        S.lines = [];
+        h = (art ? '<div class="stage small rf-stage">' + art + '</div>' : '') + S.line(prompt) + '<div class="rf-feels">';
+        for (i = 0; i < options.length; i++) {
+          h += '<button class="rf-feel rf-a' + (chosen === i ? ' on' : '') + '" data-act="feel" data-i="' + i + '"><span class="rf-face">' + e(options[i].face) + '</span>' + tx(options[i]) + '</button>';
+        }
+        h += '</div>';
+        if (chosen >= 0) { h += S.line(options[chosen].reply, 'rf-reply') + S.next(); }
+        S.draw(h);
+      }
+      S.hint = function () { return chosen >= 0 ? $('rfNext') : S.el.querySelector('.rf-feel'); };
+      api.on('feel', function (b) { chosen = +b.getAttribute('data-i'); sayLine(options[chosen]); draw(); });
+      draw();
+    });
+  }
+
+  /* family: wake five fireflies. With a consonant, each vowel joins it: m + a = ma. */
+  var ANCH = { a: 'aso', e: 'elepante', i: 'ibon', o: 'oso', u: 'ubas' };
+  function family(c, prompt, endLine) {
+    return scene(function (S, api) {
+      var V = ['a', 'e', 'i', 'o', 'u'], seen = {}, n = 0, now = '';
+      function draw() {
+        var i, s, a, h;
+        S.lines = [];
+        h = S.line(prompt) + '<div class="rf-sky rf-fam"><div class="rf-show">';
+        if (now) {
+          a = ANCH[now];
+          h += '<button class="rf-bigsyl" data-act="again">' + (c ? '<i>' + esc(c) + '</i> + <i>' + esc(now.substring(c.length)) + '</i> = ' : '') + '<b>' + esc(now) + '</b></button>';
+          if (a) { h += '<button class="rf-anch" data-act="anch">' + pic(a) + ' <b>' + esc(a.charAt(0)) + '</b>' + esc(a.substring(1)) + ' ' + gl(a) + '</button>'; }
+        } else {
+          h += '<span class="rf-zzz">z z z</span>';
+        }
+        h += '</div><div class="rf-flies">';
+        for (i = 0; i < 5; i++) {
+          s = c + V[i];
+          h += '<button class="rf-fly rf-a rf-d' + (i % 4) + (seen[s] ? '' : ' rf-asleep') + '" id="rfV' + i + '" data-act="v" data-i="' + i + '">' + esc(seen[s] ? s : V[i]) + '</button>';
+        }
+        h += '</div></div>';
+        if (n >= 5) { h += S.line(endLine || L.yes, 'rf-reply') + S.next(); }
+        S.draw(h);
+      }
+      S.hint = function () {
+        var i;
+        for (i = 0; i < 5; i++) { if (!seen[c + V[i]]) { return $('rfV' + i); } }
+        return $('rfNext');
+      };
+      api.on('v', function (b) {
+        var i = +b.getAttribute('data-i'), s = c + V[i];
+        if (!seen[s]) { seen[s] = true; n++; }
+        now = s; beep(TONES[i], 0.12); draw();
+        sayW(ANCH[s] ? s + '. ' + ANCH[s] : s);
+      });
+      api.on('again', function () { sayW(now); });
+      api.on('anch', function () { sayW(ANCH[now]); });
+      draw();
+    });
+  }
+
+  /* catchGame: hear a syllable (or word), tap the firefly that carries it. */
+  function catchGame(o) {
+    return scene(function (S, api) {
+      var targets = o.fixed ? o.targets.slice(0) : I.shuffle(o.targets), r = 0, got = [], lock = false, pool = [];
+      function jar() {
+        var i, h = '<div class="rf-jar"><span class="rf-jarlid"></span>';
+        for (i = 0; i < targets.length; i++) { h += '<span class="rf-chip' + (i < got.length ? ' on' : '') + '">' + (i < got.length ? esc(got[i]) : '&nbsp;') + '</span>'; }
+        return h + '</div>';
+      }
+      function draw() {
+        var i, h, fin = r >= targets.length;
+        S.lines = []; S.wrong = 0; lock = false;
+        pool = I.shuffle(o.pool);
+        h = S.line(o.prompt) + '<div class="rf-sky">';
+        if (!fin) {
+          h += hearBtn() + '<div class="rf-flies">';
+          for (i = 0; i < pool.length; i++) {
+            h += '<button class="rf-fly rf-a rf-d' + (i % 4) + (pool[i].length > 3 ? ' rf-long' : '') + '" id="rfF' + i + '" data-act="fly" data-i="' + i + '">' + esc(pool[i]) + '</button>';
+          }
+          h += '</div>';
+        } else { h += '<div class="rf-show">' + bibo(120) + '</div>'; }
+        h += '</div>' + jar() + '<p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        var i;
+        if (r >= targets.length) { return $('rfNext'); }
+        if (lock) { return null; }
+        for (i = 0; i < pool.length; i++) { if (pool[i] === targets[r]) { return $('rfF' + i); } }
+        return null;
+      };
+      api.on('hear', function () { if (r < targets.length) { sayW(targets[r]); } });
+      api.on('fly', function (b) {
+        var s = pool[+b.getAttribute('data-i')];
+        if (lock || r >= targets.length) { return; }
+        if (s === targets[r]) {
+          lock = true; got.push(s); r++;
+          b.className += ' rf-caught'; beep(660, 0.12);
+          sayW(s);
+          S.fb(tx(L.yes) + ' <b class="rf-w">' + esc(s) + '</b>', true);
+          S.later(1100, function () { draw(); if (r < targets.length) { sayW(targets[r]); } });
+        } else {
+          S.miss();
+          b.className += ' rf-no'; b.disabled = true;
+          sayW(s);
+          S.fb(tx(L.says) + ' <b class="rf-w">' + esc(s) + '</b>. ' + tx(I.L.again));
+        }
+      });
+      draw();
+      sayW(targets[0]);
+    });
+  }
+
+  /* build: tap the pieces in order so the mover can cross to the picture.
+     o.w word (or phrase item), o.extra look-alike pieces, o.ghost shows faint letters to copy,
+     o.mv the mover's picture, o.skin a css class for the path. */
+  function build(o) {
+    return scene(function (S, api) {
+      var item = it(o.w), parts = o.parts || (item.f.indexOf(' ') > 0 ? item.f.split(' ') : syl(item.f));
+      var tiles = [], pos = 0, i, all = parts.concat(o.extra || []), n = parts.length, sentence = item.f.indexOf(' ') > 0;
+      for (i = 0; i < all.length; i++) { tiles.push({ t: all[i], used: false }); }
+      tiles = I.shuffle(tiles);
+      function mover(at) { return '<span class="rf-mv">' + (pos === at ? (o.mv || bibo(64)) : '') + '</span>'; }
+      function draw(note, good) {
+        var k, h, fin = pos >= n;
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-path rf-' + (o.skin || 'night') + (sentence ? ' rf-sent' : '') + '">' + hearBtn() + '<div class="rf-track">' +
+          '<span class="rf-cell rf-bank">' + mover(0) + '<span class="rf-st">&nbsp;</span></span>';
+        for (k = 0; k < n; k++) {
+          h += '<span class="rf-cell">' + mover(fin ? -1 : k + 1) + '<span class="rf-st' + (k < pos ? ' full' : '') + (fin ? ' good' : '') + '">' +
+            (k < pos ? esc(parts[k]) : (o.ghost ? '<i>' + esc(parts[k]) + '</i>' : '&nbsp;')) + '</span></span>';
+        }
+        h += '<span class="rf-cell rf-goal">' + (fin ? '<span class="rf-mv rf-hop">' + (o.mv || bibo(64)) + '</span>' : '<span class="rf-mv"></span>') +
+          '<span class="rf-st rf-end">' + item.p + '</span></span></div>' +
+          '<div class="rf-glrow">' + esc(item.e) + '</div></div><div class="rf-tiles">';
+        for (k = 0; k < tiles.length; k++) {
+          h += '<button class="btn tile rf-tile rf-a' + (tiles[k].used ? ' rf-used' : '') + '" id="rfT' + k + '" data-act="tile" data-i="' + k + '"' + (tiles[k].used || fin ? ' disabled' : '') + '>' + esc(tiles[k].t) + '</button>';
+        }
+        h += '</div><p class="feedback' + (good || fin ? ' good' : '') + '" id="rfFb">' + (fin ? means(item) : (note || '')) + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        var k;
+        if (pos >= n) { return $('rfNext'); }
+        for (k = 0; k < tiles.length; k++) { if (!tiles[k].used && tiles[k].t === parts[pos]) { return $('rfT' + k); } }
+        return null;
+      };
+      api.on('hear', function () { sayW(item.f); });
+      api.on('tile', function (b) {
+        var tile = tiles[+b.getAttribute('data-i')];
+        if (pos >= n || tile.used) { return; }
+        if (tile.t === parts[pos]) {
+          tile.used = true; pos++; S.wrong = 0; beep(TONES[Math.min(pos, 5)], 0.12);
+          draw();
+          sayW(pos >= n ? item.f : tile.t);
+        } else {
+          S.miss();
+          b.className += ' rf-no';
+          sayW(tile.t);
+          S.fb(tx(L.says) + ' <b class="rf-w">' + esc(tile.t) + '</b>. ' + tx(I.L.again));
+          S.later(700, function () { b.className = b.className.replace(' rf-no', ''); });
+        }
+      });
+      draw();
+      sayW(item.f);
+    });
+  }
+
+  /* quest: several quick rounds of "find the right one" inside a story task.
+     kinds: 'w2p' read a word, tap its picture.   'p2w' see a picture, tap its word.
+            'h2w' hear a word, tap it.            'fill' give a word its missing syllable.
+     o.track {mv, goal} draws a road the mover travels, one step per round. */
+  function quest(o) {
+    return scene(function (S, api) {
+      var r = 0, n = o.rounds.length, opts = [], lock = false, R = null;
+      function make() {
+        var q = o.rounds[r], kind = q.k || o.k || 'p2w', a = it(q.a), i, list = [], parts = null, miss = 0, b;
+        if (kind === 'fill') {
+          parts = q.parts || syl(a.f); miss = (q.miss === undefined) ? parts.length - 1 : q.miss;
+          list.push({ t: parts[miss], ok: true });
+          for (i = 0; i < q.o.length; i++) { list.push({ t: q.o[i] }); }
+        } else {
+          list.push({ t: a.f, it: a, ok: true });
+          for (i = 0; i < q.o.length; i++) { b = it(q.o[i]); list.push({ t: b.f, it: b }); }
+        }
+        opts = I.shuffle(list);
+        R = { kind: kind, a: a, parts: parts, miss: miss };
+      }
+      function track() {
+        var i, h = '<div class="rf-road">';
+        for (i = 0; i <= n; i++) {
+          h += '<span class="rf-step' + (i < r ? ' past' : '') + '">' + (i === r ? '<span class="rf-rider">' + o.track.mv + '</span>' : (i === n ? o.track.goal : '&nbsp;')) + '</span>';
+        }
+        return h + '</div>';
+      }
+      function card(solved) {
+        var a = R.a, i, h = '<div class="rf-card">';
+        if (R.kind === 'w2p') {
+          h += '<button class="rf-cword rf-tap" data-act="hear">' + esc(a.f) + ' <span class="rf-spk">&#128266;</span></button>';
+        } else if (R.kind === 'h2w') {
+          h += '<button class="rf-bigear" id="rfHear" data-act="hear">&#128266;</button>';
+          if (solved) { h += '<div class="rf-cword">' + a.p + ' ' + esc(a.f) + '</div>'; }
+        } else {
+          h += '<span class="rf-cpic">' + a.p + '</span><span class="rf-gl">' + esc(a.e) + '</span>';
+          if (R.kind === 'fill') {
+            h += '<div class="rf-cword">';
+            for (i = 0; i < R.parts.length; i++) { h += (i === R.miss && !solved) ? '<span class="rf-blank">&nbsp;</span>' : '<span' + (i === R.miss ? ' class="rf-w"' : '') + '>' + esc(R.parts[i]) + '</span>'; }
+            h += '</div>';
+          }
+          h += '<button class="btn hear rf-hear" id="rfHear" data-act="hear">&#128266;</button>';
+        }
+        return h + '</div>';
+      }
+      function draw() {
+        var i, h, fin = r >= n;
+        S.lines = []; lock = false; S.wrong = 0;
+        h = S.line(o.prompt) + '<div class="rf-quest rf-' + (o.skin || 'plain') + '">' + (o.track ? track() : '');
+        if (!fin) {
+          make();
+          h += (o.deco || '') + '<div id="rfCard">' + card(false) + '</div><div class="rf-opts">';
+          for (i = 0; i < opts.length; i++) {
+            h += '<button class="rf-opt rf-a' + (R.kind === 'w2p' ? ' rf-popt' : '') + '" id="rfO' + i + '" data-act="opt" data-i="' + i + '">' + (R.kind === 'w2p' ? opts[i].it.p : esc(opts[i].t)) + '</button>';
+          }
+          h += '</div>';
+        } else if (o.endArt) { h += '<div class="rf-show">' + o.endArt + '</div>'; }
+        h += '</div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      function hear() { if (R && r < n) { sayW(R.a.f); } }
+      S.hint = function () {
+        var i;
+        if (r >= n) { return $('rfNext'); }
+        if (lock) { return null; }
+        for (i = 0; i < opts.length; i++) { if (opts[i].ok) { return $('rfO' + i); } }
+        return null;
+      };
+      api.on('hear', hear);
+      api.on('opt', function (b) {
+        var op = opts[+b.getAttribute('data-i')];
+        if (lock || r >= n) { return; }
+        if (op.ok) {
+          lock = true; b.className += ' good'; beep(660, 0.12);
+          $('rfCard').innerHTML = card(true);
+          sayW(R.a.f);
+          S.fb(means(R.a), true);
+          r++;
+          S.later(1500, function () { draw(); if (r < n && R.kind !== 'w2p') { hear(); } });
+        } else {
+          S.miss();
+          b.className += ' bad'; b.disabled = true;
+          sayW(op.t);
+          S.fb(op.it ? means(op.it) + '. ' + tx(I.L.again) : tx(L.says) + ' <b class="rf-w">' + esc(op.t) + '</b>. ' + tx(I.L.again));
+        }
+      });
+      draw();
+      if (R.kind !== 'w2p') { hear(); }
+    });
+  }
+
+  /* match: put the word tags back on the things. Tap a word, then its picture. */
+  function match(o) {
+    return scene(function (S, api) {
+      var words = o.words, tags = I.shuffle(words), sel = -1, done = {}, left = words.length;
+      function draw(note, good) {
+        var i, h, fin = left === 0;
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-shelf">';
+        for (i = 0; i < words.length; i++) {
+          h += '<button class="rf-thing rf-a' + (done[words[i]] ? ' good' : '') + '" id="rfP' + i + '" data-act="thing" data-i="' + i + '">' + pic(words[i]) + gl(words[i]) +
+            '<span class="rf-lab">' + (done[words[i]] ? esc(words[i]) : '&nbsp;') + '</span></button>';
+        }
+        h += '</div><div class="rf-tags">';
+        for (i = 0; i < tags.length; i++) {
+          if (!done[tags[i]]) { h += '<button class="rf-tag rf-a' + (sel === i ? ' on' : '') + '" id="rfG' + i + '" data-act="tag" data-i="' + i + '">' + esc(tags[i]) + '</button>'; }
+        }
+        h += '</div><p class="feedback' + (good || fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : (note || '')) + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        var i;
+        if (left === 0) { return $('rfNext'); }
+        if (sel < 0) { for (i = 0; i < tags.length; i++) { if (!done[tags[i]]) { return $('rfG' + i); } } }
+        for (i = 0; i < words.length; i++) { if (words[i] === tags[sel]) { return $('rfP' + i); } }
+        return null;
+      };
+      api.on('tag', function (b) { sel = +b.getAttribute('data-i'); sayW(tags[sel]); draw(); });
+      api.on('thing', function (b) {
+        var w = words[+b.getAttribute('data-i')], tg;
+        if (done[w]) { sayW(w); return; }
+        if (sel < 0) { draw(tx(L.tapFirst)); return; }
+        tg = tags[sel]; sel = -1;
+        if (tg === w) { done[w] = true; left--; S.wrong = 0; beep(660, 0.12); sayW(w); draw(means(w), true); }
+        else { S.miss(); sayW(tg); draw(means(tg) + '. ' + tx(I.L.again)); S.showHint(); }
+      });
+      draw();
+    });
+  }
+
+  /* swap: change one syllable to turn a word into a new word (bata -> bato -> buto). */
+  function swap(o) {
+    return scene(function (S, api) {
+      var chain = o.chain, k = 0, parts = syl(chain[0]), sel = -1, tiles = [], need = '', at = 0, lock = false;
+      function setup() {
+        var tp, i;
+        if (k >= chain.length - 1) { return; }
+        tp = syl(chain[k + 1]);
+        for (i = 0; i < tp.length; i++) { if (tp[i] !== parts[i]) { at = i; need = tp[i]; } }
+        tiles = I.shuffle([need].concat(o.d[k]));
+        sel = -1; lock = false;
+      }
+      function draw(note, good) {
+        var i, h, fin = k >= chain.length - 1, now = parts.join(''), tg = fin ? null : it(chain[k + 1]);
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-magic"><div class="rf-mrow"><span class="rf-mside">' + pic(now) + gl(now) + '<span class="rf-slots">';
+        for (i = 0; i < parts.length; i++) {
+          h += '<button class="rf-slot rf-a' + (sel >= 0 ? ' rf-ask' : '') + (fin ? ' good' : '') + '" id="rfS' + i + '" data-act="slot" data-i="' + i + '">' + esc(parts[i]) + '</button>';
+        }
+        h += '</span></span>';
+        if (!fin) {
+          h += '<span class="rf-arrow">&#10140;</span><span class="rf-mside rf-want">' + '<span class="rf-pic">' + tg.p + '</span><span class="rf-gl">' + esc(tg.e) + '</span>' +
+            '<button class="btn hear rf-hear" id="rfHear" data-act="hear">&#128266;</button></span>';
+        }
+        h += '</div></div>';
+        if (!fin) {
+          h += '<div class="rf-tiles">';
+          for (i = 0; i < tiles.length; i++) { h += '<button class="btn tile rf-tile rf-a' + (sel === i ? ' on' : '') + '" id="rfT' + i + '" data-act="tile" data-i="' + i + '">' + esc(tiles[i]) + '</button>'; }
+          h += '</div>';
+        }
+        h += '<p class="feedback' + (good || fin ? ' good' : '') + '" id="rfFb">' + (fin ? (note || '') + ' ' + tx(o.end || I.L.great) : (note || '')) + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        var i;
+        if (k >= chain.length - 1) { return $('rfNext'); }
+        if (lock) { return null; }
+        if (sel >= 0 && tiles[sel] === need) { return $('rfS' + at); }
+        for (i = 0; i < tiles.length; i++) { if (tiles[i] === need) { return $('rfT' + i); } }
+        return null;
+      };
+      api.on('hear', function () { if (k < chain.length - 1) { sayW(chain[k + 1]); } });
+      api.on('tile', function (b) { if (lock) { return; } sel = +b.getAttribute('data-i'); sayW(tiles[sel]); draw(); });
+      api.on('slot', function (b) {
+        var i = +b.getAttribute('data-i'), tryParts, word;
+        if (lock || k >= chain.length - 1) { return; }
+        if (sel < 0) { sayW(parts[i]); draw(tx(L.pieceFirst)); return; }
+        tryParts = parts.slice(0); tryParts[i] = tiles[sel]; word = tryParts.join('');
+        if (word === chain[k + 1]) {
+          parts = tryParts; k++; S.wrong = 0; lock = true; beep(660, 0.12);
+          sayW(word);
+          sel = -1; draw(means(word), true);
+          if (k < chain.length - 1) { S.later(1600, function () { setup(); draw(); sayW(chain[k + 1]); }); }
+        } else {
+          S.miss(); sel = -1;
+          sayW(word);
+          draw('<b class="rf-w">' + esc(word) + '</b>? ' + tx(L.notYet));
+          S.showHint();
+        }
+      });
+      setup(); draw();
+      sayW(chain[1]);
+    });
+  }
+
+  /* drum: tap the drum once for each syllable of the word, then tap Done. */
+  function drum(o) {
+    return scene(function (S, api) {
+      var r = 0, n = o.words.length, beats = 0, lock = false;
+      function dots() { var i, h = ''; for (i = 0; i < beats; i++) { h += '<span class="rf-beat"></span>'; } return h || '&nbsp;'; }
+      function draw(split) {
+        var h, fin = r >= n, a = fin ? null : it(o.words[r]);
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-band">';
+        if (!fin) {
+          h += '<div class="rf-card"><span class="rf-cpic">' + a.p + '</span><span class="rf-gl">' + esc(a.e) + '</span>' +
+            '<button class="rf-cword rf-tap" data-act="hear">' + esc(split ? syl(a.f).join(' · ') : a.f) + ' <span class="rf-spk">&#128266;</span></button></div>' +
+            '<div class="rf-beats" id="rfBeats">' + dots() + '</div>' +
+            '<button class="rf-drum rf-a" id="rfDrum" data-act="beat">' + SVG.drum + '</button>' +
+            '<button class="btn go rf-ok" id="rfOk" data-act="ok">&#10004; ' + esc(T(L.done)) + '</button>';
+        } else { h += '<div class="rf-show">' + (o.endArt || em(127926)) + '</div>'; }
+        h += '</div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        if (r >= n) { return $('rfNext'); }
+        if (lock) { return null; }
+        return beats < syl(o.words[r]).length ? $('rfDrum') : $('rfOk');
+      };
+      api.on('hear', function () { if (r < n) { sayW(o.words[r]); } });
+      api.on('beat', function () {
+        if (lock || r >= n || beats >= 6) { return; }
+        beats++; beep(150, 0.09);
+        $('rfBeats').innerHTML = dots();
+      });
+      api.on('ok', function () {
+        var w = o.words[r], p = syl(w);
+        if (lock || r >= n) { return; }
+        if (beats === p.length) {
+          lock = true; S.wrong = 0; draw(true); sayW(slow(w));
+          S.fb(tx(L.yes) + ' ' + p.length + ' : ' + esc(p.join(' - ')), true);
+          S.later(2200, function () { r++; beats = 0; lock = false; draw(); if (r < n) { sayW(o.words[r]); } });
+        } else {
+          S.miss(); beats = 0; $('rfBeats').innerHTML = dots();
+          sayW(slow(w));
+          S.fb(tx(L.notYet));
+        }
+      });
+      draw();
+      sayW(o.words[0]);
+    });
+  }
+
+  /* memory: find the pairs, a word and its picture. Turning cards is never a mistake. */
+  function memory(o) {
+    return scene(function (S, api) {
+      var cards = [], open = [], left = o.words.length, lock = false, i;
+      for (i = 0; i < o.words.length; i++) { cards.push({ w: o.words[i], k: 'w' }); cards.push({ w: o.words[i], k: 'p' }); }
+      cards = I.shuffle(cards);
+      function isOpen(i) { return open[0] === i || open[1] === i; }
+      function draw(note) {
+        var i, c, up, h, fin = left === 0;
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-mem">';
+        for (i = 0; i < cards.length; i++) {
+          c = cards[i]; up = c.found || isOpen(i);
+          h += '<button class="rf-mcard rf-a' + (up ? ' up' : '') + (c.found ? ' good' : '') + '" id="rfM' + i + '" data-act="card" data-i="' + i + '">' +
+            (up ? (c.k === 'w' ? '<b>' + esc(c.w) + '</b>' : pic(c.w) + gl(c.w)) : '<span class="rf-back">?</span>') + '</button>';
+        }
+        h += '</div><p class="feedback good" id="rfFb">' + (fin ? tx(o.end || I.L.great) : (note || '')) + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        var i;
+        if (left === 0) { return $('rfNext'); }
+        if (lock) { return null; }
+        for (i = 0; i < cards.length; i++) {
+          if (cards[i].found || isOpen(i)) { continue; }
+          if (open.length === 0 || cards[i].w === cards[open[0]].w) { return $('rfM' + i); }
+        }
+        return null;
+      };
+      api.on('card', function (b) {
+        var i = +b.getAttribute('data-i'), c = cards[i], d;
+        if (c.found) { sayW(c.w); return; }
+        if (lock || isOpen(i)) { return; }
+        open.push(i);
+        if (c.k === 'w' || open.length === 2) { sayW(c.w); }
+        if (open.length < 2) { draw(); return; }
+        d = cards[open[0]];
+        if (d.w === c.w) { d.found = c.found = true; left--; open = []; beep(660, 0.12); draw(means(c.w)); }
+        else { lock = true; draw(); S.later(1300, function () { open = []; lock = false; draw(); }); }
+      });
+      draw();
+    });
+  }
+
+  /* simon: the lanterns play a short song of sounds. Tap them back in the same order. */
+  function simon(o) {
+    return scene(function (S, api) {
+      var keys = o.keys, r = 0, p = 0, playing = false;
+      function lit(i) {
+        var b = $('rfL' + i);
+        if (!b) { return; }
+        b.className += ' on';
+        S.later(520, function () { var x = $('rfL' + i); if (x) { x.className = x.className.replace(' on', ''); } });
+      }
+      function idx(k) { var i; for (i = 0; i < keys.length; i++) { if (keys[i] === k) { return i; } } return 0; }
+      function play() {
+        var seq = o.seqs[r], i;
+        if (playing || r >= o.seqs.length) { return; }
+        playing = true; p = 0;
+        function one(j) {
+          S.later(j * 950, function () { var x = idx(seq[j]); lit(x); beep(TONES[x % 6], 0.2); sayW(seq[j]); });
+        }
+        for (i = 0; i < seq.length; i++) { one(i); }
+        S.later(seq.length * 950, function () { playing = false; S.fb(tx(L.yourTurn), true); });
+      }
+      function draw() {
+        var i, h, fin = r >= o.seqs.length;
+        S.lines = []; S.wrong = 0;
+        h = S.line(o.prompt) + '<div class="rf-sky rf-song">';
+        if (!fin) { h += '<button class="btn hear rf-hear" id="rfHear" data-act="hear">&#127925; ' + esc(T(L.song)) + '</button>'; }
+        h += '<div class="rf-flies">';
+        for (i = 0; i < keys.length; i++) { h += '<button class="rf-fly rf-lan rf-a' + (fin ? ' on' : '') + '" id="rfL' + i + '" data-act="lan" data-i="' + i + '">' + esc(keys[i]) + '</button>'; }
+        h += '</div><div class="rf-songdots">';
+        for (i = 0; i < o.seqs.length; i++) { h += '<span class="rf-note' + (i < r ? ' on' : '') + '">&#9834;</span>'; }
+        h += '</div></div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        if (r >= o.seqs.length) { return $('rfNext'); }
+        if (playing) { return null; }
+        return $('rfL' + idx(o.seqs[r][p]));
+      };
+      api.on('hear', play);
+      api.on('lan', function (b) {
+        var i = +b.getAttribute('data-i'), seq;
+        if (playing || r >= o.seqs.length) { return; }
+        seq = o.seqs[r];
+        lit(i); beep(TONES[i % 6], 0.2); sayW(keys[i]);
+        if (keys[i] === seq[p]) {
+          p++;
+          if (p >= seq.length) {
+            r++; p = 0; playing = true;
+            S.fb(tx(L.yes), true);
+            S.later(1100, function () { playing = false; draw(); play(); });
+          }
+        } else {
+          S.miss(); p = 0;
+          S.fb(tx(L.again));
+          playing = true;
+          S.later(1200, function () { playing = false; play(); });
+        }
+      });
+      draw(); play();
+    });
+  }
+
+  /* page: a page of the Big Book. Tap each sleeping word to read it awake. */
+  function page(o) {
+    return scene(function (S, api) {
+      var seen = {}, left = o.words.length;
+      function draw() {
+        var i, a, h, fin = left === 0;
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-book' + (fin ? ' awake' : '') + '"><div class="rf-pgnum">' + esc(T({ en: 'Page', fil: 'Pahina' })) + ' ' + o.n + '</div>';
+        for (i = 0; i < o.words.length; i++) {
+          a = it(o.words[i]);
+          h += '<button class="rf-entry rf-a' + (seen[i] ? ' on' : '') + '" id="rfE' + i + '" data-act="entry" data-i="' + i + '">' +
+            '<span class="rf-pic">' + (seen[i] ? a.p : '&nbsp;') + '</span><b>' + esc(a.f) + '</b>' + (seen[i] ? '<span class="rf-gl">' + esc(a.e) + '</span>' : '<span class="rf-gl">&nbsp;</span>') + '</button>';
+        }
+        h += '</div>' + (fin ? S.line(o.end, 'rf-reply') + S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        var i;
+        for (i = 0; i < o.words.length; i++) { if (!seen[i]) { return $('rfE' + i); } }
+        return $('rfNext');
+      };
+      api.on('entry', function (b) {
+        var i = +b.getAttribute('data-i');
+        if (!seen[i]) { seen[i] = true; left--; beep(TONES[i % 6], 0.12); }
+        draw(); sayW(it(o.words[i]).f);
+      });
+      draw();
+    });
+  }
+
+  /* ================= the chapters ================= */
+  var FEEL = {
+    relieved: { en: 'Relieved', fil: 'Nakahinga nang maluwag', face: 128524 },
+    hopeful: { en: 'Hopeful', fil: 'May pag-asa', face: 128578 },
+    thankful: { en: 'Thankful', fil: 'Nagpapasalamat', face: 128591 },
+    worried: { en: 'Still worried', fil: 'Nag-aalala pa rin', face: 128543 }
+  };
+  function feel(k, ren, rfil) { var f = FEEL[k]; return { en: f.en, fil: f.fil, face: f.face, reply: { en: ren, fil: rfil } }; }
+
+  var ch1 = {
+    id: 'fil-patinig',
+    title: { en: 'The Five Fireflies', fil: 'Ang Limang Alitaptap' },
+    scenes: [
+      talk('tala', A.tala + A.dark, 'This is the Filipino Shelf. Listen! Someone is sad.', 'Ito ang Estante ng Filipino. Makinig! May malungkot.'),
+      talk('lola', A.lola + A.dark, 'Oh no! My Big Book is empty. All the words are gone!', 'Naku! Wala nang laman ang Malaking Aklat ko. Nawala ang lahat ng salita!'),
+      talk('lola', A.lola + A.hangin, 'A strong wind blew them out. Now they are fireflies, hiding in the dark.', 'Hinipan sila ng malakas na hangin. Naging alitaptap sila at nagtago sa dilim.'),
+      family('', { en: 'Five fireflies are asleep. Tap each one to wake it!', fil: 'Tulog ang limang alitaptap. Pindutin ang bawat isa para magising!' },
+        { en: 'They are awake! These are the five vowels.', fil: 'Gising na sila! Ito ang limang patinig.' }),
+      talk('bibo', A.bibo, 'Hello! I am Bibo. Let us catch my friends for Lola!', 'Kumusta! Ako si Bibo. Hulihin natin ang mga kaibigan ko para kay Lola!'),
+      catchGame({ pool: ['a', 'e', 'i', 'o', 'u'], targets: ['a', 'e', 'i', 'o', 'u'],
+        prompt: { en: 'Listen. Tap the firefly that makes that sound.', fil: 'Makinig. Pindutin ang alitaptap na may ganoong tunog.' },
+        end: { en: 'All five are in the jar!', fil: 'Nasa garapon na ang lima!' } }),
+      quest({ k: 'fill', skin: 'first',
+        prompt: { en: 'These pictures lost their first sound. Give it back!', fil: 'Nawala ang unang tunog ng mga larawan. Ibalik mo!' },
+        end: { en: 'Every picture has its first sound again.', fil: 'May unang tunog na ulit ang bawat larawan.' },
+        rounds: [
+          { a: 'aso', miss: 0, o: ['o', 'u'] }, { a: 'ibon', miss: 0, o: ['e', 'a'] }, { a: 'oso', miss: 0, o: ['a', 'u'] },
+          { a: 'ubas', miss: 0, o: ['o', 'i'] }, { a: 'elepante', miss: 0, o: ['i', 'a'] }] }),
+      talk('lola', A.lola + A.bibo, 'Good! Now let us sing to them. Copy my song.', 'Magaling! Awitan naman natin sila. Gayahin ang awit ko.'),
+      simon({ keys: ['a', 'e', 'i', 'o', 'u'], seqs: [['a', 'e'], ['i', 'o', 'u'], ['a', 'i', 'u', 'e']],
+        prompt: { en: 'Watch and listen. Then tap the same lanterns in order.', fil: 'Manood at makinig. Tapos pindutin ang mga parol nang sunod-sunod.' },
+        end: { en: 'What a lovely song!', fil: 'Ang ganda ng awit!' } }),
+      talk('bibo', A.bibo, 'Will you help us find all the words? Say yes in Filipino: [oo]!', 'Tutulungan mo ba kaming hanapin ang lahat ng salita? Sabihin mo: [oo]!'),
+      build({ w: 'oo', extra: ['a', 'u', 'e'],
+        prompt: { en: 'Listen to the word. Tap its sounds to light the way.', fil: 'Pakinggan ang salita. Pindutin ang mga tunog nito para umilaw ang daan.' } }),
+      page({ n: 1, words: ['aso', 'elepante', 'ibon', 'oso', 'ubas'],
+        prompt: { en: 'Page 1 is back! Tap each word to read it awake.', fil: 'Bumalik na ang Pahina 1! Pindutin ang bawat salita para magising.' },
+        end: { en: 'Page 1 is awake. Seven more pages to find!', fil: 'Gising na ang Pahina 1. Pito pang pahina ang hahanapin!' } }),
+      imagine(A.lola, { en: 'Imagine you are Lola. Your book was empty, and now one page is back. How would you feel?', fil: 'Isipin mong ikaw si Lola. Walang laman ang aklat mo, tapos bumalik ang isang pahina. Ano ang mararamdaman mo?' }, [
+        feel('relieved', 'Relieved! The worry is getting smaller.', 'Nakahinga ka nang maluwag! Lumiliit na ang pag-aalala.'),
+        feel('hopeful', 'Hopeful! If one page came back, more can too.', 'May pag-asa! Kung bumalik ang isa, babalik din ang iba.'),
+        feel('thankful', 'Thankful! Lola is so glad you came.', 'Nagpapasalamat! Tuwang-tuwa si Lola na dumating ka.'),
+        feel('worried', 'That makes sense. Seven pages are still lost.', 'Tama rin iyan. Pito pang pahina ang nawawala.')])
+    ]
+  };
+
+  I.addTrack('reading', {
+    id: 'fil',
+    name: { en: 'Filipino Shelf', fil: 'Estante ng Filipino' },
+    chapters: [ch1]
+  });
+  // kept for later chapters and for testing the voice spelling
+  I.rfKit = { syl: syl, resp: resp };
+}());
