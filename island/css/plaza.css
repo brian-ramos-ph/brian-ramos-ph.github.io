@@ -1,0 +1,66 @@
+/* Isla Liwanag - The Plaza. Old iPad Safari: no variables, no grid, no gap. */
+.pz-b { padding: 10px 14px 6px; margin: 8px auto 4px; }
+.pz-line { display: block; width: 100%; min-height: 60px; border: 0; background: none; padding: 6px 4px; font-size: 27px; line-height: 1.3; text-align: center; }
+.pz-line.left { text-align: left; font-size: 21px; min-height: 0; padding: 2px 4px; }
+.pz-line:active { background: #eef7fc; border-radius: 12px; }
+.pz-ear { font-size: 16px; opacity: 0.55; }
+.pz-in { border-top: 3px dashed #cfdde6; margin-top: 4px; }
+.pz-in .pz-line { color: #1f4f6e; }
+.pz-mid { display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; }
+.pz-fig { display: block; line-height: 0; margin: 4px 8px; text-align: center; }
+.pz-svg { display: inline-block; vertical-align: middle; }
+.pz-side { width: 250px; text-align: center; }
+.pz-badge { font-size: 60px; font-weight: bold; color: #b0552b; line-height: 1.1; }
+.pz-n { display: inline-block; min-width: 80px; font-size: 60px; font-weight: bold; color: #1f6a8f; line-height: 1.1; vertical-align: middle; }
+.pz-btn { min-height: 60px; }
+.pz-inb { background: #e9f7ea; color: #24603a; font-size: 20px; }
+.pz-more { background: #eef2f5; font-size: 21px; }
+.pz-hint { font-size: 20px; margin: 6px 10px 0; color: #4c6375; }
+.pz-chips { padding: 2px 6px; }
+.pz-chip { min-height: 60px; font-size: 20px; margin: 5px; padding: 10px 14px; background: #fff; border: 3px solid #cfdde6; }
+.pz-chip.on { background: #58c47a; border-color: #3d9d5c; color: #fff; }
+.pz-chips.tall { padding: 16px 6px; }
+.pz-chip.big { display: block; width: 86%; max-width: 560px; margin: 12px auto; font-size: 25px; text-align: left; padding: 12px 18px; }
+.pz-chip.big .pz-e { display: inline-block; width: 60px; font-size: 38px; vertical-align: middle; text-align: center; }
+.pz-step { padding: 8px 0; font-size: 24px; }
+.pz-items { padding: 4px 6px; }
+.pz-item { min-height: 60px; width: 150px; margin: 6px; padding: 8px 6px; font-size: 19px; vertical-align: top; line-height: 1.2; }
+.pz-item .pz-e { display: block; font-size: 44px; line-height: 1.2; }
+.pz-item.wide { width: 220px; font-size: 22px; }
+.pz-item.good { background: #58c47a; color: #fff; }
+.pz-item.bad { background: #f1b8b8; }
+.pz-item.seen { background: #ffe9b8; }
+.pz-shelf { display: block; width: 340px; max-width: 90%; min-height: 64px; margin: 6px auto; padding: 4px 14px; border: 4px dashed #8fb2c8; border-radius: 16px; background: #f4fbff; font-size: 40px; line-height: 1.3; }
+.pz-shelf .pz-e { margin: 0 4px; }
+.pz-pads { padding: 4px; }
+.pz-pad { width: 130px; min-height: 96px; margin: 6px; padding: 8px 4px; font-size: 19px; background: #fff3cf; }
+.pz-pad .pz-e { display: block; font-size: 40px; line-height: 1.2; }
+.pz-pad.on { background: #ffb629; -webkit-transform: scale(1.1); transform: scale(1.1); }
+.pz-kids { padding: 6px 0; }
+.pz-kid { width: 170px; margin: 6px; padding: 8px 4px; background: #fff; border: 4px solid #fff; font-size: 22px; }
+.pz-kid.on { border-color: #ffb629; }
+.pz-kid .pz-svg { margin: 0 auto; }
+.pz-kid b, .pz-kid span { display: block; }
+.pz-dot { display: inline-block !important; width: 18px; height: 18px; margin: 4px 3px 0; border-radius: 50%; background: #d7e0e6; }
+.pz-dot.on { background: #58c47a; }
+.pz-rows { width: 520px; max-width: 62%; }
+.pz-crow { padding: 2px 0; }
+.pz-cbtn { min-height: 60px; min-width: 140px; margin: 5px; padding: 10px 12px; font-size: 20px; background: #fff; border: 3px solid #cfdde6; }
+.pz-cbtn.on { background: #ffb629; border-color: #d99211; }
+.pz-pano { display: block; width: 92%; max-width: 560px; height: auto; margin: 10px auto 2px; }
+.pz-pano.small { max-width: 300px; margin-top: 4px; }
+.pz-book { display: inline-block; width: 92%; max-width: 560px; margin: 6px auto 0; padding: 8px 14px; background: #fffbe8; border: 3px solid #e3cf8a; border-radius: 16px; text-align: left; }
+.pz-book .who { text-align: center; }
+.pz-rowb { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.pz-rowb .pz-e { width: 44px; font-size: 26px; text-align: center; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.feedback .pz-line { color: inherit; font-weight: bold; font-size: 24px; min-height: 0; }
+@media (max-width: 600px) {
+  .pz-line { font-size: 21px; }
+  .pz-side { width: 150px; }
+  .pz-item { width: 130px; }
+  .pz-item.wide { width: 150px; font-size: 18px; }
+  .pz-pad { width: 100px; }
+  .pz-kid { width: 104px; }
+  .pz-rows { max-width: 100%; }
+  .pz-cbtn { min-width: 90px; font-size: 16px; }
+}
