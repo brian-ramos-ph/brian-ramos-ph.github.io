@@ -122,6 +122,12 @@
 .rf-step.past { border-bottom-color: #58c47a; }
 .rf-rider .art, .rf-rider .rf-sv { -webkit-animation: rf-pop 0.4s; animation: rf-pop 0.4s; }
 
+/* little decorations */
+.rf-deco { font-size: 54px; line-height: 1; height: 60px; }
+.rf-deco .art { vertical-align: middle; }
+.rf-bigduck { font-size: 1.35em; }
+.rf-show .rf-sv { font-size: 110px; }
+
 /* match */
 .rf-shelf { margin: 4px auto; padding: 10px 6px; border-radius: 22px; background: #e9d5b5; border-bottom: 12px solid #a9713d; max-width: 900px; }
 .rf-thing { display: inline-block; min-width: 150px; margin: 4px 8px; padding: 6px 10px 8px; border-radius: 18px; background: #fff; color: #24323d; }

@@ -126,7 +126,7 @@
   var SVG = {
     duck: sv('<ellipse cx="44" cy="64" rx="30" ry="21" fill="#ffd84a"/><circle cx="68" cy="38" r="16" fill="#ffd84a"/><path d="M81 35 L98 41 L81 47 Z" fill="#f08a24"/><circle cx="71" cy="34" r="3" fill="#222"/><path d="M28 62 Q42 50 56 64" stroke="#e0b21c" stroke-width="4" fill="none" stroke-linecap="round"/>'),
     rock: sv('<path d="M10 80 Q6 52 28 38 Q52 20 74 38 Q96 54 90 80 Z" fill="#9aa3ab"/><path d="M30 50 Q44 36 60 42" stroke="#c9d0d6" stroke-width="5" fill="none" stroke-linecap="round"/>'),
-    bone: sv('<path d="M32 68 L68 32" stroke="#f4ecd8" stroke-width="13" stroke-linecap="round"/><circle cx="24" cy="66" r="10" fill="#f4ecd8"/><circle cx="34" cy="76" r="10" fill="#f4ecd8"/><circle cx="66" cy="24" r="10" fill="#f4ecd8"/><circle cx="76" cy="34" r="10" fill="#f4ecd8"/><path d="M32 68 L68 32" stroke="#d8ccae" stroke-width="2"/>'),
+    bone: sv('<path d="M32 68 L68 32" stroke="#e9dcb8" stroke-width="13" stroke-linecap="round"/><circle cx="24" cy="66" r="10" fill="#e9dcb8"/><circle cx="34" cy="76" r="10" fill="#e9dcb8"/><circle cx="66" cy="24" r="10" fill="#e9dcb8"/><circle cx="76" cy="34" r="10" fill="#e9dcb8"/><path d="M32 68 L68 32" stroke="#b9a877" stroke-width="2"/>'),
     table: sv('<rect x="8" y="34" width="84" height="12" rx="4" fill="#b97f48"/><rect x="16" y="46" width="9" height="42" fill="#8f5d30"/><rect x="75" y="46" width="9" height="42" fill="#8f5d30"/>'),
     glass: sv('<path d="M26 14 L74 14 L66 88 L34 88 Z" fill="#e4f6ff" stroke="#8fb2c8" stroke-width="4"/><path d="M30 44 L70 44 L66 86 L34 86 Z" fill="#7fd0ea"/>'),
     can: sv('<rect x="26" y="18" width="48" height="66" rx="6" fill="#b9c3c9"/><rect x="26" y="34" width="48" height="32" fill="#e05a5a"/><ellipse cx="50" cy="19" rx="24" ry="6" fill="#dfe6ea"/>'),
@@ -135,6 +135,7 @@
     racket: sv('<ellipse cx="38" cy="36" rx="24" ry="29" fill="#fff" stroke="#e05a7a" stroke-width="6" transform="rotate(-35 38 36)"/><path d="M26 22 L52 48 M20 34 L44 56 M34 14 L58 38" stroke="#f1b8c6" stroke-width="2"/><path d="M56 58 L84 88" stroke="#35618f" stroke-width="8" stroke-linecap="round"/>'),
     board: sv('<rect x="10" y="50" width="80" height="12" rx="6" fill="#e05a7a"/><circle cx="28" cy="70" r="8" fill="#35618f"/><circle cx="72" cy="70" r="8" fill="#35618f"/>'),
     chest: sv('<path d="M14 44 Q14 20 50 20 Q86 20 86 44 Z" fill="#a9713d"/><rect x="14" y="44" width="72" height="40" fill="#8f5d30"/><rect x="14" y="40" width="72" height="8" fill="#d6a62f"/><rect x="43" y="40" width="14" height="20" rx="3" fill="#ffe066"/><circle cx="50" cy="50" r="3" fill="#8f5d30"/>'),
+    whistle: sv('<rect x="14" y="34" width="46" height="20" rx="6" fill="#ffb629"/><circle cx="64" cy="54" r="24" fill="#ffb629"/><circle cx="64" cy="54" r="9" fill="#8a5a00"/><rect x="24" y="26" width="16" height="8" fill="#8a5a00"/>'),
     mango: sv('<path d="M22 56 Q22 26 52 22 Q84 22 84 50 Q82 80 50 82 Q24 80 22 56 Z" fill="#ffc533"/><path d="M52 22 Q54 12 64 10" stroke="#3fa66b" stroke-width="5" fill="none" stroke-linecap="round"/>')
   };
   // word: [English meaning, picture]
@@ -145,6 +146,7 @@
     bata: ['child', e(128103)], bato: ['stone', SVG.rock], buto: ['bone', SVG.bone], mata: ['eyes', e(128064)], mesa: ['table', SVG.table],
     tasa: ['cup', e(9749)], baso: ['glass', SVG.glass], lata: ['can', SVG.can], laso: ['ribbon', e(127872)], lobo: ['balloon', e(127880)],
     susi: ['key', e(128273)], tala: ['bright star', e(11088)], bota: ['boots', e(128098)], lola: ['grandmother', e(128117)], lolo: ['grandfather', e(128116)],
+    saging: ['banana', e(127820)], kabayo: ['horse', e(128052)], kuko: ['nails', e(128133)], paa: ['feet', e(128099)], pusa: ['cat', e(128049)], pito: ['whistle', SVG.whistle],
     tuta: ['puppy', e(128054)], bola: ['ball', SVG.ball], sili: ['chili', e(127798)], labi: ['lips', e(128068)]
   };
   function it(x) {
@@ -268,7 +270,9 @@
   }
 
   /* family: wake five fireflies. With a consonant, each vowel joins it: m + a = ma. */
-  var ANCH = { a: 'aso', e: 'elepante', i: 'ibon', o: 'oso', u: 'ubas' };
+  var ANCH = { a: 'aso', e: 'elepante', i: 'ibon', o: 'oso', u: 'ubas',
+    ma: 'mama', me: 'mesa', mu: 'mumu', ba: 'bata', bi: 'bibe', bo: 'bola', bu: 'buto',
+    sa: 'saging', si: 'sili', su: 'susi', ta: 'tasa', tu: 'tuta', ka: 'kabayo', ku: 'kuko', pa: 'paa', pu: 'pusa', pi: 'pito' };
   function family(c, prompt, endLine) {
     return scene(function (S, api) {
       var V = ['a', 'e', 'i', 'o', 'u'], seen = {}, n = 0, now = '';
@@ -279,7 +283,7 @@
         if (now) {
           a = ANCH[now];
           h += '<button class="rf-bigsyl" data-act="again">' + (c ? '<i>' + esc(c) + '</i> + <i>' + esc(now.substring(c.length)) + '</i> = ' : '') + '<b>' + esc(now) + '</b></button>';
-          if (a) { h += '<button class="rf-anch" data-act="anch">' + pic(a) + ' <b>' + esc(a.charAt(0)) + '</b>' + esc(a.substring(1)) + ' ' + gl(a) + '</button>'; }
+          if (a) { h += '<button class="rf-anch" data-act="anch">' + pic(a) + ' <b>' + esc(a.substring(0, now.length)) + '</b>' + esc(a.substring(now.length)) + ' ' + gl(a) + '</button>'; }
         } else {
           h += '<span class="rf-zzz">z z z</span>';
         }
@@ -473,7 +477,7 @@
             h += '<button class="rf-opt rf-a' + (R.kind === 'w2p' ? ' rf-popt' : '') + '" id="rfO' + i + '" data-act="opt" data-i="' + i + '">' + (R.kind === 'w2p' ? opts[i].it.p : esc(opts[i].t)) + '</button>';
           }
           h += '</div>';
-        } else if (o.endArt) { h += '<div class="rf-show">' + o.endArt + '</div>'; }
+        } else { h += '<div class="rf-show">' + (o.endArt || bibo(120)) + '</div>'; }
         h += '</div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
         S.draw(h);
       }
@@ -577,7 +581,7 @@
           for (i = 0; i < tiles.length; i++) { h += '<button class="btn tile rf-tile rf-a' + (sel === i ? ' on' : '') + '" id="rfT' + i + '" data-act="tile" data-i="' + i + '">' + esc(tiles[i]) + '</button>'; }
           h += '</div>';
         }
-        h += '<p class="feedback' + (good || fin ? ' good' : '') + '" id="rfFb">' + (fin ? (note || '') + ' ' + tx(o.end || I.L.great) : (note || '')) + '</p>' + (fin ? S.next() : '');
+        h += '<p class="feedback' + (good || fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : (note || '')) + '</p>' + (fin ? S.next() : '');
         S.draw(h);
       }
       S.hint = function () {
@@ -842,10 +846,90 @@
     ]
   };
 
+  function f(en, fil, face, ren, rfil) { return { en: en, fil: fil, face: face, reply: { en: ren, fil: rfil } }; }
+  var duckMv = SVG.duck;
+
+  var ch2 = {
+    id: 'fil-ma-ba',
+    title: { en: 'The Duck at the Stream', fil: 'Ang Bibe sa Batis' },
+    scenes: [
+      talk('bibo', A.bibo + A.dark, 'Page 2 is still dark. Listen! I hear something at the stream.', 'Madilim pa ang Pahina 2. Makinig! May naririnig ako sa batis.'),
+      talk('lola', A.lola, 'Two letters fell in the water: m and b. Each one needs a vowel friend.', 'Dalawang titik ang nahulog sa tubig: m at b. Kailangan nila ng kaibigang patinig.'),
+      family('m', { en: 'Tap a vowel. It joins m and makes a new sound!', fil: 'Pindutin ang isang patinig. Sasama ito sa m at may bagong tunog!' },
+        { en: 'ma, me, mi, mo, mu! That is one syllable family.', fil: 'ma, me, mi, mo, mu! Iyan ay isang pamilya ng pantig.' }),
+      catchGame({ pool: ['ma', 'me', 'mi', 'mo', 'mu'], targets: ['mi', 'ma', 'mu', 'mo'],
+        prompt: { en: 'Listen. Catch the firefly that says it.', fil: 'Makinig. Hulihin ang alitaptap na nagsasabi nito.' } }),
+      family('b', { en: 'Now b wants friends too. Tap each vowel!', fil: 'Gusto rin ni b ng kaibigan. Pindutin ang bawat patinig!' },
+        { en: 'ba, be, bi, bo, bu!', fil: 'ba, be, bi, bo, bu!' }),
+      catchGame({ pool: ['ba', 'ma', 'bo', 'mo', 'bi', 'mi'], targets: ['ba', 'mo', 'bi', 'ma', 'bo'],
+        prompt: { en: 'Look closely! Is it b or m? Catch the one you hear.', fil: 'Tingnan nang mabuti! b ba o m? Hulihin ang naririnig mo.' } }),
+      talk('bibe', '<span class="emoji">' + SVG.duck + '</span>', 'Kwak! I am Bibe. My mama is across the stream. I cannot cross!', 'Kwak! Ako si Bibe. Nasa kabila ng batis ang mama ko. Hindi ako makatawid!'),
+      build({ w: 'bibe', ghost: true, skin: 'stream', mv: duckMv, extra: ['ba', 'bo', 'mi'],
+        prompt: { en: 'Put stones in the water. Tap the pieces of [bibe] in order.', fil: 'Maglagay ng bato sa tubig. Pindutin nang sunod-sunod ang mga pantig ng [bibe].' } }),
+      build({ w: { f: 'mama', e: 'mother', p: '<span class="rf-bigduck">' + SVG.duck + '</span>' }, skin: 'stream', mv: duckMv, extra: ['mo', 'ba', 'mi'],
+        prompt: { en: 'One more stream! Listen. Who is waiting on the other side?', fil: 'Isa pang batis! Makinig. Sino ang naghihintay sa kabila?' } }),
+      talk('bibe', '<span class="emoji">' + SVG.duck + '<span class="rf-bigduck">' + SVG.duck + '</span></span>', 'Mama! Thank you, friend. Look, we found word tags in the water.', 'Mama! Salamat, kaibigan. Tingnan mo, may nakita kaming mga salita sa tubig.'),
+      match({ words: ['mama', 'ama', 'mami', 'mumu'],
+        prompt: { en: 'Tap a word. Then tap the picture it belongs to.', fil: 'Pindutin ang isang salita. Tapos pindutin ang larawan nito.' } }),
+      quest({ k: 'w2p', prompt: { en: 'Bibe wants to play! Read the word. Tap its picture.', fil: 'Gustong maglaro ni Bibe! Basahin ang salita. Pindutin ang larawan nito.' },
+        end: { en: 'You read every word!', fil: 'Nabasa mo ang lahat ng salita!' },
+        rounds: [{ a: 'mami', o: ['mama', 'mumu'] }, { a: 'ama', o: ['mama', 'bibe'] }, { a: 'mumu', o: ['mami', 'ama'] }, { a: 'bibe', o: ['mumu', 'mami'] }] }),
+      page({ n: 2, words: ['bibe', 'mama', 'ama', 'mami', 'mumu'],
+        prompt: { en: 'Page 2 is back! Tap each word to read it awake.', fil: 'Bumalik na ang Pahina 2! Pindutin ang bawat salita para magising.' },
+        end: { en: 'Page 2 is awake. Bibe and her mama wave goodbye.', fil: 'Gising na ang Pahina 2. Kumakaway si Bibe at ang mama niya.' } }),
+      imagine('<span class="emoji">' + SVG.duck + '</span>', { en: 'Imagine Bibe could not find her mama. How would Bibe feel?', fil: 'Isipin mong hindi mahanap ni Bibe ang mama niya. Ano ang mararamdaman ni Bibe?' }, [
+        f('Scared', 'Takot', 128552, 'Scared. Being alone can feel scary.', 'Takot. Nakakatakot ang mag-isa.'),
+        f('Lonely', 'Nalulungkot mag-isa', 128532, 'Lonely. Bibe would miss her mama.', 'Malulungkot siya. Hahanapin niya ang mama niya.'),
+        f('Brave', 'Matapang', 128170, 'Brave! Bibe would keep looking.', 'Matapang! Patuloy siyang maghahanap.'),
+        f('Worried', 'Nag-aalala', 128543, 'Worried. That is why friends help.', 'Nag-aalala. Kaya tumutulong ang mga kaibigan.')])
+    ]
+  };
+
+  var chestArt = '<span class="emoji">' + SVG.chest + '</span>';
+  var ch3 = {
+    id: 'fil-sa-ta-la',
+    title: { en: 'Lola\'s Lost Key', fil: 'Ang Nawawalang Susi ni Lola' },
+    scenes: [
+      talk('lola', A.lola + chestArt, 'Page 3 is locked in my story chest. But my key is lost!', 'Nakakandado ang Pahina 3 sa baul ko. Pero nawawala ang susi ko!'),
+      talk('bibo', A.bibo, 'I saw three new letters near the chest: s, t and l. Let us wake them!', 'May nakita akong tatlong bagong titik sa tabi ng baul: s, t at l. Gisingin natin sila!'),
+      family('s', { en: 'Tap each vowel to join it with s.', fil: 'Pindutin ang bawat patinig para sumama kay s.' }, { en: 'sa, se, si, so, su!', fil: 'sa, se, si, so, su!' }),
+      family('t', { en: 'Now t. Tap each vowel!', fil: 'Si t naman. Pindutin ang bawat patinig!' }, { en: 'ta, te, ti, to, tu!', fil: 'ta, te, ti, to, tu!' }),
+      simon({ keys: ['la', 'le', 'li', 'lo', 'lu'], seqs: [['la', 'li'], ['lo', 'la', 'lu'], ['li', 'le', 'lo', 'la']],
+        prompt: { en: 'Lola hums with l. Watch, listen, then tap the same lanterns.', fil: 'Umaawit si Lola gamit ang l. Manood, makinig, tapos pindutin ang parehong mga parol.' },
+        end: { en: 'la, le, li, lo, lu! Lola loves your song.', fil: 'la, le, li, lo, lu! Gustong-gusto ni Lola ang awit mo.' } }),
+      catchGame({ pool: ['sa', 'ta', 'la', 'si', 'ti', 'li'], targets: ['ta', 'li', 'sa', 'ti', 'la'],
+        prompt: { en: 'Listen. Is it s, t or l? Catch it!', fil: 'Makinig. s ba, t, o l? Hulihin!' } }),
+      talk('bibo', A.bibo + A.hangin, 'Oh! The wind blew the name tags off Lola\'s things. The key must be near.', 'Naku! Tinangay ng hangin ang mga pangalan ng gamit ni Lola. Malapit lang siguro ang susi.'),
+      match({ words: ['mesa', 'tasa', 'laso', 'lobo'],
+        prompt: { en: 'Put the name tags back. Tap a word, then its thing.', fil: 'Ibalik ang mga pangalan. Pindutin ang salita, tapos ang gamit nito.' } }),
+      quest({ k: 'fill', skin: 'rally', deco: '<div class="rf-deco">' + SVG.racket + ' ' + bibo(60) + '</div>',
+        prompt: { en: 'Badminton with Bibo! Hit the ending that finishes the word.', fil: 'Badminton kasama si Bibo! Tirahin ang dulo na bubuo sa salita.' },
+        end: { en: 'What a rally! Five words.', fil: 'Ang galing ng palitan! Limang salita.' },
+        rounds: [{ a: 'bata', o: ['to', 'sa'] }, { a: 'bato', o: ['ta', 'so'] }, { a: 'lata', o: ['so', 'bo'] }, { a: 'laso', o: ['ta', 'bo'] }, { a: 'tasa', o: ['la', 'to'] }] }),
+      swap({ chain: ['mata', 'bata', 'bato', 'buto'], d: [['sa', 'to'], ['te', 'so'], ['bo', 'ta']],
+        prompt: { en: 'Magic! Tap a new piece, then tap the piece to change.', fil: 'Mahika! Pindutin ang bagong pantig, tapos ang pantig na papalitan.' },
+        end: { en: 'One small piece makes a whole new word.', fil: 'Isang maliit na pantig, bagong salita na.' } }),
+      build({ w: 'susi', extra: ['sa', 'so', 'ti'],
+        prompt: { en: 'Something shines under the ribbon! Listen. Light the way to it.', fil: 'May kumikinang sa ilalim ng laso! Makinig. Ilawan ang daan papunta rito.' } }),
+      quest({ k: 'h2w', skin: 'locks', deco: '<div class="rf-deco">' + SVG.chest + ' ' + e(128273) + '</div>',
+        prompt: { en: 'The chest has three locks. Tap the word each lock whispers.', fil: 'May tatlong kandado ang baul. Pindutin ang salitang ibinubulong ng bawat isa.' },
+        end: { en: 'Click! The chest is open.', fil: 'Klik! Bukas na ang baul.' }, endArt: SVG.chest,
+        rounds: [{ a: 'bato', o: ['bata', 'buto'] }, { a: 'lata', o: ['laso', 'lobo'] }, { a: 'mata', o: ['mesa', 'bata'] }] }),
+      page({ n: 3, words: ['bata', 'bato', 'buto', 'susi', 'laso', 'lobo'],
+        prompt: { en: 'Page 3 was inside! Tap each word to read it awake.', fil: 'Nasa loob ang Pahina 3! Pindutin ang bawat salita para magising.' },
+        end: { en: 'Page 3 is awake. But who keeps blowing things around?', fil: 'Gising na ang Pahina 3. Pero sino kaya ang laging nanghihipan?' } }),
+      imagine(A.lola, { en: 'Imagine you lost something you love, and then you found it. How would you feel?', fil: 'Isipin mong nawala ang isang bagay na mahal mo, tapos nakita mo ulit. Ano ang mararamdaman mo?' }, [
+        f('Relieved', 'Nakahinga nang maluwag', 128524, 'Relieved, like Lola with her key.', 'Nakahinga nang maluwag, gaya ni Lola sa susi niya.'),
+        f('Overjoyed', 'Tuwang-tuwa', 128513, 'Overjoyed! You might even dance.', 'Tuwang-tuwa! Baka mapasayaw ka pa.'),
+        f('Thankful', 'Nagpapasalamat', 128591, 'Thankful to the ones who helped look.', 'Nagpapasalamat sa mga tumulong maghanap.'),
+        f('More careful', 'Mas maingat na', 128161, 'Good thinking. You would keep it safe next time.', 'Magaling. Iingatan mo na ito sa susunod.')])
+    ]
+  };
+
   I.addTrack('reading', {
     id: 'fil',
     name: { en: 'Filipino Shelf', fil: 'Estante ng Filipino' },
-    chapters: [ch1]
+    chapters: [ch1, ch2, ch3]
   });
   // kept for later chapters and for testing the voice spelling
   I.rfKit = { syl: syl, resp: resp };
