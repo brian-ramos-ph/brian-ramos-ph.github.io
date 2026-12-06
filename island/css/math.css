@@ -243,6 +243,7 @@ button.mk-slot { background: #e9d9b8; }
 .mk-pal .dot { width: 64px; height: 64px; }
 
 @media (max-width: 800px) {
+  .mk-cake.bar.p8 .mk-pcs { width: 36px; }
   .mk-line { font-size: 22px; }
   .mk-cols.mk-time { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
   .mk-bin { min-height: 170px; }
