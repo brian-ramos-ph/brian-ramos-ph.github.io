@@ -316,6 +316,56 @@
     S('ben', K.pic.bridge(false), 'The clock is ticking, but the far village still cannot come. The bridge is broken! Tomorrow we fix it.', 'Tumatakbo na ang orasan, pero hindi pa rin makapunta ang malayong nayon. Sira ang tulay! Bukas, aayusin natin ito.')
   ]);
 
+  /* ===== 7. The Broken Bridge: length in meters, weight in kilos ===== */
+  function plank(px) { return { l: '<span class="mk-len" style="width:' + px + 'px"></span>' }; }
+  var meters = x('meters', 'metro');
+  chapter('bridge', 'The Broken Bridge', 'Ang Sirang Tulay', [
+    S('ben', K.pic.bridge(false), 'Look at the old bridge. Too many planks are gone. We will measure, cut and build!', 'Tingnan mo ang lumang tulay. Maraming tabla ang nawala. Magsusukat, magpuputol at magtatayo tayo!'),
+    K.stones({ who: 'ben', cls: 'planks', seq: [plank(90), plank(170), plank(250), plank(330), plank(410)],
+      text: x('First, sort the planks. Tap them from the shortest to the longest.', 'Una, ayusin ang mga tabla. Pindutin mula pinakamaikli hanggang pinakamahaba.'),
+      win: x('Shortest to longest. Now we can see what we have.', 'Mula pinakamaikli hanggang pinakamahaba. Kita na natin ang mayroon tayo.') }),
+    K.measure({ who: 'kiko', len: 7, max: 10, unit: meters,
+      text: x('How long is this plank? Look where it ends on the measuring tape.', 'Gaano kahaba ang tablang ito? Tingnan kung saan ito nagtatapos sa panukat.'),
+      ask: { text: x('How many meters long is it?', 'Ilang metro ang haba nito?') },
+      win: x('The plank is 7 meters long.', '7 metro ang haba ng tabla.') }),
+    K.measure({ who: 'kiko', len: 5, from: 2, max: 10, unit: meters, kind: 'rope',
+      text: x('Careful! This rope does not start at 0. Count the spaces from one end to the other.', 'Ingat! Hindi sa 0 nagsisimula ang lubid na ito. Bilangin ang mga pagitan mula dulo hanggang dulo.'),
+      ask: { text: x('How many meters long is the rope?', 'Ilang metro ang haba ng lubid?'), hint: x('Count the spaces from 2 to 7.', 'Bilangin ang mga pagitan mula 2 hanggang 7.') },
+      win: x('From 2 to 7 is 5 meters.', 'Mula 2 hanggang 7 ay 5 metro.') }),
+    K.measure({ who: 'ben', len: 10, saw: 6, max: 12, unit: meters,
+      text: x('I need a plank 6 meters long. Move the saw to 6, then cut.', 'Kailangan ko ng tablang 6 na metro ang haba. Ilipat ang lagari sa 6, saka putulin.'),
+      ask: { text: x('How many meters long is the left-over piece?', 'Ilang metro ang haba ng natirang piraso?'), hint: x('The plank was 10 meters. You cut off 6.', '10 metro ang tabla. 6 ang pinutol mo.') },
+      win: x('10 − 6 = 4. Four meters are left over.', '10 − 6 = 4. Apat na metro ang natira.') }),
+    K.make({ who: 'ben', skin: 'plank', target: 10, pieces: [5, 3, 2, 1], go: x('Build', 'Itayo'),
+      text: x('The gap is 10 meters wide. Tap planks to fill it exactly, from bank to bank.', '10 metro ang lapad ng puwang. Pindutin ang mga tabla para mapuno ito nang eksakto, mula pampang hanggang pampang.'),
+      win: x('The planks add up to 10 meters. The gap is closed!', '10 metro lahat ang mga tabla. Sarado na ang puwang!') }),
+    S('kiko', null, 'Wait! The bridge is old. A load that is too heavy may break it. Let us weigh things first.', 'Sandali! Luma na ang tulay. Baka masira ito sa sobrang bigat. Timbangin muna natin ang mga dala.'),
+    K.balance({ who: 'kiko', item: 'sack', w: 7, weights: [1, 5],
+      text: x('How heavy is this sack of rice? Add weights until the scale is level.', 'Gaano kabigat ang sakong ito ng bigas? Magdagdag ng pabigat hanggang pumantay ang timbangan.'),
+      ask: { text: x('How many kilos is the sack?', 'Ilang kilo ang sako?'), hint: x('Add the weights on the scale.', 'Pagsamahin ang mga pabigat sa timbangan.') },
+      win: x('5 + 1 + 1 = 7. The sack is 7 kilos.', '5 + 1 + 1 = 7. 7 kilo ang sako.') }),
+    K.balance({ who: 'ben', item: '<span class="mk-box"><b>?</b></span>', w: 12, weights: [1, 5, 10],
+      text: x('Now my box of nails. Make the scale level again.', 'Ngayon, ang kahon ko ng pako. Papantayin ulit ang timbangan.'),
+      ask: { text: x('How many kilos is the box?', 'Ilang kilo ang kahon?'), hint: x('Add the weights on the scale.', 'Pagsamahin ang mga pabigat sa timbangan.') },
+      win: x('The box of nails is 12 kilos.', '12 kilo ang kahon ng pako.') }),
+    K.stones({ who: 'kiko', cls: 'wide', seq: [{ l: '2 kg' }, { l: '9 kg' }, { l: '15 kg' }, { l: '20 kg' }, { l: '34 kg' }],
+      text: x('Light things cross first. Tap from the lightest to the heaviest.', 'Mauuna ang magagaan. Pindutin mula pinakamagaan hanggang pinakamabigat.'),
+      win: x('From lightest to heaviest. Safe crossing!', 'Mula pinakamagaan hanggang pinakamabigat. Ligtas ang pagtawid!') }),
+    K.make({ who: 'ben', skin: 'sack', target: 20, pieces: [8, 7, 5, 4, 3], once: true, showSum: true, go: x('Load', 'Ikarga'),
+      text: x('My cart must carry 20 kilos. Not more, not less. Choose sacks that make 20.', '20 kilo dapat ang karga ng kariton ko. Hindi sobra, hindi kulang. Pumili ng mga sakong aabot sa 20.'),
+      win: x('Exactly 20 kilos. Off we go!', 'Eksaktong 20 kilo. Tara na!') }),
+    K.tapAll({ who: 'kiko', item: 'nail', to: 'hole', n: 8, step: 2,
+      text: x('Each plank needs 2 nails. Tap each spot to hammer, and count by twos!', 'Kailangan ng 2 pako ang bawat tabla. Pindutin ang bawat lugar para pukpukin, at magbilang nang dala-dalawa!'),
+      win: x('16 nails in 8 planks. The bridge is strong!', '16 na pako sa 8 tabla. Matibay na ang tulay!') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('The bridge is open! Imagine you are the first child from the far village to cross it. How do you feel?', 'Bukas na ang tulay! Isipin mong ikaw ang unang batang tatawid mula sa malayong nayon. Ano ang nararamdaman mo?'),
+      options: [
+        { label: x('Excited to see the market', 'Sabik makita ang palengke'), reply: x('So many colors and smells to find!', 'Maraming kulay at amoy na matutuklasan!') },
+        { label: x('A little scared at first', 'Medyo takot sa una'), reply: x('That is okay. The planks are strong. You measured them!', 'Ayos lang iyon. Matibay ang mga tabla. Ikaw ang nagsukat!') },
+        { label: x('Thankful to the builders', 'Nagpapasalamat sa mga gumawa'), reply: x('The builders smile back at you.', 'Nakangiti rin sa iyo ang mga gumawa.') }] }),
+    S('ben', K.pic.bridge(true), 'The far village can come now! I will bring them in my jeepney. Tomorrow is Market Day!', 'Makakapunta na ang malayong nayon! Isasakay ko sila sa dyip ko. Bukas ang Araw ng Palengke!')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },
