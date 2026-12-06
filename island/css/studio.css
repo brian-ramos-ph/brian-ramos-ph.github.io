@@ -81,3 +81,16 @@
 .card.mc { width: 215px; margin: 4px 6px; vertical-align: top; }
 @media (max-width: 600px) { .blob { width: 80px; height: 80px; margin: 0 4px; } .btn.home { min-width: 100px; } }
 .card.mc.cur { -webkit-transform: scale(1.06); transform: scale(1.06); -webkit-box-shadow: 0 0 0 4px #24323d; box-shadow: 0 0 0 4px #24323d; }
+
+/* loom, threads and mirror grids */
+.loom { display: inline-block; padding: 10px 12px; margin: 4px 0; background: #e9d3a8; border: 6px solid #a0522d; border-radius: 12px; }
+.th { display: inline-block; width: 52px; height: 104px; margin: 0 3px; border-radius: 8px; vertical-align: middle; border: 3px solid rgba(0,0,0,0.18); padding: 0; }
+.th.mo { background: #fbf3df; line-height: 96px; }
+.th.mo svg { vertical-align: middle; }
+.th.gap { background: #fff; border: 3px dashed #a0522d; }
+.th.pick { width: 76px; height: 84px; margin: 6px 8px; line-height: 1; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.2); box-shadow: 0 4px 0 rgba(0,0,0,0.2); }
+.mgrid { display: inline-block; line-height: 0; padding: 6px; background: #a0522d; border-radius: 10px; white-space: nowrap; }
+.cell { display: inline-block; width: 60px; height: 60px; margin: 1px; padding: 0; border: 0; border-radius: 4px; background: #fbf3df; vertical-align: top; }
+.cell.edge { margin-right: 7px; }
+.tiles svg { margin: 0; vertical-align: top; }
+@media (max-width: 600px) { .th { width: 26px; height: 70px; margin: 0 1px; } .th.mo svg { width: 22px; } .cell { width: 44px; height: 44px; } }
