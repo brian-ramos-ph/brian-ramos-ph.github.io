@@ -150,6 +150,8 @@
     saging: ['banana', e(127820)], kabayo: ['horse', e(128052)], kuko: ['nails', e(128133)], paa: ['feet', e(128099)], pusa: ['cat', e(128049)], pito: ['whistle', SVG.whistle],
     puso: ['heart', e(10084) + e(65039)], puno: ['tree', e(127795)], pulo: ['island', e(127965)], kama: ['bed', SVG.bed], kubo: ['hut', e(127969)], nota: ['music note', e(127925)],
     gitara: ['guitar', e(127928)], palaka: ['frog', e(128056)], regalo: ['gift', e(127873)], raketa: ['racket', SVG.racket], kamote: ['sweet potato', e(127840)],
+    hangin: ['wind', e(128168)], payong: ['umbrella', e(9748)], langit: ['sky', e(9729) + e(65039)], singsing: ['ring', e(128141)], ilong: ['nose', e(128067)], bangka: ['boat', e(9973)],
+    damit: ['dress', e(128087)], sapatos: ['shoes', e(128095)],
     tuta: ['puppy', e(128054)], bola: ['ball', SVG.ball], sili: ['chili', e(127798)], labi: ['lips', e(128068)]
   };
   function it(x) {
@@ -455,14 +457,14 @@
       function card(solved) {
         var a = R.a, i, h = '<div class="rf-card">';
         if (R.kind === 'w2p') {
-          h += '<button class="rf-cword rf-tap" data-act="hear">' + esc(a.f) + ' <span class="rf-spk">&#128266;</span></button>';
+          h += '<button class="rf-cword rf-tap' + (a.f.length > 9 ? ' rf-small' : '') + '" data-act="hear">' + esc(a.f) + ' <span class="rf-spk">&#128266;</span></button>';
         } else if (R.kind === 'h2w') {
           h += '<button class="rf-bigear" id="rfHear" data-act="hear">&#128266;</button>';
           if (solved) { h += '<div class="rf-cword">' + a.p + ' ' + esc(a.f) + '</div>'; }
         } else {
           h += '<span class="rf-cpic">' + a.p + '</span><span class="rf-gl">' + esc(a.e) + '</span>';
           if (R.kind === 'fill') {
-            h += '<div class="rf-cword">';
+            h += '<div class="rf-cword' + (a.f.indexOf(' ') > 0 ? ' rf-small rf-sp' : '') + '">';
             for (i = 0; i < R.parts.length; i++) { h += (i === R.miss && !solved) ? '<span class="rf-blank">&nbsp;</span>' : '<span' + (i === R.miss ? ' class="rf-w"' : '') + '>' + esc(R.parts[i]) + '</span>'; }
             h += '</div>';
           }
@@ -478,7 +480,7 @@
           make();
           h += (o.deco || '') + '<div id="rfCard">' + card(false) + '</div><div class="rf-opts">';
           for (i = 0; i < opts.length; i++) {
-            h += '<button class="rf-opt rf-a' + (R.kind === 'w2p' ? ' rf-popt' : '') + '" id="rfO' + i + '" data-act="opt" data-i="' + i + '">' + (R.kind === 'w2p' ? opts[i].it.p : esc(opts[i].t)) + '</button>';
+            h += '<button class="rf-opt rf-a' + (R.kind === 'w2p' ? ' rf-popt' : '') + (opts[i].t.length > 9 && R.kind !== 'w2p' ? ' rf-small' : '') + '" id="rfO' + i + '" data-act="opt" data-i="' + i + '">' + (R.kind === 'w2p' ? opts[i].it.p : esc(opts[i].t)) + '</button>';
           }
           h += '</div>';
         } else { h += '<div class="rf-show">' + (o.endArt || bibo(120)) + '</div>'; }
@@ -739,7 +741,7 @@
         h = S.line(o.prompt) + '<div class="rf-sky rf-song">';
         if (!fin) { h += '<button class="btn hear rf-hear" id="rfHear" data-act="hear">&#127925; ' + esc(T(L.song)) + '</button>'; }
         h += '<div class="rf-flies">';
-        for (i = 0; i < keys.length; i++) { h += '<button class="rf-fly rf-lan rf-a' + (fin ? ' on' : '') + '" id="rfL' + i + '" data-act="lan" data-i="' + i + '">' + esc(keys[i]) + '</button>'; }
+        for (i = 0; i < keys.length; i++) { h += '<button class="rf-fly rf-lan rf-a' + (keys[i].length > 3 ? ' rf-long' : '') + (fin ? ' on' : '') + '" id="rfL' + i + '" data-act="lan" data-i="' + i + '">' + esc(keys[i]) + '</button>'; }
         h += '</div><div class="rf-songdots">';
         for (i = 0; i < o.seqs.length; i++) { h += '<span class="rf-note' + (i < r ? ' on' : '') + '">&#9834;</span>'; }
         h += '</div></div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
@@ -774,6 +776,78 @@
     });
   }
 
+  /* dress: read the order (pulang laso), pick that paint, then tap the thing to color. */
+  var COL = { pula: '#e0394a', asul: '#2f7fd6', dilaw: '#ffd21f', lila: '#9b59d0', berde: '#3fa66b' };
+  var COLN = { pula: 'red', asul: 'blue', dilaw: 'yellow', lila: 'purple', berde: 'green' };
+  var CL = {
+    laso: function (c) { return sv('<path d="M50 50 L14 28 L14 72 Z M50 50 L86 28 L86 72 Z" fill="' + c + '" stroke="#555" stroke-width="2"/><circle cx="50" cy="50" r="10" fill="' + c + '" stroke="#555" stroke-width="2"/>'); },
+    damit: function (c) { return sv('<path d="M36 12 L64 12 L62 40 L86 90 L14 90 L38 40 Z" fill="' + c + '" stroke="#555" stroke-width="2"/>'); },
+    sapatos: function (c) { return sv('<path d="M14 40 L40 40 L52 56 Q84 58 88 74 L88 80 L14 80 Z" fill="' + c + '" stroke="#555" stroke-width="2"/><rect x="14" y="78" width="74" height="8" fill="#555"/>'); },
+    payong: function (c) { return sv('<path d="M8 52 Q50 0 92 52 Z" fill="' + c + '" stroke="#555" stroke-width="2"/><path d="M50 52 L50 84 Q50 94 60 92" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/>'); }
+  };
+  function dot(c) { return sv('<circle cx="50" cy="50" r="40" fill="' + c + '" stroke="#555" stroke-width="2"/>'); }
+  function colored(c, i) { return (/[aeiou]$/.test(c) ? c + 'ng' : c + ' na') + ' ' + i; }
+  function cp(c, i) { return { f: colored(c, i), e: COLN[c] + ' ' + it(i).e, p: CL[i](COL[c]) }; }
+  var SKIN = ['#f3c9a0', '#d9a066', '#a8703f'];
+  function doll(look) {
+    var hero = I.state.hero || {}, skin = SKIN[hero.skin] || SKIN[1];
+    return '<svg class="art rf-doll" width="150" height="200" viewBox="0 0 120 160">' +
+      '<circle cx="60" cy="40" r="27" fill="#2b1b12"/><rect x="34" y="40" width="52" height="30" rx="10" fill="#2b1b12"/>' +
+      '<path d="M40 66 L22 100 M80 66 L98 100" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M50 120 L50 146 M70 120 L70 146" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M44 62 L76 62 L74 80 L94 126 L26 126 L46 80 Z" fill="' + look.damit + '" stroke="#555" stroke-width="1.5"/>' +
+      '<circle cx="60" cy="42" r="21" fill="' + skin + '"/>' +
+      '<circle cx="52" cy="42" r="2.6" fill="#222"/><circle cx="68" cy="42" r="2.6" fill="#222"/><path d="M53 50 Q60 56 67 50" stroke="#7a3b2e" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M60 18 L42 8 L42 28 Z M60 18 L78 8 L78 28 Z" fill="' + look.laso + '" stroke="#555" stroke-width="1.5"/><circle cx="60" cy="18" r="5" fill="' + look.laso + '" stroke="#555" stroke-width="1.5"/>' +
+      '<ellipse cx="45" cy="150" rx="13" ry="7" fill="' + look.sapatos + '" stroke="#555" stroke-width="1.5"/><ellipse cx="75" cy="150" rx="13" ry="7" fill="' + look.sapatos + '" stroke="#555" stroke-width="1.5"/></svg>';
+  }
+  var L2 = { paintFirst: { en: 'Pick a paint first.', fil: 'Pumili muna ng pintura.' } };
+  function dress(o) {
+    return scene(function (S, api) {
+      var r = 0, n = o.orders.length, sel = '', lock = false, PARTS = ['laso', 'damit', 'sapatos'];
+      var look = { laso: '#e3e6ea', damit: '#e3e6ea', sapatos: '#e3e6ea' };
+      function draw(note, good) {
+        var i, c, h, fin = r >= n, od = fin ? null : o.orders[r];
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-dress"><div class="rf-dside">' + doll(look) + '</div><div class="rf-dside rf-dwork">';
+        if (!fin) {
+          h += '<button class="rf-cword rf-tap rf-order" data-act="hear">' + esc(colored(od[0], od[1])) + ' <span class="rf-spk">&#128266;</span></button><div class="rf-pots">';
+          for (i = 0; i < o.colors.length; i++) {
+            c = o.colors[i];
+            h += '<button class="rf-pot rf-a' + (sel === c ? ' on' : '') + '" id="rfC' + c + '" data-act="pot" data-c="' + c + '" style="background:' + COL[c] + '"></button>';
+          }
+          h += '</div><div class="rf-items">';
+          for (i = 0; i < PARTS.length; i++) { h += '<button class="rf-item rf-a" id="rfI' + PARTS[i] + '" data-act="item" data-p="' + PARTS[i] + '">' + CL[PARTS[i]](look[PARTS[i]]) + '</button>'; }
+          h += '</div>';
+        } else { h += '<div class="rf-show">' + bibo(110) + '</div>'; }
+        h += '</div></div><p class="feedback' + (good || fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : (note || '')) + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        if (r >= n) { return $('rfNext'); }
+        if (lock) { return null; }
+        return sel === o.orders[r][0] ? $('rfI' + o.orders[r][1]) : $('rfC' + o.orders[r][0]);
+      };
+      api.on('hear', function () { if (r < n) { sayW(colored(o.orders[r][0], o.orders[r][1])); } });
+      api.on('pot', function (b) { if (lock) { return; } sel = b.getAttribute('data-c'); beep(440, 0.08); draw(); S.showHint(); });
+      api.on('item', function (b) {
+        var p = b.getAttribute('data-p'), od = o.orders[r], made;
+        if (lock || r >= n) { return; }
+        if (!sel) { draw(tx(L2.paintFirst)); return; }
+        made = cp(sel, p);
+        if (sel === od[0] && p === od[1]) {
+          look[p] = COL[sel]; lock = true; S.wrong = 0; sel = ''; beep(660, 0.12);
+          sayW(made.f); draw(means(made), true);
+          S.later(1700, function () { r++; lock = false; draw(); });
+        } else {
+          S.miss(); sayW(made.f); sel = '';
+          draw(means(made) + '? ' + tx(L.notYet)); S.showHint();
+        }
+      });
+      draw();
+    });
+  }
+
   /* page: a page of the Big Book. Tap each sleeping word to read it awake. */
   function page(o) {
     return scene(function (S, api) {
@@ -784,7 +858,7 @@
         h = S.line(o.prompt) + '<div class="rf-book' + (fin ? ' awake' : '') + '"><div class="rf-pgnum">' + esc(T({ en: 'Page', fil: 'Pahina' })) + ' ' + o.n + '</div>';
         for (i = 0; i < o.words.length; i++) {
           a = it(o.words[i]);
-          h += '<button class="rf-entry rf-a' + (seen[i] ? ' on' : '') + '" id="rfE' + i + '" data-act="entry" data-i="' + i + '">' +
+          h += '<button class="rf-entry rf-a' + (a.f.indexOf(' ') > 0 ? ' rf-wide' : '') + (seen[i] ? ' on' : '') + '" id="rfE' + i + '" data-act="entry" data-i="' + i + '">' +
             '<span class="rf-pic">' + (seen[i] ? a.p : '&nbsp;') + '</span><b>' + esc(a.f) + '</b>' + (seen[i] ? '<span class="rf-gl">' + esc(a.e) + '</span>' : '<span class="rf-gl">&nbsp;</span>') + '</button>';
         }
         h += '</div>' + (fin ? S.line(o.end, 'rf-reply') + S.next() : '');
@@ -1009,10 +1083,156 @@
     ]
   };
 
+  W.pula = ['red', dot(COL.pula)]; W.asul = ['blue', dot(COL.asul)]; W.dilaw = ['yellow', dot(COL.dilaw)]; W.lila = ['purple', dot(COL.lila)]; W.berde = ['green', dot(COL.berde)];
+  function ph(fw, en, p) { return { f: fw, e: en, p: p }; }
+  function many(x) { var p = it(x).p; return '<span class="rf-many">' + p + p + p + '</span>'; }
+  function one(x, en) { return ph('ang ' + x, 'the ' + (en || it(x).e), it(x).p); }
+  function mga(x, en) { return ph('mga ' + x, en, many(x)); }
+  function on(top, bottom) { return '<span class="rf-stack"><span>' + it(top).p + '</span><span>' + it(bottom).p + '</span></span>'; }
+  function pair(a, b) { return '<span class="rf-pair">' + a + b + '</span>'; }
+  var wind = e(128168);
+
+  var ch6 = {
+    id: 'fil-ng-mga',
+    title: { en: 'The Shy Wind', fil: 'Ang Mahiyaing Hangin' },
+    scenes: [
+      talk('bibo', A.bibo + A.dark, 'The shy voice came from the window. Look! Something is hiding in the curtain.', 'Galing sa bintana ang mahiyaing boses. Tingnan mo! May nagtatago sa kurtina.'),
+      talk('hangin', A.hangin, 'I am Hangin, the wind. I am sorry. I only wanted to hear the stories.', 'Ako si Hangin. Patawad. Gusto ko lang marinig ang mga kuwento.'),
+      talk('lola', A.lola + A.hangin, 'Hangin, your name has a special sound: ng. Two letters, but one sound.', 'Hangin, may espesyal na tunog ang pangalan mo: ng. Dalawang titik, pero isang tunog.'),
+      catchGame({ pool: ['ang', 'an', 'am', 'ong', 'on', 'ing'], targets: ['ang', 'ong', 'an', 'ing', 'on'],
+        prompt: { en: 'These syllables end with a letter. Listen to the ending. Catch it!', fil: 'May katinig sa dulo ang mga pantig na ito. Pakinggan ang dulo. Hulihin!' } }),
+      build({ w: 'hangin', ghost: true, extra: ['nin', 'he', 'ngan'],
+        prompt: { en: 'Build the name of the wind: [hangin].', fil: 'Buuin ang pangalan ng hangin: [hangin].' } }),
+      quest({ k: 'fill', prompt: { en: 'Hangin blew the endings off. Look closely! Put each one back.', fil: 'Tinangay ni Hangin ang mga dulo. Tingnan nang mabuti! Ibalik ang bawat isa.' },
+        end: { en: 'You can read words with ng!', fil: 'Kaya mo nang basahin ang mga salitang may ng!' },
+        rounds: [{ a: 'payong', o: ['yon', 'yo'] }, { a: 'singsing', o: ['sin', 'si'] }, { a: 'langit', o: ['nit', 'ngat'] }, { a: 'bangka', o: ['ko', 'ga'] }, { a: 'ilong', o: ['lon', 'lo'] }] }),
+      talk('hangin', A.hangin, 'I also took two tiny words that are in every story: [ang] and [mga].', 'Nakuha ko rin ang dalawang maliit na salitang nasa bawat kuwento: [ang] at [mga].'),
+      talk('lola', A.lola, 'Use [ang] for one. Use [mga] for many. We say [mga] like this: ma-nga.', 'Ang [ang] ay para sa isa. Ang [mga] ay para sa marami. Ganito bigkasin ang [mga]: ma-nga.'),
+      quest({ k: 'p2w', prompt: { en: 'One or many? Look at the picture. Tap the words for it.', fil: 'Isa o marami? Tingnan ang larawan. Pindutin ang tamang mga salita.' },
+        end: { en: 'ang for one, mga for many!', fil: 'ang para sa isa, mga para sa marami!' },
+        rounds: [
+          { a: mga('pusa', 'cats'), o: [one('pusa'), mga('puso', 'hearts')] },
+          { a: one('lobo'), o: [mga('lobo', 'balloons'), one('laso')] },
+          { a: mga('payong', 'umbrellas'), o: [one('payong'), mga('puno', 'trees')] },
+          { a: one('singsing'), o: [mga('singsing', 'rings'), one('susi')] }] }),
+      build({ w: ph('mga bata', 'children', many('bata')), extra: ['ang', 'bato', 'ma'],
+        prompt: { en: 'Listen. Now build with whole words!', fil: 'Makinig. Buuin gamit ang buong mga salita!' } }),
+      quest({ k: 'w2p', prompt: { en: 'Hangin is giving things back. Read the words. Tap what he should bring.', fil: 'Ibinabalik na ni Hangin ang mga gamit. Basahin. Pindutin ang dapat niyang dalhin.' },
+        end: { en: 'Hangin brought everything back.', fil: 'Naibalik ni Hangin ang lahat.' }, endArt: A.hangin,
+        rounds: [
+          { a: mga('puno', 'trees'), o: [one('puno'), mga('puso', 'hearts')] },
+          { a: one('bangka'), o: [mga('bangka', 'boats'), one('bata')] },
+          { a: mga('susi', 'keys'), o: [one('susi'), mga('sili', 'chilies')] }] }),
+      page({ n: 6, words: ['hangin', 'payong', 'singsing', 'langit', one('pusa'), mga('pusa', 'the cats')],
+        prompt: { en: 'Hangin gives back Page 6! Tap each one to read it awake.', fil: 'Ibinalik ni Hangin ang Pahina 6! Pindutin ang bawat isa para magising.' },
+        end: { en: 'Page 6 is awake. Hangin smiles a little.', fil: 'Gising na ang Pahina 6. Napangiti nang kaunti si Hangin.' } }),
+      imagine(A.lola + A.hangin, { en: 'Hangin said sorry. Imagine you are Lola. What would you say to him?', fil: 'Humingi ng tawad si Hangin. Isipin mong ikaw si Lola. Ano ang sasabihin mo sa kanya?' }, [
+        f('"I forgive you."', '"Pinapatawad na kita."', 128524, 'Forgiving can make both hearts lighter.', 'Gumagaan ang loob ng dalawa kapag nagpatawad.'),
+        f('"Thank you for telling the truth."', '"Salamat sa pagsasabi ng totoo."', 128591, 'Yes. Telling the truth took courage.', 'Oo. Kailangan ng tapang para sabihin ang totoo.'),
+        f('"Next time, just ask."', '"Sa susunod, magtanong ka lang."', 128161, 'Good idea. Asking is better than taking.', 'Magandang ideya. Mas mabuti ang magtanong kaysa kumuha.'),
+        f('"Come and listen with us."', '"Halika, makinig ka sa amin."', 128522, 'How kind! Now Hangin does not need to hide.', 'Ang bait! Hindi na kailangang magtago ni Hangin.')])
+    ]
+  };
+
+  var gray = { laso: '#e3e6ea', damit: '#e3e6ea', sapatos: '#e3e6ea' };
+  var ch7 = {
+    id: 'fil-parirala',
+    title: { en: 'Dressing Up for Story Night', fil: 'Bihis para sa Gabi ng Kuwento' },
+    scenes: [
+      talk('lola', A.lola + em(127769), 'Tonight is Story Night! Everyone on the island will come. You need something special to wear.', 'Ngayong gabi ang Gabi ng Kuwento! Darating ang lahat sa isla. Kailangan mo ng espesyal na damit.'),
+      match({ words: ['pula', 'asul', 'dilaw', 'lila'],
+        prompt: { en: 'First, the paints. Tap a color word, then its color.', fil: 'Una, ang mga pintura. Pindutin ang salita ng kulay, tapos ang kulay nito.' } }),
+      match({ words: ['damit', 'sapatos', 'laso', 'payong'],
+        prompt: { en: 'Now the clothes. Tap a word, then its picture.', fil: 'Ngayon, ang mga damit. Pindutin ang salita, tapos ang larawan nito.' } }),
+      talk('lola', A.lola + '<span class="emoji">' + CL.laso(COL.pula) + '</span>', 'In Filipino, the color comes first, with a little link: [pulang laso], [asul na damit].', 'Sa Filipino, nauuna ang kulay at may pang-ugnay: [pulang laso], [asul na damit].'),
+      build({ w: cp('pula', 'laso'), extra: ['pula', 'lata', 'lasong'],
+        prompt: { en: 'Listen. Build the two words for a red ribbon.', fil: 'Makinig. Buuin ang dalawang salita para sa pulang laso.' } }),
+      dress({ colors: ['pula', 'asul', 'dilaw'], orders: [['pula', 'laso'], ['asul', 'damit'], ['dilaw', 'sapatos']],
+        prompt: { en: 'Read the order. Tap the paint, then tap what to color.', fil: 'Basahin ang utos. Pindutin ang pintura, tapos ang kukulayan.' },
+        end: { en: 'You look wonderful!', fil: 'Ang ganda mo!' } }),
+      talk('pusa', catArt + '<span class="emoji">' + SVG.duck + '</span>', 'Meow! Kwak! We want to dress up too. And we know a new color: [berde]!', 'Miyaw! Kwak! Gusto rin naming magbihis. At may alam kaming bagong kulay: [berde]!'),
+      quest({ k: 'w2p', prompt: { en: 'Read the words. Tap what Pusa and Bibe are asking for.', fil: 'Basahin. Pindutin ang hinihingi nina Pusa at Bibe.' },
+        end: { en: 'Pusa and Bibe are ready.', fil: 'Handa na sina Pusa at Bibe.' },
+        rounds: [
+          { a: cp('lila', 'payong'), o: [cp('lila', 'laso'), cp('dilaw', 'payong')] },
+          { a: cp('berde', 'laso'), o: [cp('berde', 'damit'), cp('pula', 'laso')] },
+          { a: cp('asul', 'sapatos'), o: [cp('asul', 'payong'), cp('dilaw', 'sapatos')] },
+          { a: cp('dilaw', 'damit'), o: [cp('lila', 'damit'), cp('dilaw', 'laso')] }] }),
+      dress({ colors: ['pula', 'asul', 'dilaw', 'lila', 'berde'], orders: [['berde', 'damit'], ['lila', 'laso'], ['pula', 'sapatos']],
+        prompt: { en: 'One more outfit, with five paints! Read, paint, color.', fil: 'Isa pang bihis, limang pintura na! Basahin, pintura, kulayan.' },
+        end: { en: 'A brand-new look!', fil: 'Bagong-bagong itsura!' } }),
+      talk('lola', A.lola, 'One more tiny word: [ng]. It tells whose. [laso ng pusa] is the ribbon of the cat.', 'Isa pang maliit na salita: [ng]. Sinasabi nito kung kanino. Ang [laso ng pusa] ay laso na pag-aari ng pusa.'),
+      quest({ k: 'w2p', prompt: { en: 'Whose is it? Read the words. Tap the right picture.', fil: 'Kanino ito? Basahin. Pindutin ang tamang larawan.' },
+        end: { en: 'Everyone has their own things.', fil: 'May sariling gamit na ang bawat isa.' },
+        rounds: [
+          { a: ph('laso ng pusa', 'ribbon of the cat', pair(it('laso').p, it('pusa').p)), o: [ph('laso ng aso', 'ribbon of the dog', pair(it('laso').p, it('aso').p)), ph('bola ng pusa', 'ball of the cat', pair(it('bola').p, it('pusa').p))] },
+          { a: ph('bola ng aso', 'ball of the dog', pair(it('bola').p, it('aso').p)), o: [ph('bola ng bata', 'ball of the child', pair(it('bola').p, it('bata').p)), ph('buto ng aso', 'bone of the dog', pair(it('buto').p, it('aso').p))] },
+          { a: ph('payong ng lola', 'umbrella of grandmother', pair(it('payong').p, it('lola').p)), o: [ph('payong ng bata', 'umbrella of the child', pair(it('payong').p, it('bata').p)), ph('susi ng lola', 'key of grandmother', pair(it('susi').p, it('lola').p))] }] }),
+      page({ n: 7, words: [cp('pula', 'laso'), cp('asul', 'damit'), cp('dilaw', 'sapatos'), cp('lila', 'payong'), ph('bola ng aso', 'ball of the dog', pair(it('bola').p, it('aso').p))],
+        prompt: { en: 'Page 7 is back! Tap each one to read it awake.', fil: 'Bumalik na ang Pahina 7! Pindutin ang bawat isa para magising.' },
+        end: { en: 'Page 7 is awake. Only one page is left!', fil: 'Gising na ang Pahina 7. Isang pahina na lang!' } }),
+      imagine(A.hangin, { en: 'Everyone is dressed up. But Hangin has no body to dress. Imagine you are Hangin. How do you feel?', fil: 'Nakabihis na ang lahat. Pero walang katawang mabibihisan si Hangin. Isipin mong ikaw si Hangin. Ano ang nararamdaman mo?' }, [
+        f('Left out', 'Naiiwan', 128532, 'Left out. Let us tie a purple ribbon for Hangin to carry!', 'Naiiwan. Talian natin si Hangin ng lilang laso na madadala niya!'),
+        f('Free and light', 'Malaya at magaan', 128522, 'Free and light! Still, a ribbon to carry would be fun.', 'Malaya at magaan! Pero masaya pa ring may dalang laso.'),
+        f('Hopeful', 'Umaasa', 128578, 'Hopeful. And yes, the friends have an idea: a ribbon!', 'Umaasa. At oo, may naisip ang magkakaibigan: isang laso!'),
+        f('A bit jealous', 'Medyo naiinggit', 128533, 'A bit jealous. That is honest. Friends can fix it together.', 'Medyo naiinggit. Tapat iyan. Maaayos iyan ng magkakaibigan.')])
+    ]
+  };
+
+  var hanginRibbon = pair(wind, CL.laso(COL.lila));
+  var ch8 = {
+    id: 'fil-pangungusap',
+    title: { en: 'Story Night', fil: 'Ang Gabi ng Kuwento' },
+    scenes: [
+      talk('lola', A.lola + A.book, 'It is Story Night! The last page has whole sentences. A sentence tells a whole idea.', 'Gabi ng Kuwento na! May buong pangungusap sa huling pahina. Buong diwa ang sinasabi ng pangungusap.'),
+      talk('lola', A.lola, 'The word [nasa] tells where. [Nasa mesa ang pusa.] The cat is on the table.', 'Sinasabi ng [nasa] kung nasaan. [Nasa mesa ang pusa.] Ang pusa ay nasa ibabaw ng mesa.'),
+      quest({ k: 'w2p', prompt: { en: 'Read the sentence. Tap the picture that shows it.', fil: 'Basahin ang pangungusap. Pindutin ang larawang nagpapakita nito.' },
+        end: { en: 'You read whole sentences!', fil: 'Nabasa mo ang buong mga pangungusap!' },
+        rounds: [
+          { a: ph('Nasa mesa ang pusa.', 'The cat is on the table.', on('pusa', 'mesa')), o: [ph('Nasa kama ang pusa.', 'The cat is on the bed.', on('pusa', 'kama')), ph('Nasa mesa ang aso.', 'The dog is on the table.', on('aso', 'mesa'))] },
+          { a: ph('Nasa kama ang aso.', 'The dog is on the bed.', on('aso', 'kama')), o: [ph('Nasa kama ang pusa.', 'The cat is on the bed.', on('pusa', 'kama')), ph('Nasa bato ang aso.', 'The dog is on the stone.', on('aso', 'bato'))] },
+          { a: ph('Nasa puno ang ibon.', 'The bird is in the tree.', on('ibon', 'puno')), o: [ph('Nasa pulo ang ibon.', 'The bird is on the island.', on('ibon', 'pulo')), ph('Nasa puno ang pusa.', 'The cat is in the tree.', on('pusa', 'puno'))] }] }),
+      build({ w: ph('May laso si Hangin', 'Hangin has a ribbon.', hanginRibbon), extra: ['Mga', 'lata', 'sa'],
+        prompt: { en: 'Listen to the sentence. Tap the words in order.', fil: 'Pakinggan ang pangungusap. Pindutin ang mga salita nang sunod-sunod.' } }),
+      quest({ k: 'w2p', prompt: { en: '[Malaki] is big. [Maliit] is small. Read, then tap the picture.', fil: 'Basahin ang pangungusap tungkol sa [malaki] at [maliit]. Pindutin ang larawan.' },
+        end: { en: 'Big and small, you read them all.', fil: 'Malaki man o maliit, nabasa mo lahat.' },
+        rounds: [
+          { a: ph('Malaki ang puno.', 'The tree is big.', '<span class="rf-xl">' + it('puno').p + '</span>'), o: [ph('Maliit ang puno.', 'The tree is small.', '<span class="rf-xs">' + it('puno').p + '</span>'), ph('Malaki ang puso.', 'The heart is big.', '<span class="rf-xl">' + it('puso').p + '</span>')] },
+          { a: ph('Maliit ang bibe.', 'The duck is small.', '<span class="rf-xs">' + it('bibe').p + '</span>'), o: [ph('Malaki ang bibe.', 'The duck is big.', '<span class="rf-xl">' + it('bibe').p + '</span>'), ph('Maliit ang bola.', 'The ball is small.', '<span class="rf-xs">' + it('bola').p + '</span>')] },
+          { a: ph('Malaki ang bola.', 'The ball is big.', '<span class="rf-xl">' + it('bola').p + '</span>'), o: [ph('Maliit ang bola.', 'The ball is small.', '<span class="rf-xs">' + it('bola').p + '</span>'), ph('Malaki ang bato.', 'The stone is big.', '<span class="rf-xl">' + it('bato').p + '</span>')] }] }),
+      talk('hangin', A.hangin, 'May I read one too? Oh... the words are mixed up. Will you help me?', 'Puwede rin ba akong bumasa? Naku... magulo ang mga salita. Tutulungan mo ba ako?'),
+      build({ w: ph('Tulog ang pusa', 'The cat is asleep.', pair(it('pusa').p, e(128164))), extra: ['Tuta', 'puso', 'ng'],
+        prompt: { en: 'Help Hangin. Listen, then put the words in order.', fil: 'Tulungan si Hangin. Makinig, tapos ayusin ang mga salita.' } }),
+      quest({ k: 'fill', prompt: { en: 'One word blew away from each sentence. Look at the picture. Put it back.', fil: 'May isang salitang natangay sa bawat pangungusap. Tingnan ang larawan. Ibalik ito.' },
+        end: { en: 'Hangin read every sentence with you!', fil: 'Nabasa ni Hangin ang bawat pangungusap kasama mo!' }, endArt: A.hangin,
+        rounds: [
+          { a: ph('Masaya ang bata', 'The child is happy.', pair(it('bata').p, e(128516))), parts: ['Masaya', 'ang', 'bata'], miss: 2, o: ['bato', 'buto'] },
+          { a: ph('Nasa puno ang pusa', 'The cat is in the tree.', on('pusa', 'puno')), parts: ['Nasa', 'puno', 'ang', 'pusa'], miss: 3, o: ['puso', 'pulo'] },
+          { a: ph('May susi si Lola', 'Lola has a key.', pair(it('lola').p, it('susi').p)), parts: ['May', 'susi', 'si', 'Lola'], miss: 1, o: ['sili', 'laso'] }] }),
+      page({ n: 8, words: [
+          ph('May aklat si Lola.', 'Lola has a book.', pair(it('lola').p, e(128214))),
+          ph('Malungkot si Hangin.', 'Hangin is sad.', pair(wind, e(128546))),
+          ph('May kaibigan na si Hangin.', 'Now Hangin has friends.', pair(wind, e(128155))),
+          ph('Masaya ang isla!', 'The island is happy!', pair(e(127965), e(127775)))],
+        prompt: { en: 'The last page! This is the story of our island. Tap each sentence to read it awake.', fil: 'Ang huling pahina! Ito ang kuwento ng ating isla. Pindutin ang bawat pangungusap para magising.' },
+        end: { en: 'The Big Book is whole again!', fil: 'Buo na ulit ang Malaking Aklat!' } }),
+      imagine(A.hangin, { en: 'Imagine Hangin had asked "May I listen?" on the very first day. What would have happened?', fil: 'Isipin mong nagtanong si Hangin ng "Puwede bang makinig?" noong unang araw pa lang. Ano kaya ang nangyari?' }, [
+        f('Lola would say yes', 'Papayag si Lola', 128117, 'Yes! Lola loves to share her stories.', 'Oo! Gustong-gusto ni Lola na ibahagi ang mga kuwento niya.'),
+        f('The book would be safe', 'Ligtas sana ang aklat', 128214, 'True. No words would have blown away.', 'Totoo. Walang salitang natangay sana.'),
+        f('They would be friends sooner', 'Mas maaga silang naging magkaibigan', 128155, 'Friends sooner! Asking opens doors.', 'Mas maagang magkaibigan! Nagbubukas ng pinto ang pagtatanong.'),
+        f('Maybe he was too shy to ask', 'Baka sobrang nahihiya siyang magtanong', 128563, 'Maybe so. Shy friends need a kind welcome.', 'Baka nga. Kailangan ng mahiyain ang mabait na pagtanggap.')]),
+      simon({ keys: ['ang', 'isla', 'ay', 'masaya'], seqs: [['ang', 'isla'], ['ay', 'masaya'], ['ang', 'isla', 'ay', 'masaya']],
+        prompt: { en: 'Sing the island song with everyone! Watch, listen, then tap the words.', fil: 'Awitin ang awit ng isla kasama ang lahat! Manood, makinig, tapos pindutin ang mga salita.' },
+        end: { en: 'Ang isla ay masaya! The island is happy!', fil: 'Ang isla ay masaya!' } }),
+      talk('lola', A.lola + A.book, 'The Big Book is full, and the Filipino Shelf is bright again. Thank you, {name}!', 'Puno na ang Malaking Aklat, at maliwanag na ulit ang Estante ng Filipino. Salamat, {name}!'),
+      talk('bibo', A.bibo + A.hangin, 'You can read Filipino now! Come back and read with us any time. Goodbye!', 'Marunong ka nang bumasa ng Filipino! Balik ka at magbasa tayo ulit. Paalam!')
+    ]
+  };
+
   I.addTrack('reading', {
     id: 'fil',
     name: { en: 'Filipino Shelf', fil: 'Estante ng Filipino' },
-    chapters: [ch1, ch2, ch3, ch4, ch5]
+    chapters: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8]
   });
   // kept for later chapters and for testing the voice spelling
   I.rfKit = { syl: syl, resp: resp };
