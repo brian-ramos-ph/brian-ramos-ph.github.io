@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Device check</title>
+<style>
+body { font-family: Helvetica, Arial, sans-serif; font-size: 20px; margin: 20px; color: #222; }
+td { padding: 6px 12px; border-bottom: 1px solid #ccc; vertical-align: top; }
+button { font-size: 20px; padding: 12px 18px; margin: 6px 6px 6px 0; }
+.small { font-size: 14px; color: #555; word-break: break-all; }
+</style>
+</head>
+<body>
+<h2>Device check</h2>
+<p>Open this page on the tablet, then take a screenshot or a photo of it.</p>
+<table id="out"></table>
+<p><button id="en">Test English voice</button> <button id="fil">Test Filipino voice</button></p>
+<p id="said" class="small"></p>
+<script>
+(function () {
+  var rows = [], ua = navigator.userAgent, m;
+  function add(k, v) { rows.push('<tr><td><b>' + k + '</b></td><td>' + v + '</td></tr>'); }
+  m = ua.match(/OS (\d+)[_.](\d+)/);
+  add('iOS version', m ? (m[1] + '.' + m[2]) : 'not an iPhone or iPad, or unknown');
+  m = ua.match(/Version\/([\d.]+)/);
+  add('Safari version', m ? m[1] : 'unknown');
+  add('Screen', screen.width + ' x ' + screen.height);
+  var store = 'no';
+  try { localStorage.setItem('isla-check', '1'); localStorage.removeItem('isla-check'); store = 'yes'; } catch (e) { store = 'NO - progress cannot be saved'; }
+  add('Can save progress', store);
+  add('Has a voice', (window.speechSynthesis && window.SpeechSynthesisUtterance) ? 'yes' : 'NO');
+  add('Can play sound files', window.Audio ? 'yes' : 'NO');
+  function voices() {
+    var list = [], en = 0, fil = [], i;
+    try { list = window.speechSynthesis.getVoices() || []; } catch (e) {}
+    for (i = 0; i < list.length; i++) {
+      if (/^en/i.test(list[i].lang)) { en++; }
+      if (/^(fil|tl)/i.test(list[i].lang)) { fil.push(list[i].name); }
+    }
+    return 'total ' + list.length + ', English ' + en + ', Filipino ' + (fil.length ? fil.join(', ') : 'none');
+  }
+  add('Voices', '<span id="voices">' + voices() + '</span>');
+  add('Details', '<span class="small">' + ua + '</span>');
+  document.getElementById('out').innerHTML = rows.join('');
+  setTimeout(function () { document.getElementById('voices').innerHTML = voices(); }, 1500);
+  function say(text, lang) {
+    try {
+      var u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = 0.85;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      document.getElementById('said').innerHTML = 'Asked the device to say: ' + text;
+    } catch (e) { document.getElementById('said').innerHTML = 'The voice did not work: ' + e; }
+  }
+  document.getElementById('en').onclick = function () { say('The ship is thin. Chop the chip.', 'en-US'); };
+  document.getElementById('fil').onclick = function () { say('Ang bata ay may bato.', 'fil-PH'); };
+}());
+</script>
+</body>
+</html>
