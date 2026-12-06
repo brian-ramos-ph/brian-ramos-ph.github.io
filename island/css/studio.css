@@ -1,0 +1,46 @@
+/* Isla Liwanag - The Studio. Old iPad Safari: no variables, no grid, no gap. */
+.sline { display: block; width: 100%; border: 0; background: none; padding: 4px 2px; margin: 0 0 8px; font-size: 27px; font-weight: normal; line-height: 1.3; color: #24323d; text-align: center; }
+.sline:active { color: #14507f; }
+.sspk { font-size: 17px; opacity: 0.55; white-space: nowrap; }
+.feedback .sline { font-size: 22px; font-weight: bold; color: #24804a; margin: 0; }
+.sbub { padding-bottom: 6px; }
+.stage.sbig { min-height: 0; padding: 10px 0 0; }
+.stage.sbig .emoji { font-size: 96px; }
+.gray { -webkit-filter: grayscale(1); filter: grayscale(1); opacity: 0.7; }
+.btn.sopt { font-size: 25px; min-width: 200px; min-height: 64px; padding: 14px 18px; }
+.btn.sbtn { font-size: 20px; min-height: 60px; padding: 12px 18px; vertical-align: middle; }
+.btn.sbtn.on { background: #ffe08a; }
+.sdot { width: 62px; height: 62px; border-radius: 50%; border: 5px solid #fff; margin: 4px 5px; padding: 0; vertical-align: middle; -webkit-box-shadow: 0 2px 0 rgba(0,0,0,0.25); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+.sdot.on { border-color: #24323d; -webkit-transform: scale(1.12); transform: scale(1.12); }
+.pad { display: block; width: 100%; max-width: 640px; margin: 4px auto; background: #fff; border: 5px solid #c8a36a; border-radius: 12px; touch-action: none; -webkit-touch-callout: none; }
+.spic { display: inline-block; vertical-align: middle; }
+.spic path, .spic circle, .spic rect, .spic polygon, .spic ellipse { cursor: pointer; }
+.sbig-t { font-size: 44px; font-weight: bold; }
+
+/* paint jars and the mixing pot */
+.jar { position: relative; width: 104px; height: 120px; margin: 8px 12px; padding: 0; border: 6px solid #fff; border-radius: 14px 14px 34px 34px; overflow: hidden; vertical-align: middle; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.2); box-shadow: 0 4px 0 rgba(0,0,0,0.2); }
+.jar.on { border-color: #24323d; }
+.dust { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #b9b9b4; }
+.pot { display: inline-block; width: 140px; height: 140px; margin: 0 18px; border: 9px solid #6b7780; border-radius: 50%; background: #eef2f4; vertical-align: middle; }
+
+/* xylophone */
+.xylo { display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; -webkit-align-items: flex-end; align-items: flex-end; height: 200px; margin: 6px auto; }
+.xbar { width: 11%; max-width: 78px; margin: 0 4px; padding: 0 0 8px; border: 0; border-radius: 10px; color: #fff; font-size: 19px; font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,0.5); -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.25); box-shadow: 0 4px 0 rgba(0,0,0,0.25); }
+.xbar.off { background: #bdbdbd !important; }
+.xbar.lit { -webkit-transform: translateY(-10px) scale(1.06); transform: translateY(-10px) scale(1.06); -webkit-box-shadow: 0 0 0 5px #fff3a8; box-shadow: 0 0 0 5px #fff3a8; }
+
+/* drum */
+.drum { position: relative; display: inline-block; width: 230px; height: 230px; vertical-align: middle; }
+.dedge { position: absolute; left: 0; top: 0; width: 230px; height: 230px; border-radius: 50%; border: 12px solid #a0522d; background: #f3e2c2; padding: 0; -webkit-box-shadow: 0 6px 0 rgba(0,0,0,0.25); box-shadow: 0 6px 0 rgba(0,0,0,0.25); }
+.dmid { position: absolute; left: 62px; top: 62px; width: 106px; height: 106px; border-radius: 50%; border: 4px dashed #c9a36c; background: #fff6e2; padding: 0; }
+.dedge.lit { background: #ffe9a8; }
+.dmid.lit { background: #ffc94d; -webkit-transform: scale(1.12); transform: scale(1.12); }
+
+@media (max-width: 600px) {
+  .sline { font-size: 21px; }
+  .btn.sopt { font-size: 20px; min-width: 130px; }
+  .sdot { width: 50px; height: 50px; margin: 3px; }
+  .jar { width: 78px; height: 92px; margin: 6px; }
+  .pot { width: 100px; height: 100px; margin: 0 8px; }
+  .drum { -webkit-transform: scale(0.8); transform: scale(0.8); }
+}
