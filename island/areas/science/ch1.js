@@ -81,7 +81,7 @@
       ]),
 
       S.story('Ulap', A.ulap(0, false), 'Yawn... I am Ulap, the little cloud. I am too sleepy to make rain.', 'Haay... Ako si Ulap, ang munting ulap. Antok na antok ako para magpaulan.'),
-      S.story('Tala', null, 'Fill your notebook, {name}! Each chapter gives the sky one color of the rainbow.', 'Punuin mo ang kuwaderno, {name}! Bawat kabanata ay nagbibigay sa langit ng isang kulay ng bahaghari.')
+      S.story('Tala', null, 'Fill your notebook, {name}! Your discoveries will give the sky the colors of the rainbow.', 'Punuin mo ang kuwaderno, {name}! Ibabalik ng mga natuklasan mo ang mga kulay ng bahaghari sa langit.')
     ]
   });
 }());

@@ -405,7 +405,7 @@
       for (k in (d.n || {})) { if (d.n.hasOwnProperty(k)) { total++; } }
       el.innerHTML = '<div class="sci-book"><h2 class="sci-bt">&#128211; ' + E(T(W.book)) + '</h2>' + h +
         '<p class="sci-q">' + E(T(W.pages)) + ': <b>' + total + '</b></p></div>' +
-        '<div class="sci-bow">' + S.rainbow(Math.min(idx + 1, 7), 210) + '</div>' +
+        '<div class="sci-bow">' + S.rainbow(Math.min(idx + 1, 7), 170) + '</div>' +
         (idx < 7 ? line(T(W.color) + ': ' + T(RNAME[idx]), 'sci-good') : line(idx === 7 ? W.rain : W.full, 'sci-good')) +
         '<div class="row"><button class="btn big go" data-act="next">' + E(T(I.L.next)) + ' &#9654;</button></div>';
       if (idx < 7) { $('custom').querySelector('.sci-good').style.color = RAIN[idx]; }
