@@ -113,6 +113,58 @@
     S('nena', K.pic.duo('&#128105;', '&#128176;'), 'The shelves are full! But my coin box is all mixed up. How will customers pay?', 'Puno na ang mga istante! Pero halo-halo ang kahon ko ng barya. Paano magbabayad ang mga mamimili?')
   ]);
 
+  /* ===== 3. Coins on the Counter: Philippine money, paying, giving change ===== */
+  var pay = x('Pay', 'Bayaran'), giveChange = x('Give the change', 'Ibigay ang sukli'), M = K.money;
+  chapter('coins', 'Coins on the Counter', 'Barya sa Mesa', [
+    S('nena', K.pic.duo('&#128105;', '&#128176;'), 'Customers are coming! But look at my coin box. The coins are all mixed up.', 'Dumarating na ang mga mamimili! Pero tingnan mo ang kahon ko ng barya. Halo-halo ang mga barya.'),
+    K.sort({ who: 'nena',
+      text: x('Tap the cup where each coin belongs.', 'Pindutin ang lalagyan kung saan dapat ilagay ang bawat barya.'),
+      bins: [{ id: '1', label: '₱1' }, { id: '5', label: '₱5' }, { id: '10', label: '₱10' }],
+      items: [{ art: M(1), bin: '1' }, { art: M(5), bin: '5' }, { art: M(10), bin: '10' }, { art: M(1), bin: '1' }, { art: M(10), bin: '10' },
+        { art: M(5), bin: '5' }, { art: M(1), bin: '1' }, { art: M(5), bin: '5' }, { art: M(10), bin: '10' }],
+      win: x('Ones, fives and tens. Now we are ready!', 'Mga piso, lima at sampu. Handa na tayo!') }),
+    K.make({ who: 'sela', tags: [{ art: 'candy', p: 7 }], target: 7, pieces: [1, 5], showSum: true, go: pay,
+      text: x('My eyes are weak, child. The candy is ₱7. Please put ₱7 on the counter for me.', 'Malabo na ang mata ko, apo. ₱7 ang kendi. Pakilagay ng ₱7 sa mesa para sa akin.'),
+      win: x('₱5 and ₱1 and ₱1 make ₱7. Thank you!', 'Ang ₱5 at ₱1 at ₱1 ay ₱7. Salamat!') }),
+    K.make({ who: 'kiko', tags: [{ art: 'bread', p: 13 }], target: 13, pieces: [1, 5, 10], showSum: true, go: pay,
+      text: x('One loaf of bread, please! It costs ₱13. Help me count my coins.', 'Isang tinapay po! ₱13 ito. Tulungan mo akong bilangin ang barya ko.'),
+      win: x('₱13 exactly. Thanks!', 'Eksaktong ₱13. Salamat!') }),
+    K.look({ who: 'nena', art: M(10) + ' ' + M(5) + ' ' + M(1) + ' ' + M(1) + ' ' + M(1),
+      text: x('Maya paid with these coins. Let us count them.', 'Ito ang mga baryang ibinayad ni Maya. Bilangin natin.'),
+      ask: { text: x('How many pesos is that?', 'Ilang piso iyan?'), answer: 18, hint: x('Start with the biggest coin: 10, 15, 16...', 'Magsimula sa pinakamalaking barya: 10, 15, 16...') },
+      win: x('10, 15, 16, 17, 18. It is ₱18!', '10, 15, 16, 17, 18. ₱18 nga!') }),
+    K.make({ who: 'maya', tags: [{ art: 'juice', p: 28 }], target: 28, pieces: [1, 5, 10, 20], go: pay,
+      text: x('I am thirsty after badminton! The juice is ₱28. Which money should I give?', 'Nauhaw ako sa badminton! ₱28 ang juice. Aling pera ang ibibigay ko?'),
+      win: x('₱28. No change needed!', '₱28. Walang sukli!') }),
+    S('nena', null, 'Sometimes a customer pays too much. We give back the extra money. That is the change.', 'Minsan, sobra ang ibinayad ng mamimili. Ibinabalik natin ang sobra. Iyon ang sukli.'),
+    K.make({ who: 'nena', tags: [{ art: 'lolli', p: 8 }], price: 8, paid: 10, pieces: [1, 5], go: giveChange,
+      text: x('Kiko buys a lollipop for ₱8. He pays ₱10. Put his change on the counter.', 'Bumili si Kiko ng lollipop na ₱8. ₱10 ang ibinayad niya. Ilagay ang sukli niya sa mesa.'),
+      hint: x('Count up from 8 to 10.', 'Magbilang mula 8 hanggang 10.'),
+      win: x('₱10 − ₱8 = ₱2. Two pesos change.', '₱10 − ₱8 = ₱2. Dalawang piso ang sukli.') }),
+    K.make({ who: 'nena', tags: [{ art: 'choco', p: 14 }], price: 14, paid: 20, pieces: [1, 5, 10], go: giveChange,
+      text: x('Lola Sela buys chocolate for ₱14. She pays ₱20. Give her the change.', 'Bumili si Lola Sela ng tsokolate na ₱14. ₱20 ang ibinayad niya. Ibigay ang sukli.'),
+      hint: x('Count up from 14 to 20.', 'Magbilang mula 14 hanggang 20.'),
+      win: x('₱20 − ₱14 = ₱6. Six pesos change.', '₱20 − ₱14 = ₱6. Anim na piso ang sukli.') }),
+    K.make({ who: 'sela', tags: [{ art: 'bread', p: 12 }, { art: 'banana', p: 7 }], target: 19, pieces: [1, 5, 10], go: pay,
+      text: x('I will take bread and a banana. How much is that in all? Put the money on the counter.', 'Kukuha ako ng tinapay at saging. Magkano lahat? Ilagay ang pera sa mesa.'),
+      hint: x('Add the two prices: 12 and 7.', 'Pagsamahin ang dalawang presyo: 12 at 7.'),
+      win: x('₱12 + ₱7 = ₱19.', '₱12 + ₱7 = ₱19.') }),
+    K.make({ who: 'ben', tags: [{ art: 'rice', p: 65 }], target: 65, pieces: [1, 5, 10, 20, 50], go: pay,
+      text: x('I need rice for my lunch stop. It costs ₱65. Help me find the right money.', 'Kailangan ko ng bigas para sa tanghalian. ₱65 ito. Tulungan mo akong hanapin ang tamang pera.'),
+      win: x('₱50 and ₱10 and ₱5 make ₱65.', 'Ang ₱50 at ₱10 at ₱5 ay ₱65.') }),
+    K.make({ who: 'nena', tags: [{ art: 'pine', p: 35 }], price: 35, paid: 50, pieces: [1, 5, 10], go: giveChange,
+      text: x('Maya buys a pineapple for ₱35. She pays ₱50. Give her the change.', 'Bumili si Maya ng pinya na ₱35. ₱50 ang ibinayad niya. Ibigay ang sukli.'),
+      hint: x('Count up from 35: 40, then 50.', 'Magbilang mula 35: 40, tapos 50.'),
+      win: x('₱50 − ₱35 = ₱15.', '₱50 − ₱35 = ₱15.') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('A customer left ₱20 on the counter and walked away. Imagine you are the storekeeper. What would you do?', 'May mamimiling nakaiwan ng ₱20 sa mesa at umalis. Isipin mong ikaw ang tindera. Ano ang gagawin mo?'),
+      options: [
+        { label: x('Run after her and give it back', 'Habulin siya at isauli'), reply: x('She would be so thankful!', 'Tiyak na magpapasalamat siya!') },
+        { label: x('Keep it safe until she returns', 'Itabi hanggang bumalik siya'), reply: x('An honest store is a loved store.', 'Minamahal ang tapat na tindahan.') },
+        { label: x('Tell Aling Nena', 'Sabihin kay Aling Nena'), reply: x('Good thinking. She knows every customer.', 'Magaling. Kilala niya ang bawat mamimili.') }] }),
+    S('ben', K.pic.duo('&#128104;', '&#128666;'), 'Big news! The school wants snacks for its fiesta. Tomorrow I will bring a very big delivery!', 'May balita! Gusto ng paaralan ng meryenda para sa pista nila. Bukas, magdadala ako ng napakalaking deliveri!')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },
