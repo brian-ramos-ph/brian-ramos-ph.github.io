@@ -56,7 +56,9 @@
     shuttle: { en: 'Best shuttle taps', fil: 'Pinakamaraming tapik sa shuttlecock' },
     bump: { en: 'Best bumps', fil: 'Pinakamaraming bump' },
     basket: { en: 'Best basket throws', fil: 'Pinakamaraming shoot sa basket' },
-    team: { en: 'Best partner taps', fil: 'Pinakamaraming tapik ng magkapareha' }
+    team: { en: 'Best partner taps', fil: 'Pinakamaraming tapik ng magkapareha' },
+    rally: { en: 'Longest rally', fil: 'Pinakamahabang rally' },
+    wall: { en: 'Best wall passes', fil: 'Pinakamaraming pasa sa pader' }
   };
   var YES = [
     { en: 'Great moving, Coach!', fil: 'Ang galing mong gumalaw, Coach!' },
@@ -129,8 +131,8 @@
      t torso lean, la/lf left upper arm and forearm, ra/rf right, ll/ls left thigh and shin,
      rl/rs right. x and y move the body (y is a jump). bx/bh place the ball (bh = height).
      The figure always rests on its lowest part, so squats and sits need no extra numbers. */
-  var BASE = { x: 0, y: 0, t: 0, la: -10, lf: -5, ra: 10, rf: 5, ll: -4, ls: -4, rl: 4, rs: 4, rk: 90, bx: 100, bh: 90, hs: 0 };
-  var KEYS = ['x', 'y', 't', 'la', 'lf', 'ra', 'rf', 'll', 'ls', 'rl', 'rs', 'rk', 'bx', 'bh', 'hs'];
+  var BASE = { x: 0, y: 0, t: 0, la: -10, lf: -5, ra: 10, rf: 5, ll: -4, ls: -4, rl: 4, rs: 4, rk: 90, bx: 100, bh: 90, hs: 0, rp: 0 };
+  var KEYS = ['x', 'y', 't', 'la', 'lf', 'ra', 'rf', 'll', 'ls', 'rl', 'rs', 'rk', 'bx', 'bh', 'hs', 'rp'];
   function m() {
     var o = {}, i, k;
     for (i = 0; i < arguments.length; i++) { for (k in arguments[i]) { if (arguments[i].hasOwnProperty(k)) { o[k] = arguments[i][k]; } } }
@@ -157,7 +159,7 @@
     var EL = at(SL, p.la, 22), WL = at(EL, p.lf, 22), ER = at(SR, p.ra, 22), WR = at(ER, p.rf, 22);
     var HD = [S[0] + tx * 17, S[1] + ty * 17];
     var sk = c.skates ? 6 : 0, bl = (c.board === 'l' || c.board === 'b') ? 11 : 0, br = (c.board === 'r' || c.board === 'b') ? 11 : 0;
-    var low = Math.max(FL[1] + 4 + sk + bl, FR[1] + 4 + sk + br, KL[1] + 5, KR[1] + 5, 8, S[1] + 8);
+    var low = Math.max(FL[1] + 4 + sk + bl, FR[1] + 4 + sk + br, KL[1] + 5, KR[1] + 5, 8, S[1] + 8, WL[1] + 4, WR[1] + 4);
     var hx = 100 + p.x + (ox || 0), hy = G - low - p.y, all = [S, SL, SR, HL, HR, H0, KL, FL, KR, FR, EL, WL, ER, WR, HD], i;
     var skin = c.skin || SKINS[1], shirt = c.shirt || SHIRTS[0], leg = c.leg || '#3b4a6b', shoe = c.shoe || '#7a4a2a', hc = c.hc || '#2b1b12';
     var s = '', cx, cy, bxc, byy, pad = '#3d4654', rk, hd;
@@ -168,6 +170,7 @@
       byy = (c.board === 'l' ? FL[1] : (c.board === 'r' ? FR[1] : Math.max(FL[1], FR[1]))) + 7;
       s += ln([bxc - 27, byy], [bxc + 27, byy], '#8a5a2b', 5) + ci([bxc - 17, byy + 6], 4, '#444') + ci([bxc + 17, byy + 6], 4, '#444');
     }
+    if (c.rope) { s += '<path d="M' + r1(WL[0]) + ' ' + r1(WL[1]) + ' Q' + r1(H0[0]) + ' ' + r1(WL[1] - p.rp * 150) + ' ' + r1(WR[0]) + ' ' + r1(WR[1]) + '" stroke="#7b5cc4" stroke-width="3" fill="none"/>'; }
     s += ln(SL, EL, skin, 7) + ln(EL, WL, skin, 7);
     s += ln(HL, KL, leg, 9) + ln(KL, FL, leg, 9) + foot(FL) + ln(HR, KR, leg, 9) + ln(KR, FR, leg, 9) + foot(FR);
     s += ln(H0, S, shirt, 17);
@@ -177,6 +180,7 @@
     if (c.hair === 2) { hd += ci([cx - 14, cy + 4], 5.5, hc) + ci([cx + 14, cy + 4], 5.5, hc); }
     hd += ci([cx, cy], 13, skin);
     hd += '<path d="M' + (cx - 13) + ' ' + (cy + 1) + ' Q' + (cx - 14) + ' ' + (cy - 15) + ' ' + cx + ' ' + (cy - 14) + ' Q' + (cx + 14) + ' ' + (cy - 15) + ' ' + (cx + 13) + ' ' + (cy + 1) + ' Q' + (cx + 6) + ' ' + (cy - 7) + ' ' + cx + ' ' + (cy - 6) + ' Q' + (cx - 6) + ' ' + (cy - 7) + ' ' + (cx - 13) + ' ' + (cy + 1) + ' Z" fill="' + hc + '"/>';
+    if (c.band) { hd += '<path d="M' + (cx - 13) + ' ' + (cy - 5) + ' Q' + cx + ' ' + (cy - 10) + ' ' + (cx + 13) + ' ' + (cy - 5) + '" stroke="' + c.band + '" stroke-width="4.5" fill="none"/>'; }
     if (c.helmet) { hd += '<path d="M' + (cx - 15) + ' ' + cy + ' Q' + (cx - 16) + ' ' + (cy - 18) + ' ' + cx + ' ' + (cy - 17) + ' Q' + (cx + 16) + ' ' + (cy - 18) + ' ' + (cx + 15) + ' ' + cy + ' Z" fill="#e8853a"/><path d="M' + (cx - 15) + ' ' + cy + ' L' + (cx + 15) + ' ' + cy + '" stroke="#b55f1f" stroke-width="2.5"/>'; }
     hd += ci([cx - 4.5, cy + 2], 1.7, '#222') + ci([cx + 4.5, cy + 2], 1.7, '#222');
     hd += '<path d="M' + (cx - 4) + ' ' + (cy + 7) + ' Q' + cx + ' ' + (cy + (c.sad ? 4 : 10.5)) + ' ' + (cx + 4) + ' ' + (cy + 7) + '" stroke="#7a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
@@ -216,6 +220,8 @@
     if (c.line) { s += '<path d="M24 210 H176" stroke="#2f9bd6" stroke-width="5" stroke-linecap="round"/>'; }
     if (c.mat) { s += '<rect x="30" y="198" width="140" height="10" rx="5" fill="#7b5cc4"/>'; }
     if (c.bench) { s += '<path d="M72 170 H128 M78 170 V204 M122 170 V204" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round" fill="none"/>'; }
+    if (c.wall) { s += '<rect x="184" y="40" width="12" height="166" fill="#c9b28a"/>'; }
+    if (c.boxes) { s += '<path d="M40 206 H160 V216 H40 Z M80 206 V216 M120 206 V216" stroke="#2f9bd6" stroke-width="3" fill="none"/>'; }
     if (c.basket) { s += '<path d="M156 176 H190 L185 204 H161 Z" fill="#c98b4a" stroke="#8a5a2b" stroke-width="2"/>'; }
     if (c.two) {
       s += body(p, c, -46) + '<g transform="translate(200,0) scale(-1,1)">' + body(p2 || p, m(c, c.two), -46) + '</g>';
@@ -301,6 +307,26 @@
     grab: { ms: 500, cut: 1, c: { sad: 1, two: { skin: SKINS[2], shirt: SHIRTS[1], hair: 0, sad: 1 } }, f: [m(SK, { x: 8 }), m(SK, { x: 16, t: 40 }), m(SIT, { x: 6 }), m(SIT, { x: 6 })] },
     sbstance: { ms: 700, c: { board: 'b' }, f: [m(BOARD, { t: -4 }), m(BOARD, { t: 4 })] },
     sbpush: { ms: 600, cut: 1, c: { board: 'r' }, f: [{ x: -30, t: 10, rl: 40, rs: -30, ll: 8, ls: 8, la: -30, lf: 20, ra: 50, rf: 80 }, { x: -5, t: 12, rl: 40, rs: -30, ll: -30, ls: -50, la: 30, lf: 60, ra: 20, rf: 50 }, { x: 22, t: 10, rl: 40, rs: -30, ll: -30, ls: -50, la: 30, lf: 60, ra: 20, rf: 50 }, { x: 38, t: 8, rl: 40, rs: -30, ll: 8, ls: 8, la: -30, lf: 20, ra: 50, rf: 80 }] },
+    rope: { ms: 300, c: { rope: 1 }, f: [{ la: -40, lf: -75, ra: 40, rf: 75, rp: 0.9 }, { la: -40, lf: -75, ra: 40, rf: 75, rp: -0.45, y: 14 }] },
+    airrope: { ms: 300, f: [{ la: -40, lf: -75, ra: 40, rf: 75 }, { la: -40, lf: -65, ra: 40, rf: 65, y: 12 }] },
+    piko: { ms: 420, cut: 1, c: { boxes: 1 }, f: [{ x: -40, rl: 15, rs: -70 }, { x: -40, rl: 15, rs: -70, y: 12 }, { x: 0, ll: -22, ls: -22, rl: 22, rs: 22 }, { x: 0, ll: -22, ls: -22, rl: 22, rs: 22, y: 12 }, { x: 40, rl: 15, rs: -70 }, { x: 40, rl: 15, rs: -70 }] },
+    zigzag: { ms: 380, f: [m(SQ, { x: -30, t: -8 }), { x: 0, y: 8 }, m(SQ, { x: 30, t: 8 }), { x: 0, y: 8 }] },
+    plank: { ms: 1200, f: [{ t: 82, la: 0, lf: 90, ra: 0, rf: 90, ll: -84, ls: -84, rl: -84, rs: -84 }, { t: 80, la: 0, lf: 90, ra: 0, rf: 90, ll: -84, ls: -84, rl: -84, rs: -84 }] },
+    bear: { ms: 450, cut: 1, f: [{ x: -55, t: 100, la: 12, lf: 0, ra: -12, rf: 0, ll: 35, ls: 5, rl: 12, rs: -12 }, { x: -42, t: 100, la: -12, lf: 0, ra: 12, rf: 0, ll: 12, ls: -12, rl: 35, rs: 5 }, { x: -29, t: 100, la: 12, lf: 0, ra: -12, rf: 0, ll: 35, ls: 5, rl: 12, rs: -12 }, { x: -16, t: 100, la: -12, lf: 0, ra: 12, rf: 0, ll: 12, ls: -12, rl: 35, rs: 5 }] },
+    crab: { ms: 500, f: [{ x: -12, t: -62, la: -5, lf: 0, ra: 5, rf: 0, ll: 100, ls: 0, rl: 95, rs: 5 }, { x: 12, t: -62, la: 5, lf: 0, ra: -5, rf: 0, ll: 95, ls: 5, rl: 100, rs: 0 }] },
+    twist: { ms: 380, f: [{ t: -10, la: -60, lf: 60, ra: 60, rf: 120, ll: -10, ls: 8, rl: 14, rs: -8 }, { t: 10, la: -60, lf: -120, ra: 60, rf: -60, ll: -14, ls: 8, rl: 10, rs: -8 }] },
+    set: { ms: 520, c: { ball: 'ball' }, f: [m(SQ, { la: -150, lf: 170, ra: 150, rf: -170, bh: 140 }), m(UP, { bh: 192 })] },
+    wallpass: { ms: 520, c: { ball: 'ball', wall: 1 }, f: [{ x: -30, ra: 70, rf: 100, la: 60, lf: 90, bx: 112, bh: 112 }, { x: -30, ra: 80, rf: 110, la: 70, lf: 100, bx: 176, bh: 140 }] },
+    passtwo: { ms: 650, c: { ball: 'ball', two: { skin: SKINS[1], shirt: SHIRTS[2], hair: 2 } }, f: [m(BUMP, { bx: 100, bh: 150 }), m(BUMP, { bx: 132, bh: 80 }), m(BUMP, { bx: 100, bh: 150 }), m(BUMP, { bx: 68, bh: 80 })] },
+    bserve: { ms: 520, cut: 1, c: { racket: 1, ball: 'shuttle' }, f: [{ x: -40, ra: -30, rf: -10, rk: -20, la: 50, lf: 80, bx: 92, bh: 84 }, { x: -40, ra: 30, rf: 60, rk: 70, la: 50, lf: 80, bx: 92, bh: 84 }, { x: -40, ra: 50, rf: 90, rk: 110, la: 20, lf: 30, bx: 150, bh: 150 }, { x: -40, ra: 50, rf: 90, rk: 110, la: 20, lf: 30, bx: 212, bh: 120 }] },
+    backhand: { ms: 520, c: { racket: 1 }, f: [m(RDY, { ra: -30, rf: -80, rk: -90, t: -6 }), m(RDY, { ra: 50, rf: 80, rk: 90, t: 6 })] },
+    rally: { ms: 600, c: { racket: 1, ball: 'shuttle', two: { skin: SKINS[2], shirt: SHIRTS[1], hair: 0 } }, f: [m(RDY, { bx: 100, bh: 170 }), m(RDY, { rf: 110, rk: 130, bx: 128, bh: 120 }), m(RDY, { bx: 100, bh: 170 }), m(RDY, { bx: 72, bh: 120 })], g: [m(RDY), m(RDY), m(RDY), m(RDY, { rf: 110, rk: 130 })] },
+    linecall: { ms: 500, c: { racket: 1 }, f: [m(RDY, { la: -150, lf: -170 }), m(RDY, { la: -150, lf: -190 })] },
+    glide: { ms: 1300, cut: 1, f: [m(SK, { x: -30 }), m(SK, { x: 22 })] },
+    plow: { ms: 900, f: [m(SK, { x: -10 }), { x: 10, ll: 2, ls: -36, rl: -2, rs: 36, la: -60, lf: -85, ra: 60, rf: 85 }, { x: 10, ll: 2, ls: -36, rl: -2, rs: 36, la: -60, lf: -85, ra: 60, rf: 85 }] },
+    sbturn: { ms: 900, c: { board: 'b' }, f: [m(BOARD, { t: -12, x: -14 }), m(BOARD, { t: 12, x: 14 })] },
+    stepoff: { ms: 700, c: { board: 'r' }, f: [{ x: 0, rl: 40, rs: -30, ll: -30, ls: -50, la: 30, lf: 60, ra: 20, rf: 50, t: 10 }, { x: 0, t: 4, rl: 40, rs: -30, ll: 6, ls: 6, la: -40, lf: -60, ra: 40, rf: 60 }, { x: 0, t: 4, rl: 40, rs: -30, ll: 6, ls: 6, la: -40, lf: -60, ra: 40, rf: 60 }] },
+    teach: { ms: 800, c: { two: { skin: SKINS[0], shirt: SHIRTS[4], hair: 1 } }, f: [m(OUT, { rl: 55, rs: -35 }), m(OUT, { rl: 55, rs: -35, t: 3 })], g: [{}, m(OUT, { rl: 40, rs: -20, t: -5 })] },
     rest: { ms: 1500, c: { bench: 1, tree: 1 }, f: [BENCH, m(BENCH, { t: 3 })] },
     restdrink: { ms: 1000, c: { bench: 1, tree: 1, bottle: 1 }, f: [m(BENCH, { ra: 30, rf: 120 }), m(BENCH, { ra: 30, rf: 200 }), m(BENCH, { ra: 30, rf: 200 })] },
     hot: { ms: 900, c: { sweat: 1, sad: 1 }, f: [{ t: 18, la: 5, lf: 10, ra: 25, rf: 20, ll: -8, ls: 6, rl: 10, rs: -4 }, { t: 22, la: 8, lf: 14, ra: 28, rf: 24, ll: -8, ls: 6, rl: 10, rs: -4 }] },
@@ -325,7 +351,7 @@
   function look(as) {
     var h = (Island.state && Island.state.hero) || { skin: 1, shirt: 0, hair: 1 };
     if (as && WHO[as]) { return WHO[as]; }
-    return { skin: SKINS[h.skin] || SKINS[1], shirt: SHIRTS[h.shirt] || SHIRTS[0], hair: h.hair };
+    return { skin: SKINS[h.skin] || SKINS[1], shirt: SHIRTS[h.shirt] || SHIRTS[0], hair: h.hair, band: (Island.state && data().band) || 0 };
   }
   function frameAt(spec, tt2) {
     var n = spec.f.length, seg = spec.cut ? n - 1 : n, i = Math.floor(tt2) % seg, k = tt2 - Math.floor(tt2), j = (i + 1) % n;
@@ -337,10 +363,11 @@
     var spec = A[name] || A.idle, fr = frameAt(spec, when || 0);
     return picture(fr[0], m(look(cfg && cfg.as), spec.c || {}, cfg || {}), size || 150, fr[1]);
   };
-  var timer = null, t0 = 0, counter = null;
+  var timer = null, t0 = 0, counter = null, ticker = null;
   function stop() {
     if (timer) { window.clearInterval(timer); timer = null; }
     if (counter) { window.clearInterval(counter); counter = null; }
+    if (ticker) { window.clearInterval(ticker); ticker = null; }
   }
   // Plays a move inside the element with this id until the screen changes.
   function play(boxId, name, cfg, size) {
@@ -357,6 +384,27 @@
     timer = window.setInterval(draw, 80);
   }
   P.play = play;
+  // Plays several moves one after another, round and round (a dance).
+  function playSeq(boxId, list, cfg, size) {
+    var k = 0;
+    if (counter) { window.clearInterval(counter); }
+    play(boxId, list[0], cfg, size);
+    counter = window.setInterval(function () {
+      if (!document.getElementById(boxId)) { window.clearInterval(counter); counter = null; return; }
+      k = (k + 1) % list.length;
+      play(boxId, list[k], cfg, size);
+    }, 1500);
+  }
+  var DANCE = [
+    { e: '&#128079;', a: 'clap', en: 'Clap', fil: 'Palakpak' }, { e: '&#128588;', a: 'cheer', en: 'Jump', fil: 'Talon' },
+    { e: '&#128075;', a: 'wave', en: 'Wave', fil: 'Kaway' }, { e: '&#127744;', a: 'twist', en: 'Twist', fil: 'Kembot' },
+    { e: '&#128099;', a: 'sidestep', en: 'Side step', fil: 'Hakbang' }, { e: '&#11088;', a: 'jacks', en: 'Star', fil: 'Bituin' }
+  ];
+  function danceList() {
+    var d = data().dance || [0, 3, 4, 1], out = [], i;
+    for (i = 0; i < d.length; i++) { out.push(DANCE[d[i]].a); }
+    return out;
+  }
 
   /* ---------- scene helpers ---------- */
   // Every plaza scene: lines of text are buttons that speak when tapped.
@@ -435,12 +483,13 @@
           h += '<div class="feedback good">' + L(said) + '</div>' + nextBtn();
         }
         el.innerHTML = h;
-        play('pzfig', (inside && o.ia) || o.a || 'idle', m(o.cfg || {}, (inside && o.icfg) || {}), inside ? 200 : 230);
+        if (o.a === 'dance') { playSeq('pzfig', danceList(), o.cfg, inside ? 200 : 230); }
+        else { play('pzfig', (inside && o.ia) || o.a || 'idle', m(o.cfg || {}, (inside && o.icfg) || {}), inside ? 200 : 230); }
       }
       function redraw() { draw(); }
       function finish(did) {
         var d = data(), b;
-        if (counter) { window.clearInterval(counter); counter = null; }
+        if (ticker) { window.clearInterval(ticker); ticker = null; }
         log(o.id, did);
         if (did && o.best) {
           b = d.best[o.best] || 0;
@@ -462,17 +511,17 @@
       api.on('okn', function () { finish(true); });
       api.on('count', function () {
         var k = 0, fil = Island.state.lang === 'fil';
-        if (counter) { window.clearInterval(counter); }
+        if (ticker) { window.clearInterval(ticker); }
         function tick() {
           var box = byId('pzn');
-          if (!box) { window.clearInterval(counter); counter = null; return; }
+          if (!box) { window.clearInterval(ticker); ticker = null; return; }
           k++;
-          if (k > o.sec) { window.clearInterval(counter); counter = null; box.innerHTML = '&#10004;'; return; }
+          if (k > o.sec) { window.clearInterval(ticker); ticker = null; box.innerHTML = '&#10004;'; return; }
           box.innerHTML = k;
           if (fil && k <= 10) { Island.say(NUMF[k - 1], 'fil', { say: SAYF[k - 1] }); } else { Island.say(String(k), 'en'); }
         }
         tick();
-        counter = window.setInterval(tick, 1300);
+        ticker = window.setInterval(tick, 1300);
       });
       draw();
     });
@@ -697,6 +746,42 @@
     });
   };
 
+  /* band: choose the team colour. Everyone's figure wears it as a headband from then on. */
+  P.band = function (o) {
+    return scene(function (el, api, L) {
+      var d = data(), i, cols = ['#e05a7a', '#2f9bd6', '#3fa66b', '#e8853a', '#7b5cc4', '#ffb629'];
+      var h = '<div class="bubble pz-b"><b class="who">' + esc(o.who || 'Tala') + '</b>' + L(tt(o)) + '</div><div class="pz-fig" id="pzfig"></div><div class="pz-items">';
+      for (i = 0; i < cols.length; i++) { h += '<button class="dot pz-col" style="background:' + cols[i] + '" data-act="col" data-i="' + i + '"></button>'; }
+      el.innerHTML = h + '</div>' + nextBtn(!d.band);
+      play('pzfig', 'cheer', null, 210);
+      api.on('col', function (b) { d.band = cols[+b.getAttribute('data-i')]; Island.save(); play('pzfig', 'cheer', null, 210); showNext(); });
+    });
+  };
+
+  /* dance: put four moves in a row to make a dance. It is saved; a quest with a: 'dance' plays it. */
+  P.dance = function (o) {
+    return scene(function (el, api, L) {
+      var d = data(), seq = [];
+      function draw() {
+        var i, h = '<div class="bubble pz-b"><b class="who">' + esc(o.who || 'Amihan') + '</b>' + L(tt(o)) + '</div><div class="pz-fig" id="pzfig"></div><div class="slots">';
+        for (i = 0; i < 4; i++) { h += '<button class="slot pz-slot' + (seq[i] !== undefined ? ' full' : '') + '" data-act="undo">' + (seq[i] !== undefined ? DANCE[seq[i]].e : '&nbsp;') + '</button>'; }
+        h += '</div><div class="pz-pads">';
+        for (i = 0; i < DANCE.length; i++) { h += '<button class="btn pz-pad small" data-act="mv" data-i="' + i + '"><span class="pz-e">' + DANCE[i].e + '</span>' + esc(t(DANCE[i])) + '</button>'; }
+        el.innerHTML = h + '</div>' + nextBtn(seq.length < 4);
+        if (seq.length === 4) { playSeq('pzfig', danceList(), null, 180); } else { play('pzfig', seq.length ? DANCE[seq[seq.length - 1]].a : 'idle', null, 180); }
+      }
+      api.on('mv', function (b) {
+        var i = +b.getAttribute('data-i');
+        if (seq.length >= 4) { return; }
+        seq.push(i); Island.say(t(DANCE[i]));
+        if (seq.length === 4) { d.dance = seq.slice(0); Island.save(); }
+        draw();
+      });
+      api.on('undo', function () { if (seq.length) { seq.pop(); draw(); } });
+      draw();
+    });
+  };
+
   /* ---------- the plaza itself: lanterns for chapters, flags for real practice days ---------- */
   function pano(lit, days) {
     var on = lit > 0, i, x, y, u, s, cols = ['#e05a7a', '#2f9bd6', '#3fa66b', '#e8853a', '#7b5cc4', '#ffb629'];
@@ -723,6 +808,7 @@
       s += '<path d="M' + x + ' 126 V104" stroke="#6b6b6b" stroke-width="3"/>' + (i < lit ? ci([x, 99], 12, 'rgba(255,200,60,0.4)') : '') + ci([x, 99], 7, i < lit ? '#ffb629' : '#8f979c');
     }
     for (i = 0; i < Math.min(lit * 2, spots.length); i++) { s += person(spots[i][0], spots[i][1], cols[(i * 5 + 1) % 6], SKINS[i % 3], 1); }
+    for (i = 8; i < Math.min(lit, 14); i++) { x = 96 + (i - 8) * 42; s += '<path d="M' + x + ' 30 l5 -11 l5 11 l12 1 l-9 8 l3 12 l-11 -7 l-11 7 l3 -12 l-9 -8 Z" fill="#ffd84d" stroke="#e0a100" stroke-width="1" transform="scale(0.6) translate(' + r1(x * 0.667) + ' 30)"/>'; }
     return s + person(200, 138, me.shirt, me.skin, 1.5) + '</svg>';
   }
   function litNow(n) { return Math.max(Island.chaptersDone('plaza'), n || 0); }

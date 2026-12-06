@@ -64,3 +64,7 @@
   .pz-rows { max-width: 100%; }
   .pz-cbtn { min-width: 90px; font-size: 16px; }
 }
+.pz-col { width: 64px; height: 64px; margin: 8px; }
+.pz-slot { min-width: 76px; height: 70px; font-size: 36px; }
+.pz-pad.small { width: 112px; min-height: 84px; font-size: 17px; }
+.pz-pad.small .pz-e { font-size: 32px; }
