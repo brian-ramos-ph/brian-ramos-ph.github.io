@@ -73,10 +73,11 @@
   var chart = S.scene(function (el, api) {
     var i, h = '', n = [0, 0, 0], left = 7, missed = false, CX = [24, 50, 76];
     for (i = 0; i < 3; i++) { h += sp('<i style="display:block;width:150px;height:6px;background:#a9713d;border-radius:3px"></i>', CX[i], 96, { s: 10 }); }
-    for (i = 0; i < 7; i++) { h += sp(KIND[week[i]].ch, 8 + i * 14, 15, { s: 40, act: 'day', i: i, cls: 'sci-mov sci-tap', tag: DAY[i] }); }
+    for (i = 0; i < 7; i++) { h += sp(KIND[week[i]].ch, 8 + i * 14, 15, { s: 40, act: 'day', i: i, cls: 'sci-mov sci-tap sci-pulse', tag: DAY[i] }); }
     S.shell(el, B('Tala drew the weather for one week. Tap each day to put it on the chart.', 'Iginuhit ni Tala ang panahon sa isang linggo. Pindutin ang bawat araw para ilagay sa tsart.'), h, S.BG.table, '', 300);
     api.on('day', function (b) {
       var k = week[+b.getAttribute('data-i')], c = '', j;
+      S.pulse(el, '.sci-tap', false);
       b.style.left = CX[k] + '%'; b.style.top = (86 - n[k] * 15) + '%';
       b.disabled = true; n[k]++; left--;
       S.fb(B(KIND[k].name.en + ': ' + n[k], KIND[k].name.fil + ': ' + n[k]), true);
@@ -89,18 +90,18 @@
     api.on('most', function (b) {
       if (+b.getAttribute('data-i') === 2) {
         S.ctl('');
-        S.ask(B('Rainy: 4 days. Sunny: 2. Cloudy: 1. It is the rainy season!', 'Maulan: 4 na araw. Maaraw: 2. Maulap: 1. Tag-ulan na!'));
+        S.ask(B('4 rainy days is the most. It is the rainy season!', 'Pinakamarami ang 4 na araw na maulan. Tag-ulan na!'));
         S.fb('', true); S.fin(chart.note, true);
       } else {
         if (!missed) { missed = true; api.mistake(); }
         S.wiggle(b, 'sci-no'); S.fb(B('Count the pictures in each stack. Which stack is tallest?', 'Bilangin ang mga larawan sa bawat hanay. Alin ang pinakamataas?'), false);
       }
     });
-  }, ['chart', B('Scientists count and record. A chart shows the weather pattern.', 'Nagbibilang at nagtatala ang mga siyentipiko. Ipinapakita ng tsart ang takbo ng panahon.')]);
+  }, ['chart', B('Scientists count and write things down. A chart helps us see.', 'Nagbibilang at nagsusulat ang mga siyentipiko. Nakakatulong ang tsart para makita natin.')]);
 
   /* Make it rain: warm the sea, lift the drops, let the rain fall. */
   var rain = S.scene(function (el, api) {
-    var step = 0, up = 0, i, h = sp('&#9728;&#65039;', 12, 20, { s: 84, act: 'sun', cls: 'sci-tap' }) +
+    var step = 0, up = 0, i, h = sp('&#9728;&#65039;', 12, 20, { s: 84, act: 'sun', cls: 'sci-tap sci-pulse' }) +
       sp('<i style="display:block;width:230px;height:110px;border-radius:120px 120px 0 0;background:#7fae78"></i>', 84, 80, { s: 20 }) +
       sp('&#127793;', 78, 52, { s: 40, id: 'sciG1', cls: 'sci-gray', ist: tf('rotate(50deg)') }) + sp('&#127793;', 90, 54, { s: 40, id: 'sciG2', cls: 'sci-gray', ist: tf('rotate(-50deg)') }) +
       sp(ulap(3, 120), 50, 20, { s: 20, act: 'cloud', id: 'sciU', st: quick, ist: quick }) + '<div id="sciDrops"></div>';
@@ -108,8 +109,8 @@
     api.on('sun', function (b) {
       var d = '';
       if (step !== 0) { return; }
-      step = 1; S.wiggle(b, 'sci-yay');
-      for (i = 0; i < 5; i++) { d += sp('&#128167;', 22 + i * 9, 78 + (i % 2) * 8, { s: 34, act: 'drop', i: i, cls: 'sci-tap sci-pop', st: quick }); }
+      step = 1; S.pulse(el, '.sci-tap', false); S.wiggle(b, 'sci-yay');
+      for (i = 0; i < 5; i++) { d += sp('&#128167;', 22 + i * 9, 78 + (i % 2) * 8, { s: 34, act: 'drop', i: i, cls: 'sci-tap sci-pulse', st: quick }); }
       S.$('sciDrops').innerHTML = d;
       S.ask(B('The warm water turns to vapor. Tap each drop to send it up to Ulap.', 'Nagiging singaw ang mainit na tubig. Pindutin ang bawat patak para umakyat kay Ulap.'));
       S.speak(T(B('The warm water turns to vapor. Tap each drop to send it up to Ulap.', 'Nagiging singaw ang mainit na tubig. Pindutin ang bawat patak para umakyat kay Ulap.')));
@@ -122,6 +123,7 @@
       if (up === 5) {
         step = 2;
         S.$('sciU').firstChild.innerHTML = ulap(1, 120);
+        S.$('sciU').className += ' sci-pulse';
         S.ask(B('Ulap is big, cool and heavy with water. Tap Ulap to let the rain fall!', 'Malaki, malamig at mabigat na sa tubig si Ulap. Pindutin si Ulap para bumuhos ang ulan!'));
         S.speak(T(B('Tap Ulap to let the rain fall!', 'Pindutin si Ulap para bumuhos ang ulan!')));
       }
@@ -130,12 +132,13 @@
       if (step < 2) { S.fb(B('Ulap is still too light to rain.', 'Masyado pang magaan si Ulap para umulan.'), false); return; }
       if (step > 2) { return; }
       step = 3;
+      b.className = b.className.replace(' sci-pulse', '');
       b.style.left = '80%';
       S.later(el, 900, function () {
         S.$('sciDrops').innerHTML = drops(70, 4, 40);
         S.$('sciG1').className = 'sci-sp'; S.$('sciG1').firstChild.style.cssText += ';' + tf('rotate(0deg) scale(1.3)');
         S.$('sciG2').className = 'sci-sp'; S.$('sciG2').firstChild.style.cssText += ';' + tf('rotate(0deg) scale(1.3)');
-        S.ask(B('Rain! It waters the garden and runs back to the sea. Then it all starts again.', 'Ulan! Dinidiligan nito ang hardin at bumabalik sa dagat. Tapos magsisimula ulit.'));
+        S.ask(B('Rain! It waters the garden and runs back to the sea.', 'Ulan! Dinidiligan nito ang hardin at bumabalik sa dagat.'));
         S.fin(rain.note);
       });
     });
@@ -145,12 +148,12 @@
     id: 'weather',
     title: B('Ulap Learns to Rain', 'Natutong Umulan si Ulap'),
     scenes: [
-      S.story('Ulap', A.ulap(3, true), 'I am full of water! But I forgot how rain works. And what is the weather today?', 'Punong-puno ako ng tubig! Pero nakalimutan ko kung paano umulan. At ano ba ang panahon ngayon?'),
+      S.story('Ulap', A.ulap(3, true), 'I am full of water, but I forgot how to rain! Can you teach me?', 'Punong-puno ako ng tubig, pero nakalimutan ko kung paano umulan! Turuan mo ako!'),
       dress,
       chart,
 
       S.lab({
-        ask: B('A wet shirt hangs in the sun. Two hours later it is dry. Where did the water go?', 'Nakasampay sa araw ang basang kamiseta. Tuyo na ito pagkaraan ng dalawang oras. Saan napunta ang tubig?'),
+        ask: B('A wet shirt dries in the sun. Where does the water go?', 'Natutuyo sa araw ang basang kamiseta. Saan napupunta ang tubig?'),
         opts: [B('Into the air', 'Sa hangin'), B('Into the shirt', 'Sa loob ng damit'), B('Into the ground', 'Sa lupa')], right: 0,
         tryLabel: B('Wait two hours', 'Maghintay ng dalawang oras'),
         view: function () {
@@ -159,12 +162,12 @@
           return h;
         },
         wait: 3000,
-        see: B('The sun warmed the water. It rose into the air as vapor, too tiny to see.', 'Pinainit ng araw ang tubig. Umakyat ito sa hangin bilang singaw na hindi nakikita.'),
+        see: B('The water rose into the air as vapor. Vapor is water too tiny to see.', 'Umakyat sa hangin ang tubig bilang singaw. Ang singaw ay tubig na hindi nakikita.'),
         note: ['evap', B('Heat turns water into vapor. The vapor rises into the air.', 'Ginagawang singaw ng init ang tubig. Umaakyat ang singaw sa hangin.')]
       }),
 
       S.lab({
-        ask: B('Buboy pours ice water into a dry glass. Soon the OUTSIDE of the glass is wet. Where did the drops come from?', 'Nagsalin si Buboy ng tubig na may yelo sa tuyong baso. Maya-maya, basa na ang LABAS ng baso. Saan galing ang mga patak?'),
+        ask: B('Ice water makes the OUTSIDE of a dry glass wet. Where do the drops come from?', 'Nababasa ang LABAS ng tuyong baso kapag may malamig na tubig. Saan galing ang mga patak?'),
         opts: [B('From the air', 'Mula sa hangin'), B('Through the glass', 'Tumagos sa baso'), B('From the ice', 'Mula sa yelo')], right: 0, bg: S.BG.table,
         tryLabel: B('Wait ten minutes', 'Maghintay ng sampung minuto'),
         view: function () {
@@ -176,13 +179,13 @@
         },
         wait: 3400,
         see: B('Vapor in the air touched the cold glass and turned back into drops.', 'Dumikit sa malamig na baso ang singaw sa hangin at naging patak ulit.'),
-        note: ['cond', B('When vapor cools, it turns back into water drops. That is how clouds form.', 'Kapag lumamig ang singaw, nagiging patak ulit ito. Ganiyan nabubuo ang ulap.')]
+        note: ['cond', B('Cold turns vapor back into water drops. That is how clouds form.', 'Ginagawang patak ulit ng lamig ang singaw. Ganiyan nabubuo ang ulap.')]
       }),
 
       rain,
 
       S.find({
-        ask: B('Oh no, the rain became a TYPHOON! Tap the things that keep us SAFE.', 'Naku, naging BAGYO ang ulan! Pindutin ang mga bagay na nagpapaligtas sa atin.'),
+        ask: B('Oh no, a TYPHOON! Tap the things that keep us SAFE.', 'Naku, may BAGYO! Pindutin ang mga makakatulong para LIGTAS tayo.'),
         end: B('We are ready and safe. The typhoon will pass.', 'Handa at ligtas na tayo. Lilipas din ang bagyo.'),
         bg: RAINY, strict: true, h: 250,
         items: [
@@ -196,13 +199,13 @@
         note: ['storm', B('In a typhoon: stay inside. Keep water, a flashlight and a radio ready.', 'Kapag may bagyo: manatili sa loob. Ihanda ang tubig, flashlight at radyo.')]
       }),
 
-      S.imagine(A.e('&#127744;'), 'Imagine a typhoon is howling outside. What would help you feel safe?', 'Isipin mong umuugong ang bagyo sa labas. Ano ang makatutulong para maramdaman mong ligtas ka?', [
+      S.imagine(A.e('&#127744;'), 'Imagine a typhoon is howling outside. What would help you feel safe?', 'Isipin mong may malakas na bagyo sa labas. Ano ang makakatulong para hindi ka matakot?', [
         ['Staying close to family', 'Katabi ang pamilya', 'Yes. Being together helps everyone feel brave.', 'Oo. Mas matapang ang lahat kapag magkakasama.'],
         ['Knowing we are ready', 'Alam kong handa kami', 'Yes! Getting ready makes a storm less scary.', 'Oo! Hindi gaanong nakakatakot ang bagyo kapag handa.'],
         ['Singing a song', 'Pagkanta ng awit', 'Yes! A song can calm a worried heart.', 'Oo! Napapakalma ng awit ang kinakabahang puso.']
       ]),
 
-      S.story('Ulap', A.ulap(2, true), 'Sorry, everyone! I rained too hard. Now I know how rain works. But oh, look at the mess below...', 'Paumanhin sa lahat! Napalakas ang ulan ko. Alam ko na kung paano umulan. Pero naku, tingnan ang kalat sa ibaba...')
+      S.story('Ulap', A.ulap(2, true), 'Sorry, I rained too hard! And oh, look at the mess below...', 'Paumanhin, napalakas ang ulan ko! At naku, tingnan ang kalat sa ibaba...')
     ]
   });
 }());

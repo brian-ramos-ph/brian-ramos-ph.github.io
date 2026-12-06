@@ -66,7 +66,7 @@
       }
     });
     start();
-  }, ['senses', B('Five senses: eyes see, ears hear, nose smells, tongue tastes, skin feels.', 'Limang pandama: mata, tainga, ilong, dila at balat.')]);
+  }, ['senses', B('Five senses use the eyes, ears, nose, tongue and skin.', 'Limang pandama: mata, tainga, ilong, dila at balat.')]);
 
   /* Wash hands: wet, soap, scrub every germ, rinse. */
   var STEPS = [
@@ -81,14 +81,18 @@
     for (i = 0; i < 6; i++) { h += sp(germ, GX[i], GY[i], { s: 44, act: 'germ', i: i, cls: 'sci-tap' }); }
     h += '<div id="sciSuds"></div>';
     S.shell(el, STEPS[0], h, '#e3f3fa',
-      '<button class="btn sci-card" data-act="water"><span class="sci-cardic">&#128167;</span>' + E(T(B('Water', 'Tubig'))) + '</button>' +
+      '<button class="btn sci-card sci-pulse" data-act="water"><span class="sci-cardic">&#128167;</span>' + E(T(B('Water', 'Tubig'))) + '</button>' +
       '<button class="btn sci-card" data-act="soap"><span class="sci-cardic">' + soap + '</span>' + E(T(B('Soap', 'Sabon'))) + '</button>');
     function suds(on) {
       var s = '', j;
       if (on) { for (j = 0; j < 9; j++) { s += sp('<i style="display:block;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #9cc7df"></i>', 22 + j * 7, 30 + (j * 37) % 50, { s: 20, cls: 'sci-pop' }); } }
       S.$('sciSuds').innerHTML = s;
     }
-    function go(n) { step = n; S.ask(STEPS[n]); S.speak(T(STEPS[n])); }
+    function go(n) {
+      step = n; S.ask(STEPS[n]); S.speak(T(STEPS[n]));
+      S.pulse(el, '.sci-card, .sci-tap', false);
+      S.pulse(el, n === 1 ? '[data-act=soap]' : (n === 2 ? '.sci-tap' : '[data-act=water]'), true);
+    }
     api.on('water', function (b) {
       if (step === 0) { go(1); }
       else if (step === 3) {
@@ -114,13 +118,13 @@
     id: 'senses',
     title: B('The Mystery Box', 'Ang Mahiwagang Kahon'),
     scenes: [
-      S.story('Tala', A.ulap(1, false), 'Oh! Ulap fell asleep ON the garden. Now everything is foggy!', 'Naku! Nakatulog si Ulap SA hardin. Maulap tuloy ang buong paligid!'),
-      S.story('Buboy', A.buboy, 'Achoo! I am Buboy, Lola\'s grandson. I cannot see my things in this fog.', 'Hatsing! Ako si Buboy, apo ni Lola. Hindi ko makita ang mga gamit ko sa ulap na ito.'),
-      S.story('Tala', null, 'Eyes are only one sense. You have five! Use them like a detective.', 'Isa lang ang mata sa mga pandama. Lima ang mayroon ka! Gamitin mo na parang detektib.'),
+      S.story('Tala', A.ulap(1, false), 'Ulap fell asleep ON the garden. Now everything is foggy!', 'Nakatulog si Ulap SA hardin. Maulap tuloy ang buong paligid!'),
+      S.story('Buboy', A.buboy, 'I am Buboy, Lola\'s grandson. I cannot see my things in this fog!', 'Ako si Buboy, apo ni Lola. Hindi ko makita ang mga gamit ko sa ulap!'),
+      S.story('Tala', null, 'You have five senses, not only eyes. Use them like a detective!', 'Lima ang pandama mo, hindi lang mata. Gamitin mo na parang detektib!'),
       mystery,
 
       S.lab({
-        ask: B('Buboy shuts his eyes and pinches his nose. He bites an apple, then a pear. Can he tell which is which?', 'Pumikit si Buboy at pinisil ang ilong. Kumagat siya ng mansanas, tapos peras. Malalaman ba niya kung alin?'),
+        ask: B('Buboy pinches his nose and shuts his eyes. Can he tell an apple from a pear?', 'Pinisil ni Buboy ang ilong at pumikit siya. Malalaman ba niya kung mansanas o peras?'),
         opts: [B('Yes, easily', 'Oo, madali lang'), B('No, it is hard', 'Hindi, mahirap')], right: 1, bg: S.BG.table,
         view: function () {
           return sp('&#128102;', 50, 50, { s: 110 }) + sp('&#127822;', 16, 60, { s: 64, to: 'left:38%;top:62%;font-size:34px' }) + sp('&#127824;', 84, 60, { s: 64, to: 'left:62%;top:62%;font-size:34px', st: late }) +
@@ -131,10 +135,10 @@
         note: ['nose', B('Your nose helps your tongue taste food.', 'Tinutulungan ng ilong ang dila sa paglasa ng pagkain.')]
       }),
 
-      S.story('Buboy', A.buboy, 'Achoo! My nose is runny. I think germs made me sick.', 'Hatsing! Tumutulo ang sipon ko. Mikrobyo siguro ang dahilan ng sakit ko.'),
+      S.story('Buboy', A.buboy, 'Achoo! I think germs made me sick.', 'Hatsing! Mikrobyo siguro ang dahilan ng sakit ko.'),
 
       S.lab({
-        ask: B('Pepper floats on water like tiny germs. Buboy dips in a soapy finger. What will the pepper do?', 'Lumulutang ang paminta sa tubig na parang mikrobyo. Isinawsaw ni Buboy ang daliring may sabon. Ano ang gagawin ng paminta?'),
+        ask: B('Pepper floats on water like tiny germs. What happens when a soapy finger dips in?', 'Lumulutang ang paminta na parang mikrobyo. Ano ang mangyayari kapag isinawsaw ang daliring may sabon?'),
         opts: [B('Stick to the finger', 'Didikit sa daliri'), B('Run to the sides', 'Tatakbo sa gilid'), B('Sink', 'Lulubog')], right: 1, bg: S.BG.table,
         tryLabel: B('Dip the soapy finger', 'Isawsaw ang daliring may sabon'),
         view: function () {
@@ -152,7 +156,7 @@
 
       scrub,
 
-      S.story('Lola Ising', A.lola, 'Good food helps Buboy get well. Go foods, Grow foods, Glow foods!', 'Tutulong ang masustansiyang pagkain para gumaling si Buboy. Go, Grow at Glow na pagkain!'),
+      S.story('Lola Ising', A.lola, 'Good food helps Buboy get well. Go foods, Grow foods, Glow foods!', 'Tutulong ang masustansiyang pagkain kay Buboy. Go, Grow at Glow!'),
 
       S.match({
         ask: B('Fill Buboy\'s tray. Tap a food, then tap its group.', 'Punuin ang tray ni Buboy. Pindutin ang pagkain, tapos ang pangkat nito.'),
@@ -166,16 +170,16 @@
           { ch: '&#127834;', x: 8, y: 86, to: 0, say: B('Rice is a Go food. It gives energy to play.', 'Go ang kanin. Nagbibigay ito ng lakas sa paglalaro.'), no: B('Rice gives you energy to run and play.', 'Nagbibigay ng lakas sa pagtakbo at paglalaro ang kanin.') },
           { ch: '&#128031;', x: 22, y: 86, to: 1, say: B('Fish is a Grow food. It builds muscles.', 'Grow ang isda. Nagpapalaki ito ng kalamnan.'), no: B('Fish helps your muscles grow.', 'Tumutulong ang isda sa paglaki ng kalamnan.') },
           { ch: '&#127820;', x: 36, y: 86, to: 2, say: B('Banana is a Glow food. Fruits help you stay well.', 'Glow ang saging. Tumutulong ang prutas para hindi ka magkasakit.'), no: B('Fruits help your body fight sickness.', 'Tumutulong ang prutas na labanan ang sakit.') },
-          { ch: '&#127853;', x: 50, y: 86, to: 3, say: B('Candy is only for sometimes. Too much sugar hurts teeth.', 'Paminsan-minsan lang ang kendi. Nakasisira ng ngipin ang sobrang asukal.'), no: B('Candy is just sugar. It does not help the body much.', 'Asukal lang ang kendi. Hindi ito gaanong nakatutulong sa katawan.') },
+          { ch: '&#127853;', x: 50, y: 86, to: 3, say: B('Candy is only for sometimes. Too much sugar hurts teeth.', 'Paminsan-minsan lang ang kendi. Nakakasira ng ngipin ang sobrang asukal.'), no: B('Candy is just sugar. It does not help the body much.', 'Asukal lang ang kendi. Hindi ito gaanong nakakatulong sa katawan.') },
           { ch: '&#127859;', x: 64, y: 86, to: 1, say: B('Egg is a Grow food. It builds a strong body.', 'Grow ang itlog. Nagpapalakas ito ng katawan.'), no: B('Eggs help your body grow strong.', 'Tumutulong ang itlog sa paglaki at paglakas.') },
           { ch: '&#127838;', x: 78, y: 86, to: 0, say: B('Bread is a Go food. It gives energy.', 'Go ang tinapay. Nagbibigay ito ng lakas.'), no: B('Bread gives you energy, like rice.', 'Nagbibigay ng lakas ang tinapay, gaya ng kanin.') },
           { ch: '&#127813;', x: 92, y: 86, to: 2, say: B('Tomato is a Glow food. Vegetables keep you well.', 'Glow ang kamatis. Pampalusog ang mga gulay.'), no: B('Vegetables help your body fight sickness.', 'Tumutulong ang gulay na labanan ang sakit.') }
         ],
-        note: ['food3', B('Go foods give energy. Grow foods build the body. Glow foods fight sickness.', 'Go: nagbibigay ng lakas. Grow: nagpapalaki ng katawan. Glow: panlaban sa sakit.')]
+        note: ['food3', B('Go foods give energy. Grow and Glow foods keep the body strong and well.', 'Lakas ang bigay ng Go. Pampalakas at pampalusog ang Grow at Glow.')]
       }),
 
       S.lab({
-        ask: B('Buboy sits still. Then he plays badminton for five minutes. What will his heart do?', 'Nakaupo lang si Buboy. Tapos naglaro siya ng badminton nang limang minuto. Ano ang gagawin ng puso niya?'),
+        ask: B('Buboy plays badminton for five minutes. What will his heart do?', 'Limang minutong nag-badminton si Buboy. Ano ang gagawin ng puso niya?'),
         opts: [B('Beat faster', 'Bibilis ang tibok'), B('Beat slower', 'Babagal ang tibok'), B('Stay the same', 'Ganoon pa rin')], right: 0,
         tryLabel: B('Play!', 'Laro na!'),
         view: function () {
@@ -184,16 +188,16 @@
         },
         wait: 3400,
         see: B('Thump-thump-thump! His heart beats faster and he breathes faster.', 'Dug-dug-dug! Bumilis ang tibok ng puso niya at ang paghinga niya.'),
-        note: ['heart', B('Exercise makes the heart and lungs strong.', 'Pinalalakas ng ehersisyo ang puso at baga.')]
+        note: ['heart', B('Exercise makes the heart and lungs strong.', 'Pinapalakas ng ehersisyo ang puso at baga.')]
       }),
 
       S.imagine(A.e('&#128164;'), 'Imagine you stayed awake all night. How would your body feel at play time?', 'Isipin mong hindi ka natulog buong gabi. Ano ang mararamdaman ng katawan mo sa oras ng laro?', [
         ['Tired', 'Pagod', 'Yes. The body fixes itself while you sleep.', 'Oo. Inaayos ng katawan ang sarili habang tulog ka.'],
         ['Slow', 'Mabagal', 'Yes. A sleepy body cannot move fast.', 'Oo. Hindi makakilos nang mabilis ang antok na katawan.'],
-        ['Grumpy', 'Mainit ang ulo', 'Yes. Sleep helps your feelings too.', 'Oo. Nakatutulong din ang tulog sa damdamin mo.']
+        ['Grumpy', 'Mainit ang ulo', 'Yes. Sleep helps your feelings too.', 'Oo. Nakakatulong din ang tulog sa damdamin mo.']
       ]),
 
-      S.story('Ulap', A.ulap(1, true), 'What a good nap! Sleep made me strong. Up, up I go!', 'Ang sarap ng tulog ko! Lumakas ako dahil sa tulog. Aakyat na ako!')
+      S.story('Ulap', A.ulap(1, true), 'What a good nap! Sleep made me strong, so up I go!', 'Ang sarap ng tulog ko! Lumakas ako, kaya aakyat na ako!')
     ]
   });
 }());

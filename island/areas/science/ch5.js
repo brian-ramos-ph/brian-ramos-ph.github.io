@@ -44,20 +44,20 @@
           (g === th.f ? 'Tama ang hula! ' : 'Nakakagulat! ') + (th.f ? 'Lumulutang' : 'Lumulubog') + ' ang ' + th.name.fil + '.'), g === th.f);
         k++; busy = false;
         if (k < things.length) { S.$('sciT' + k).className += ' sci-sel'; S.ask(q(k)); }
-        else { S.ctl(''); S.ask(B('Look at the pond. What floats? What sinks?', 'Tingnan ang sapa. Alin ang lumulutang? Alin ang lumulubog?')); S.fin(tank.note, true); }
+        else { S.ctl(''); S.ask(B('Look at the pond. What floats, and what sinks?', 'Tingnan ang sapa. Alin ang lumulutang, at alin ang lumulubog?')); S.fin(tank.note, true); }
       });
     });
   }, ['float', B('Wood, rubber and plastic often float. Stone and metal sink.', 'Madalas lumutang ang kahoy, goma at plastik. Lumulubog ang bato at bakal.')]);
 
   /* Build the raft: try each material and see what it does. Trying is never a mistake. */
   var builds = [
-    { ask: B('Build the raft floor. Which material will you try?', 'Gawin ang sahig ng balsa. Aling materyales ang susubukan mo?'), opts: [
-      { ch: A.rock, name: B('stones', 'mga bato'), end: 'top:88%', say: B('Splash! Stone is too heavy. It sinks.', 'Naku! Masyadong mabigat ang bato. Lumulubog ito.') },
+    { ask: B('Build the raft floor. What will you try?', 'Gawin ang sahig ng balsa. Ano ang susubukan mo?'), opts: [
+      { ch: A.rock, name: B('stones', 'mga bato'), end: 'top:88%', say: B('Splash! The heavy stone sinks.', 'Naku! Lumubog ang mabigat na bato.') },
       { ch: paper, name: B('paper', 'papel'), end: 'top:60%;opacity:0.15', say: B('Paper floats, then it gets wet and falls apart.', 'Lumulutang ang papel, tapos nababasa at nasisira.') },
       { ch: raft, name: B('bamboo', 'kawayan'), ok: true, end: 'top:38%', say: B('Bamboo is light and strong. It floats!', 'Magaan at matibay ang kawayan. Lumulutang ito!') }] },
     { ask: B('Now the sail. It must catch the wind.', 'Ngayon, ang layag. Dapat nitong saluhin ang hangin.'), opts: [
       { ch: net, name: B('fish net', 'lambat'), end: 'top:22%;opacity:0.2', say: B('The wind blows right through the holes.', 'Lumulusot lang ang hangin sa mga butas.') },
-      { ch: cloth, name: B('cloth', 'tela'), ok: true, end: 'top:21%', say: B('Cloth catches the wind. The raft can sail!', 'Sinasalo ng tela ang hangin. Makalalayag na ang balsa!') },
+      { ch: cloth, name: B('cloth', 'tela'), ok: true, end: 'top:21%', say: B('Cloth catches the wind. The raft can sail!', 'Sinasalo ng tela ang hangin. Makakalayag na ang balsa!') },
       { ch: wood, name: B('thick wood', 'makapal na kahoy'), end: 'top:28%;opacity:0.2', say: B('Too stiff and heavy for a sail.', 'Masyadong matigas at mabigat para maging layag.') }] }
   ];
   var build = S.scene(function (el, api) {
@@ -84,7 +84,7 @@
       });
     });
     draw();
-  }, ['use', B('We pick a material for what it can do.', 'Pumipili tayo ng materyales ayon sa kaya nitong gawin.')]);
+  }, ['use', B('Each thing is good for a different job.', 'May kani-kaniyang gamit ang bawat bagay.')]);
 
   /* How many sacks can the raft carry? Guess, then load it one sack at a time. */
   var load = S.scene(function (el, api) {
@@ -129,7 +129,7 @@
   var melt = S.scene(function (el, api) {
     var i, h = sp('&#9728;&#65039;', 88, 18, { s: 76 }), pick = [0, 0, 0, 0, 0], done = false;
     for (i = 0; i < snacks.length; i++) {
-      h += sp(snacks[i].ch, 12 + i * 16, 60, { s: snacks[i].s, act: 'tog', i: i, cls: 'sci-tap', tag: snacks[i].name, ist: low,
+      h += sp(snacks[i].ch, 12 + i * 16, 60, { s: snacks[i].s, act: 'tog', i: i, cls: 'sci-tap sci-pulse', tag: snacks[i].name, ist: low,
         into: snacks[i].m ? tf('scale(1.5,0.16)') + 'opacity:0.75;' : '' });
     }
     S.shell(el, B('Buboy left these in the hot sun. Tap the ones you think will MELT.', 'Naiwan ni Buboy ang mga ito sa mainit na araw. Pindutin ang sa tingin mo ay MATUTUNAW.'), h, S.BG.table,
@@ -137,6 +137,7 @@
     api.on('tog', function (b) {
       var n = +b.getAttribute('data-i');
       if (done) { return; }
+      S.pulse(el, '.sci-tap', false);
       pick[n] = pick[n] ? 0 : 1;
       b.className = b.className.replace(' sci-sel', '') + (pick[n] ? ' sci-sel' : '');
       S.speak(T(snacks[n].name));
@@ -154,18 +155,18 @@
         S.fin(melt.note, true);
       });
     });
-  }, ['melt', B('Heat melts some solids into liquids, like ice and chocolate.', 'Tinutunaw ng init ang ilang solid para maging likido, gaya ng yelo at tsokolate.')]);
+  }, ['melt', B('Heat melts some things, like ice and chocolate.', 'Tinutunaw ng init ang ilang bagay, gaya ng yelo at tsokolate.')]);
 
   S.chapter({
     id: 'materials',
     title: B('The Pond Lab', 'Laboratoryo sa Sapa'),
     scenes: [
-      S.story('Lola Ising', A.lola, 'The last garden bed is across the pond, and the bridge is broken! How can we send the seeds?', 'Nasa kabila ng sapa ang huling taniman, at sira ang tulay! Paano natin maihahatid ang mga buto?'),
+      S.story('Lola Ising', A.lola, 'The last garden bed is across the pond. How can we send the seeds?', 'Nasa kabila ng sapa ang huling taniman. Paano natin dadalhin ang mga buto?'),
       S.story('Tala', null, 'Let us test things in the water. Guess first: float or sink?', 'Subukan natin ang mga bagay sa tubig. Hulaan muna: lulutang o lulubog?'),
       tank,
 
       S.lab({
-        ask: B('A ball of clay sinks. Lola presses the same clay into a boat shape. What will it do?', 'Lumulubog ang bolang luwad. Hinubog ni Lola ang parehong luwad na parang bangka. Ano ang mangyayari?'),
+        ask: B('Lola presses a ball of clay into a boat shape. Will it float or sink?', 'Hinubog ni Lola ang bolang luwad na parang bangka. Lulutang ba ito o lulubog?'),
         opts: [B('Float', 'Lulutang'), B('Sink', 'Lulubog')], right: 0, bg: S.BG.pond,
         tryLabel: B('Drop them in', 'Ihulog sa tubig'),
         view: function () {
@@ -173,13 +174,13 @@
             sp(S.svg('60 24', 2.6, 1.04, '<path d="M2 3 H58 Q54 22 30 22 Q6 22 2 3 Z" fill="#b5651d"/><path d="M8 5 H52 Q48 16 30 16 Q12 16 8 5 Z" fill="#8f4d12"/>'), 70, 14, { s: 36, to: 'top:38%' });
         },
         see: B('The clay boat floats! Same clay, new shape.', 'Lumulutang ang bangkang luwad! Parehong luwad, bagong hugis.'),
-        note: ['shape', B('Shape matters. A wide, hollow shape helps things float.', 'Mahalaga ang hugis. Nakatutulong sa paglutang ang malapad at may-ukang hugis.')]
+        note: ['shape', B('Shape matters. A wide boat shape helps things float.', 'Mahalaga ang hugis. Nakakatulong sa paglutang ang malapad na hugis-bangka.')]
       }),
 
       build,
       load,
 
-      S.story('Tala', null, 'Five sacks it is! Now pack the baby plants. They need a SOFT bed.', 'Limang sako nga! Ngayon, ibalot ang mga punla. Kailangan nila ng MALAMBOT na higaan.'),
+      S.story('Tala', null, 'Now pack the baby plants. They need a SOFT bed.', 'Ngayon, ibalot ang mga punla. Kailangan nila ng MALAMBOT na higaan.'),
 
       S.find({
         ask: B('Squeeze each thing. Tap all the SOFT ones for the baby plants.', 'Pisilin ang bawat bagay. Pindutin ang lahat ng MALAMBOT para sa mga punla.'),
@@ -187,20 +188,20 @@
         bg: S.BG.table, h: 200,
         items: [
           { ch: cotton, x: 12, y: 40, s: 80, ok: true, cls: 'sci-soft', say: B('Squish! Cotton is soft.', 'Lambot! Malambot ang bulak.') },
-          { ch: A.rock, x: 28, y: 68, s: 70, cls: 'sci-hard', say: B('Tok tok! Stone is hard. It keeps its shape.', 'Tok tok! Matigas ang bato. Hindi nagbabago ang hugis nito.') },
+          { ch: A.rock, x: 28, y: 68, s: 70, cls: 'sci-hard', say: B('Tok tok! Stone is hard.', 'Tok tok! Matigas ang bato.') },
           { ch: pillow, x: 44, y: 38, s: 86, ok: true, cls: 'sci-soft', say: B('Squish! A pillow is soft.', 'Lambot! Malambot ang unan.') },
           { ch: wood, x: 60, y: 68, s: 76, cls: 'sci-hard', say: B('Tok tok! Wood is hard.', 'Tok tok! Matigas ang kahoy.') },
-          { ch: sponge, x: 76, y: 38, s: 80, ok: true, cls: 'sci-soft', say: B('Squish! A sponge is soft. It springs back.', 'Lambot! Malambot ang espongha. Bumabalik ito sa hugis.') },
+          { ch: sponge, x: 76, y: 38, s: 80, ok: true, cls: 'sci-soft', say: B('Squish! A sponge is soft.', 'Lambot! Malambot ang espongha.') },
           { ch: '&#128273;', x: 90, y: 68, s: 56, cls: 'sci-hard', say: B('Tok tok! A metal key is hard.', 'Tok tok! Matigas ang susing bakal.') }
         ],
-        note: ['hard', B('Some materials are hard. Some are soft and can be squeezed.', 'May mga bagay na matigas. May malambot na napipisil.')]
+        note: ['hard', B('Some things are hard. Some are soft and can be squeezed.', 'May mga bagay na matigas. May malambot na napipisil.')]
       }),
 
-      S.story('Buboy', A.buboy, 'Phew, it is hot! I brought snacks for everyone. Oh no, I left them in the sun!', 'Ang init! May dala akong meryenda para sa lahat. Naku, naiwan ko sa arawan!'),
+      S.story('Buboy', A.buboy, 'It is so hot! Oh no, I left our snacks in the sun!', 'Ang init! Naku, naiwan ko sa arawan ang meryenda natin!'),
       melt,
 
       S.lab({
-        ask: B('Buboy pours the melted ice candy into a bag. He puts it in the freezer all night. What will it be?', 'Ibinuhos ni Buboy sa supot ang natunaw na ice candy. Inilagay niya ito sa freezer buong gabi. Ano ang mangyayari?'),
+        ask: B('The melted ice candy goes in the freezer all night. What will it be?', 'Buong gabi sa freezer ang natunaw na ice candy. Ano ang mangyayari dito?'),
         opts: [B('Hard ice candy', 'Matigas na ice candy'), B('Still juice', 'Juice pa rin'), B('Hot soup', 'Mainit na sabaw')], right: 0, bg: S.BG.table,
         tryLabel: B('Wait all night', 'Maghintay buong gabi'),
         view: function () {
@@ -211,16 +212,16 @@
         },
         wait: 3000,
         see: B('It froze hard again! Cold turned the juice back into ice candy.', 'Tumigas ulit ito! Ginawa ulit ng lamig na ice candy ang juice.'),
-        note: ['freeze', B('Cold freezes liquids into solids. Heat melts them again.', 'Pinatitigas ng lamig ang likido. Tinutunaw ulit ito ng init.')]
+        note: ['freeze', B('Cold makes water hard, like ice. Heat melts it again.', 'Pinapatigas ng lamig ang tubig, gaya ng yelo. Tinutunaw ulit ito ng init.')]
       }),
 
       S.imagine(A.e('&#128095;'), 'Imagine your slippers were made of stone. What would happen?', 'Isipin mong gawa sa bato ang tsinelas mo. Ano ang mangyayari?', [
-        ['Too heavy to walk', 'Mabigat ilakad', 'Yes! Stone is heavy. Rubber is light.', 'Oo! Mabigat ang bato. Magaan ang goma.'],
-        ['My feet would hurt', 'Sasakit ang paa ko', 'Yes! Stone is hard. Rubber is soft and bends.', 'Oo! Matigas ang bato. Malambot at nababaluktot ang goma.'],
-        ['They would sink', 'Lulubog ang mga ito', 'Yes! Stone sinks. Rubber slippers float.', 'Oo! Lumulubog ang bato. Lumulutang ang tsinelas na goma.']
+        ['Too heavy to walk', 'Mabigat ilakad', 'Yes! Stone is heavy, but rubber is light.', 'Oo! Mabigat ang bato, pero magaan ang goma.'],
+        ['My feet would hurt', 'Sasakit ang paa ko', 'Yes! Stone is hard, but rubber is soft.', 'Oo! Matigas ang bato, pero malambot ang goma.'],
+        ['They would sink', 'Lulubog ang mga ito', 'Yes! Stone sinks, but rubber slippers float.', 'Oo! Lumulubog ang bato, pero lumulutang ang tsinelas na goma.']
       ]),
 
-      S.story('Ulap', A.ulap(2, true), 'The warm sun lifts tiny bits of pond water up to me. I am getting bigger!', 'Inaangat ng mainit na araw ang maliliit na patak ng tubig papunta sa akin. Lumalaki na ako!')
+      S.story('Ulap', A.ulap(2, true), 'The sun lifts tiny drops of water up to me. I am getting bigger!', 'Inaangat ng araw ang maliliit na patak ng tubig papunta sa akin. Lumalaki na ako!')
     ]
   });
 }());

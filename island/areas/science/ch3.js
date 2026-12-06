@@ -10,9 +10,12 @@
 
   /* How does it move? Look at the body, pick the move, watch it go home. */
   var MOV = [B('Hop', 'Talon'), B('Fly', 'Lipad'), B('Swim', 'Langoy'), B('Crawl', 'Gapang'), B('Walk', 'Lakad')];
+  var NOPE = [B('A hop will not get it there.', 'Hindi ito makakarating sa patalon-talon.'), B('No wings, so it cannot fly!', 'Walang pakpak, kaya hindi makalipad!'),
+    B('There is no water to swim in here.', 'Walang tubig na malalanguyan dito.'), B('Crawling on its belly is not its way.', 'Hindi ito gumagapang sa tiyan.'),
+    B('Walking will not work for this one.', 'Hindi puwede ang paglakad dito.')];
   var movers = [
     { ch: '&#128056;', mv: 0, y: 78, home: '&#127807;', bg: S.BG.garden, ask: B('The frog has strong back legs. How will it cross the grass?', 'May malalakas na paa sa likod ang palaka. Paano ito tatawid sa damuhan?'), yes: B('Hop, hop! Strong legs push the frog up.', 'Talon, talon! Itinutulak ng malalakas na paa ang palaka.') },
-    { ch: flip('&#128038;'), mv: 1, y: 70, top: 22, home: '&#127795;', hy: 40, bg: S.BG.garden, ask: B('The maya has two wings. How will it reach the tree top?', 'May dalawang pakpak ang maya. Paano ito makararating sa tuktok ng puno?'), yes: B('Flap, flap! Wings lift the bird into the air.', 'Pagaspas! Inaangat ng mga pakpak ang ibon sa hangin.') },
+    { ch: flip('&#128038;'), mv: 1, y: 70, top: 22, home: '&#127795;', hy: 40, bg: S.BG.garden, ask: B('The maya has two wings. How will it reach the tree top?', 'May dalawang pakpak ang maya. Paano ito makakarating sa tuktok ng puno?'), yes: B('Flap, flap! Wings lift the bird into the air.', 'Pagaspas! Inaangat ng mga pakpak ang ibon sa hangin.') },
     { ch: flip('&#128031;'), mv: 2, y: 70, home: '&#127807;', bg: S.BG.pond, ask: B('The fish has fins and a tail. How will it cross the pond?', 'May mga palikpik at buntot ang isda. Paano ito tatawid sa sapa?'), yes: B('Swish! Fins and tail push the fish through water.', 'Wiswis! Itinutulak ng palikpik at buntot ang isda sa tubig.') },
     { ch: flip('&#128013;'), mv: 3, y: 80, home: A.rock, bg: S.BG.garden, ask: B('The snake has no legs at all. How will it go home?', 'Walang paa ang ahas. Paano ito uuwi?'), yes: B('It crawls on its belly, bending left and right.', 'Gumagapang ito sa tiyan, paliko-liko.') },
     { ch: flip('&#128003;'), mv: 4, y: 76, home: '&#127806;', bg: S.BG.garden, ask: B('Kiko has four strong legs. How will he go to the rice field?', 'May apat na malalakas na paa si Kiko. Paano siya pupunta sa palayan?'), yes: B('Step, step, step. Legs carry Kiko along.', 'Hakbang, hakbang. Dinadala si Kiko ng kaniyang mga paa.') }
@@ -43,7 +46,8 @@
       } else {
         if (!missed) { missed = true; api.mistake(); }
         S.wiggle(b, 'sci-no');
-        S.fb(B('Hmm, look at its body again.', 'Hmm, tingnan ulit ang katawan nito.'), false);
+        S.wiggle(S.$('sciA'), 'sci-no');
+        S.fb(NOPE[n], false);
       }
     });
     draw();
@@ -53,7 +57,7 @@
     id: 'animals',
     title: B('Animal Neighbors', 'Mga Kapitbahay na Hayop'),
     scenes: [
-      S.story('Kiko', A.kiko, 'Ungaa! I am Kiko the carabao. The gray sky scared my friends. Now they are lost!', 'Ungaa! Ako si Kiko, ang kalabaw. Natakot sa abong langit ang mga kaibigan ko. Naligaw sila!'),
+      S.story('Kiko', A.kiko, 'I am Kiko the carabao. My animal friends are lost!', 'Ako si Kiko, ang kalabaw. Naligaw ang mga kaibigan kong hayop!'),
 
       S.match({
         ask: B('Take each animal home. Tap an animal, then tap its home.', 'Iuwi ang bawat hayop. Pindutin ang hayop, tapos ang tirahan nito.'),
@@ -74,7 +78,7 @@
       }),
 
       S.lab({
-        ask: B('It is a very hot noon. Kiko lies down in the mud. What will the mud do?', 'Napakainit ng tanghali. Humiga si Kiko sa putik. Ano ang gagawin ng putik?'),
+        ask: B('It is a hot noon, and Kiko lies in the mud. What will the mud do?', 'Mainit ang tanghali, at humiga si Kiko sa putik. Ano ang gagawin ng putik?'),
         opts: [B('Cool him down', 'Palalamigin siya'), B('Make him hotter', 'Paiinitin siya'), B('Nothing', 'Wala')], right: 0,
         view: function () {
           return sp('&#9728;&#65039;', 14, 20, { s: 70 }) + sp(blob(210, 60, 'background:#8a6238'), 70, 84, { s: 20 }) +
@@ -82,7 +86,7 @@
             sp('&#128154;', 82, 48, { s: 40, st: 'opacity:0;' + late, to: 'opacity:1' });
         },
         wait: 2600,
-        see: B('Ahh! The wet mud cools Kiko\'s skin.', 'Ahh! Pinalalamig ng basang putik ang balat ni Kiko.'),
+        see: B('Ahh! The wet mud cools Kiko\'s skin.', 'Ahh! Pinapalamig ng basang putik ang balat ni Kiko.'),
         note: ['home', B('An animal\'s home gives it food, water and a safe place.', 'Ang tirahan ng hayop ay nagbibigay ng pagkain, tubig at ligtas na lugar.')]
       }),
 
@@ -121,7 +125,7 @@
           { ch: '&#127806;', x: 69, y: 86, to: 3, say: B('Hens peck at rice grains. They eat worms too!', 'Tumutuka ng palay ang inahin. Kumakain din sila ng bulate!') },
           { ch: '&#127820;', x: 88, y: 86, to: 1, say: B('Monkeys love fruit.', 'Mahilig sa prutas ang unggoy.') }
         ],
-        note: ['food', B('Some animals eat plants. Some eat animals. Some eat both.', 'May hayop na kumakain ng halaman. May kumakain ng hayop. May kumakain ng pareho.')]
+        note: ['food', B('Some animals eat plants. Others eat animals, or both.', 'May hayop na halaman ang kinakain. Ang iba, hayop o pareho.')]
       }),
 
       S.lab({
