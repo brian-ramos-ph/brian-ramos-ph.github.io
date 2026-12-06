@@ -165,6 +165,59 @@
     S('ben', K.pic.duo('&#128104;', '&#128666;'), 'Big news! The school wants snacks for its fiesta. Tomorrow I will bring a very big delivery!', 'May balita! Gusto ng paaralan ng meryenda para sa pista nila. Bukas, magdadala ako ng napakalaking deliveri!')
   ]);
 
+  /* ===== 4. The Big Delivery: adding and taking away with regrouping, up to hundreds ===== */
+  var openHint = x('Count the bags and the loose ones again. You can open a bag!', 'Bilangin ulit ang mga supot at piraso. Puwede kang magbukas ng supot!');
+  chapter('delivery', 'The Big Delivery', 'Ang Malaking Deliveri', [
+    S('ben', K.pic.duo('&#128104;', '&#128666;'), 'Here is the big delivery! Boxes, bags and loose packs. Help me count them all.', 'Heto na ang malaking deliveri! Mga kahon, supot at piraso. Tulungan mo akong bilangin lahat.'),
+    K.frame({ who: 'nena', a: 8, b: 5,
+      text: x('8 eggs here and 5 eggs there. Tap the eggs on the right to fill the first tray.', 'May 8 itlog dito at 5 itlog doon. Pindutin ang mga itlog sa kanan para mapuno ang unang tray.'),
+      ask: { text: x('One full tray and some more. How many eggs in all?', 'Isang punong tray at may sobra pa. Ilan lahat ang itlog?'), hint: x('A full tray is 10. Count on from 10.', '10 ang punong tray. Ituloy ang bilang mula 10.') },
+      win: x('8 + 5 is the same as 10 + 3. That is 13!', 'Ang 8 + 5 ay katulad ng 10 + 3. 13 iyon!') }),
+    K.join({ who: 'ben', a: 26, b: 17, item: 'juice',
+      text: x('26 juice packs came this morning. 17 more came just now.', '26 na juice ang dumating kaninang umaga. 17 pa ang kadarating lang.'),
+      ask: { text: x('How many juice packs in all?', 'Ilan lahat ang juice?') },
+      win: x('26 + 17 = 43. The loose ones made a new bag of ten!', '26 + 17 = 43. Nakabuo ng bagong supot ang mga piraso!') }),
+    K.join({ who: 'nena', a: 38, b: 25, item: 'cookie',
+      text: x('I had 38 cookies. Mang Ben brought 25 more.', 'May 38 akong biskwit. Nagdala pa si Mang Ben ng 25.'),
+      ask: { text: x('How many cookies now?', 'Ilan na ang biskwit ngayon?') },
+      win: x('38 + 25 = 63.', '38 + 25 = 63.') }),
+    K.take({ who: 'maya', t: 3, o: 2, n: 15, item: 'candy', to: x('Maya\'s bag', 'Supot ni Maya'), hint: openHint,
+      text: x('Our badminton team wants 15 candies. I see 32 on the shelf.', 'Gusto ng badminton team namin ng 15 kendi. May 32 sa istante.'),
+      ask: { text: x('How many candies are left on the shelf?', 'Ilang kendi ang natira sa istante?') },
+      win: x('32 − 15 = 17. You opened a ten to do it!', '32 − 15 = 17. Nagbukas ka ng isang sampuan para magawa iyan!') }),
+    S('kiko', K.pic.duo('&#128102;', '&#127850;'), 'The skate park has a contest today! We need 28 cookies for the skaters.', 'May paligsahan sa skate park ngayon! Kailangan namin ng 28 biskwit para sa mga skater.'),
+    K.take({ who: 'kiko', t: 5, o: 3, n: 28, item: 'cookie', to: x('Kiko\'s box', 'Kahon ni Kiko'), hint: openHint,
+      text: x('There are 53 cookies. Please give me 28.', 'May 53 biskwit. Pabili po ng 28.'),
+      ask: { text: x('How many cookies are left?', 'Ilang biskwit ang natira?') },
+      win: x('53 − 28 = 25.', '53 − 28 = 25.') }),
+    K.hop({ who: 'kiko', start: 36, delta: -12, jumps: [-10, -1, 1, 10],
+      text: x('Now I skate to the park. I am at house 36. The park is 12 houses back.', 'Pupunta na ako sa park. Nasa bahay 36 ako. 12 bahay pabalik ang park.'),
+      win: x('36 − 12 = 24. One ten back, then two ones.', '36 − 12 = 24. Isang sampu pabalik, tapos dalawang isa.') }),
+    K.join({ who: 'ben', a: 86, b: 47, item: 'candy',
+      text: x('Now the candy. 86 on the shelf and 47 in my truck. Fill bags, then a box!', 'Ngayon, ang kendi. 86 sa istante at 47 sa trak ko. Punuin ang mga supot, tapos ang kahon!'),
+      ask: { text: x('How many candies in all?', 'Ilan lahat ang kendi?'), hint: x('Ten loose ones fill a bag. Ten bags fill a box of 100.', 'Sampung piraso ang pupuno sa supot. Sampung supot ang pupuno sa kahon na 100.') },
+      win: x('86 + 47 = 133. One hundred, three tens, three ones.', '86 + 47 = 133. Isang daanan, tatlong sampuan, tatlong isahan.') }),
+    K.build({ who: 'ben', n: 215, item: 'candy', units: [100, 10, 1], to: x('Truck', 'Trak'),
+      text: x('The far village wants 215 candies. Load my truck!', 'Gusto ng malayong nayon ng 215 kendi. Ikarga sa trak ko!'),
+      win: x('2 hundreds, 1 ten and 5 ones make 215.', 'Ang 2 daanan, 1 sampuan at 5 isahan ay 215.') }),
+    K.join({ who: 'nena', a: 145, b: 138, item: 'lolli',
+      text: x('Two big orders of lollipops: 145 and 138.', 'Dalawang malaking order ng lollipop: 145 at 138.'),
+      ask: { text: x('How many lollipops in all?', 'Ilan lahat ang lollipop?') },
+      win: x('145 + 138 = 283.', '145 + 138 = 283.') }),
+    K.take({ who: 'nena', h: 1, t: 5, n: 60, item: 'juice', to: x('School cart', 'Kariton ng paaralan'),
+      hint: x('You need 6 bags of ten. Open the box to get more bags!', 'Kailangan mo ng 6 na supot na tig-10. Buksan ang kahon para dumami ang supot!'),
+      text: x('The school takes 60 juice packs. We have 150.', 'Kukuha ang paaralan ng 60 juice. May 150 tayo.'),
+      ask: { text: x('How many juice packs are left?', 'Ilang juice ang natira?') },
+      win: x('150 − 60 = 90. A box of 100 is ten bags of ten.', '150 − 60 = 90. Ang kahon na 100 ay sampung supot na tig-10.') }),
+    K.ask({ who: 'ben', open: true, fixed: true,
+      text: x('The far village is across the river, and the old bridge is broken. Imagine my truck cannot cross. What would happen?', 'Nasa kabila ng ilog ang malayong nayon, at sira ang lumang tulay. Isipin mong hindi makatawid ang trak ko. Ano ang mangyayari?'),
+      options: [
+        { label: x('The village gets no food', 'Walang pagkain ang nayon'), reply: x('That would be sad. We must find a way.', 'Nakakalungkot iyon. Dapat tayong humanap ng paraan.') },
+        { label: x('You carry it across by hand', 'Bubuhatin mo patawid'), reply: x('Oof! 215 candies are heavy.', 'Naku! Mabigat ang 215 kendi.') },
+        { label: x('We should fix the bridge', 'Dapat ayusin ang tulay'), reply: x('Yes! Let us do that soon.', 'Oo! Gawin natin iyan sa susunod.') }] }),
+    S('sela', K.pic.duo('&#128117;', '&#127841;'), 'All this work makes people hungry! I will open my kakanin stall again. Will you help me tomorrow?', 'Nakakagutom ang trabahong ito! Bubuksan ko ulit ang puwesto ko ng kakanin. Tutulungan mo ba ako bukas?')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },
