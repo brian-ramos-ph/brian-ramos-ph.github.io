@@ -265,6 +265,57 @@
     S('tala', I.art.emoji('&#128347;'), 'Uh-oh. People ask, "What time does the market open?" But the big market clock has stopped!', 'Naku. Nagtatanong ang mga tao, "Anong oras bubukas ang palengke?" Pero huminto ang malaking orasan ng palengke!')
   ]);
 
+  /* ===== 6. The Market Clock: hours, half hours, quarters, five minutes; a first pattern ===== */
+  var F = { r: K.flag('#e05a7a'), y: K.flag('#ffc928'), b: K.flag('#2f9bd6'), g: K.flag('#3fa66b') };
+  chapter('clock', 'The Market Clock', 'Ang Orasan ng Palengke', [
+    S('nena', I.art.emoji('&#128347;'), 'When the clock is right, everyone knows when to come. Let us set it together.', 'Kapag tama ang orasan, alam ng lahat kung kailan pupunta. Itakda natin ito.'),
+    K.clock({ who: 'nena', h: 6, m: 0,
+      text: x('The market opens at 6 o\'clock. Tap the arrows. Move the short hand to 6.', 'Alas-6 bumubukas ang palengke. Pindutin ang mga arrow. Ilipat ang maikling kamay sa 6.'),
+      win: x('6:00. The short hand tells the hour.', '6:00. Ang maikling kamay ang nagsasabi ng oras.') }),
+    K.clock({ who: 'ben', mode: 'read', h: 9, m: 0,
+      text: x('My truck comes when the clock looks like this. Set the sign to the same time.', 'Dumarating ang trak ko kapag ganito ang orasan. Itakda ang karatula sa parehong oras.'),
+      win: x('9:00. Nine o\'clock!', '9:00. Alas-nuwebe!') }),
+    K.clock({ who: 'sela', h: 7, m: 30, from: { h: 7, m: 0 }, step: 30,
+      text: x('My pandesal is ready at 7:30. Use the red arrows. The long hand points to 6 for half past.', 'Luto na ang pandesal ko nang 7:30. Gamitin ang pulang arrow. Nakaturo sa 6 ang mahabang kamay kapag kalahating oras.'),
+      win: x('7:30 is half past seven.', 'Ang 7:30 ay alas-siyete y medya.') }),
+    K.clock({ who: 'maya', mode: 'read', h: 10, m: 30, step: 30,
+      text: x('I buy my snack when the clock looks like this. What time is it? Set the sign.', 'Bumibili ako ng meryenda kapag ganito ang orasan. Anong oras ito? Itakda ang karatula.'),
+      hint: x('The short hand is between 10 and 11. The long hand is on 6.', 'Nasa pagitan ng 10 at 11 ang maikling kamay. Nasa 6 ang mahabang kamay.'),
+      win: x('10:30. Half past ten.', '10:30. Alas-diyes y medya.') }),
+    K.stones({ who: 'nena', cls: 'wide',
+      seq: [{ l: '&#127749; 6:00 AM' }, { l: '&#128666; 9:00 AM' }, { l: '&#127834; 12:00' }, { l: '&#127841; 3:00 PM' }, { l: '&#127769; 6:00 PM' }],
+      text: x('This is our market day. Tap the times in order, from morning to evening.', 'Ito ang araw natin sa palengke. Pindutin ang mga oras nang sunod-sunod, mula umaga hanggang gabi.'),
+      win: x('Open at 6 in the morning, close at 6 in the evening.', 'Bukas nang alas-6 ng umaga, sarado nang alas-6 ng gabi.') }),
+    K.clock({ who: 'kiko', h: 8, m: 15, from: { h: 8, m: 0 }, step: 15,
+      text: x('My skate lesson is at 8:15. The long hand points to 3 for a quarter past.', 'Alas-8:15 ang skate lesson ko. Nakaturo sa 3 ang mahabang kamay kapag labinlimang minuto.'),
+      win: x('8:15. A quarter past eight.', '8:15. Labinlimang minuto makalipas ang alas-otso.') }),
+    K.clock({ who: 'nena', mode: 'read', h: 4, m: 45, step: 15,
+      text: x('The ice candy man comes at this time. Set the sign.', 'Ganitong oras dumarating ang nagtitinda ng ice candy. Itakda ang karatula.'),
+      hint: x('The long hand is on 9. Count by fives to 9: that is 45 minutes.', 'Nasa 9 ang mahabang kamay. Magbilang nang lima-lima hanggang 9: 45 minuto iyon.'),
+      win: x('4:45. A quarter to five.', '4:45. Labinlimang minuto bago mag-alas-singko.') }),
+    K.clock({ who: 'maya', h: 2, m: 25, from: { h: 2, m: 0 }, step: 5,
+      text: x('Badminton practice starts at 2:25. Each number is 5 minutes for the long hand. Count by fives!', 'Alas-2:25 ang simula ng badminton. 5 minuto ang bawat bilang para sa mahabang kamay. Magbilang nang lima-lima!'),
+      win: x('5, 10, 15, 20, 25. It is 2:25!', '5, 10, 15, 20, 25. Alas-2:25 na!') }),
+    K.clock({ who: 'sela', h: 3, m: 30, from: { h: 3, m: 0 }, step: 10, sign: false,
+      text: x('The bibingka goes in the oven at 3:00. It bakes for 30 minutes. Move the clock to when it is done.', 'Ilalagay ang bibingka sa pugon nang 3:00. 30 minuto itong lulutuin. Ilipat ang orasan sa oras na luto na ito.'),
+      hint: x('30 minutes is half an hour. The long hand goes halfway around, to 6.', 'Kalahating oras ang 30 minuto. Iikot ang mahabang kamay hanggang 6.'),
+      win: x('3:00 and 30 minutes more is 3:30.', 'Ang 3:00 at 30 minuto pa ay 3:30.') }),
+    K.clock({ who: 'ben', h: 11, m: 0, from: { h: 9, m: 0 }, step: 30, sign: false,
+      text: x('I leave at 9:00. The trip to the city takes 2 hours. Show the time I arrive.', 'Aalis ako nang 9:00. 2 oras ang biyahe papuntang lungsod. Ipakita ang oras ng dating ko.'),
+      hint: x('Start at 9. Two hours later: 10, 11.', 'Magsimula sa 9. Pagkalipas ng dalawang oras: 10, 11.'),
+      win: x('9:00 and 2 hours more is 11:00.', 'Ang 9:00 at 2 oras pa ay 11:00.') }),
+    K.pattern({ who: 'kiko', seq: ['r', 'y', 'r', 'y', 'r', 'y', 'r', 'y'], show: 4, tiles: F, extra: ['b'],
+      text: x('The clock works! Let us dress up the tower with flags. Finish my pattern.', 'Gumagana na ang orasan! Lagyan natin ng banderitas ang tore. Tapusin ang pattern ko.'),
+      win: x('Pink, yellow, pink, yellow. It repeats!', 'Rosas, dilaw, rosas, dilaw. Paulit-ulit!') }),
+    K.ask({ who: 'tala', open: true, fixed: true,
+      text: x('Imagine the market had no clock at all. What would happen?', 'Isipin mong walang orasan ang palengke. Ano kaya ang mangyayari?'),
+      options: [
+        { label: x('People would come too early', 'Masyadong maaga darating ang mga tao'), reply: x('And they would wait a long time.', 'At matagal silang maghihintay.') },
+        { label: x('The bread might burn', 'Baka masunog ang tinapay'), reply: x('Yes! Bakers need to watch the time.', 'Oo! Kailangang bantayan ng panadero ang oras.') },
+        { label: x('We could look at the sun', 'Puwedeng tingnan ang araw'), reply: x('Clever! People did that long ago.', 'Ang galing! Ganyan ang ginagawa noong unang panahon.') }] }),
+    S('ben', K.pic.bridge(false), 'The clock is ticking, but the far village still cannot come. The bridge is broken! Tomorrow we fix it.', 'Tumatakbo na ang orasan, pero hindi pa rin makapunta ang malayong nayon. Sira ang tulay! Bukas, aayusin natin ito.')
+  ]);
+
   I.registerArea({
     id: 'math',
     name: { en: 'The Market', fil: 'Ang Palengke' },

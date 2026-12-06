@@ -266,3 +266,5 @@ button.mk-slot { background: #e9d9b8; }
 .mk-packer .mk-bigs { min-height: 80px; }
 .mk-it.mk-add { width: auto; height: auto; min-height: 76px; line-height: 1; padding: 4px 14px 4px 10px; margin: 4px 8px; background: #fff; border-radius: 16px; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.18); box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
 .mk-add i { font-style: normal; font-size: 34px; font-weight: bold; color: #24804a; vertical-align: middle; margin-right: 2px; }
+.mk-field.wide .mk-stone { min-width: 230px; font-size: 26px; }
+.mk-field.wide .mk-stone .mk-em, .mk-step .mk-em { font-size: 26px; }
