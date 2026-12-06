@@ -1,0 +1,98 @@
+/* Isla Liwanag - The Village. Old iPad Safari: no variables, no grid, no gap; flexbox has -webkit- prefixes. */
+.v-stage { padding: 4px 0 0; }
+.v-who { display: inline-block; vertical-align: middle; margin: 0 4px; }
+.v-g3 svg { -webkit-filter: grayscale(1); filter: grayscale(1); }
+.v-g2 svg { -webkit-filter: grayscale(0.66); filter: grayscale(0.66); }
+.v-g1 svg { -webkit-filter: grayscale(0.33); filter: grayscale(0.33); }
+.v-em { font-size: 64px; line-height: 1.1; vertical-align: middle; margin: 0 6px; }
+.v-bub { padding: 10px 14px 8px; margin: 6px auto; max-width: 94%; }
+.v-line { display: block; width: 100%; min-height: 60px; margin: 0; padding: 6px 8px; border: 0; background: none; font-size: 26px; font-weight: bold; line-height: 1.3; text-align: center; white-space: normal; }
+.v-line.good { color: #24804a; }
+.v-line.warn { color: #b0552b; }
+.v-spk { font-size: 16px; opacity: 0.6; white-space: nowrap; }
+.v-fb { min-height: 20px; margin: 4px 10px; }
+.v-fb .v-line { font-size: 23px; min-height: 44px; }
+.v-tip { font-size: 18px; color: #5b7284; margin: 6px; }
+.v-step { font-size: 16px; color: #5b7284; margin: 2px; }
+
+/* options, tiles, paths */
+.v-opts, .v-grid, .v-paths, .v-bins { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-justify-content: center; justify-content: center; -webkit-align-items: stretch; align-items: stretch; padding: 2px 4px; }
+.v-opt, .v-tile, .v-path, .v-bin { min-height: 64px; margin: 7px; padding: 10px 14px; font-size: 23px; line-height: 1.2; vertical-align: top; }
+.v-opt { min-width: 170px; max-width: 320px; }
+.v-tile { width: 168px; }
+.v-path { width: 330px; max-width: 46%; border: 4px solid #fff; }
+.v-path.cur { border-color: #ffb629; }
+.v-bin { width: 250px; max-width: 46%; border: 4px dashed #8fb2c8; position: relative; }
+.v-oi { display: block; font-size: 46px; line-height: 1.15; }
+.v-oi svg { vertical-align: middle; }
+.v-ot { display: block; }
+.v-opt.good, .v-tile.good, .v-path.good, .v-bin.good { background: #58c47a; color: #fff; }
+.v-opt.bad, .v-tile.bad { background: #f1d9c9; }
+.v-opt[disabled].good, .v-tile[disabled].good, .v-bin[disabled] { opacity: 1; }
+.v-tick { position: absolute; margin: -8px 0 0 6px; font-size: 16px; }
+.v-cnt { position: absolute; right: 6px; top: 4px; font-size: 16px; color: #5b7284; }
+.v-out { display: inline-block; max-width: 94%; margin: 4px auto; padding: 6px 12px; background: #fff8dc; border: 3px dashed #e6c65c; border-radius: 22px; }
+.v-card { display: inline-block; min-width: 300px; max-width: 92%; margin: 4px auto 6px; padding: 8px 14px; background: #fff3cf; border-radius: 18px; -webkit-box-shadow: 0 3px 0 rgba(0,0,0,0.12); box-shadow: 0 3px 0 rgba(0,0,0,0.12); }
+.v-card.done { opacity: 0.6; }
+.v-dots { margin: 2px 0; }
+.v-dot { font-size: 24px; color: #9fb3c0; margin: 0 2px; }
+.v-dot.on { color: #f59a00; }
+
+/* body map */
+.v-split { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; }
+.v-fig { position: relative; width: 210px; height: 350px; margin: 0 16px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.v-side { width: 440px; max-width: 100%; }
+.v-side .v-line { font-size: 24px; min-height: 48px; text-align: left; }
+.v-spot { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0; border-radius: 50%; border: 4px solid #ffb629; background: rgba(255,246,201,0.92); font-size: 28px; font-weight: bold; line-height: 50px; color: #b07a00; -webkit-animation: vpulse 1.4s infinite; animation: vpulse 1.4s infinite; }
+.v-spot.on { -webkit-animation: none; animation: none; border-color: #58c47a; background: #fff; }
+.v-spot svg { vertical-align: middle; }
+@-webkit-keyframes vpulse { 0% { -webkit-transform: scale(1); } 50% { -webkit-transform: scale(1.14); } 100% { -webkit-transform: scale(1); } }
+@keyframes vpulse { 0% { transform: scale(1); } 50% { transform: scale(1.14); } 100% { transform: scale(1); } }
+
+/* breathing */
+.v-brbox { height: 220px; padding-top: 60px; }
+.v-br { width: 100px; height: 100px; margin: 0 auto; border-radius: 50%; background: #ffc9d9; border: 6px solid #e05a7a; line-height: 88px; font-size: 40px; color: #7a2540; -webkit-transition: -webkit-transform 4s linear; transition: transform 4s linear; }
+.v-br.big { -webkit-transform: scale(2.2); transform: scale(2.2); }
+.v-br b { display: inline-block; }
+.v-br.big b { -webkit-transform: scale(0.6); transform: scale(0.6); }
+.v-brbtn { background: #dff1ff; color: #14507f; }
+
+/* order and phrases */
+.v-slots { display: inline-block; text-align: left; min-width: 320px; max-width: 94%; }
+.v-slot { min-height: 50px; margin: 4px 0; padding: 4px 10px; border: 3px dashed #8fb2c8; border-radius: 14px; background: #f4fbff; font-size: 20px; }
+.v-slot.full { border-style: solid; background: #e2f6e8; border-color: #58c47a; }
+.v-slot .v-line { display: inline; width: auto; min-height: 0; font-size: 20px; padding: 0; }
+.v-si { font-size: 26px; }
+.v-si svg { height: 30px; width: auto; }
+.v-strip { padding: 6px; }
+.v-pslot { display: inline-block; min-width: 110px; min-height: 60px; margin: 4px; padding: 6px 12px; font-size: 22px; font-weight: bold; border: 4px dashed #8fb2c8; border-radius: 14px; background: #f4fbff; vertical-align: middle; }
+.v-pslot.full { border-style: solid; background: #fff; }
+.v-pslot.good { background: #58c47a; border-color: #3d9d5c; color: #fff; }
+.v-word2 { min-height: 60px; font-size: 22px; background: #fff3cf; margin: 6px; padding: 10px 16px; }
+
+/* counting and meters */
+.v-num { font-size: 64px; font-weight: bold; line-height: 1; color: #2f6f9c; }
+.v-word { font-size: 24px; font-weight: bold; }
+.v-drum { border: 0; background: none; padding: 6px 30px; min-height: 80px; }
+.v-drum:active { -webkit-transform: scale(0.92); transform: scale(0.92); }
+.v-meter { margin: 4px 0; }
+.v-seg { display: inline-block; width: 54px; height: 30px; margin: 0 2px; border-radius: 8px; font-size: 18px; font-weight: bold; line-height: 30px; color: #fff; }
+
+/* lanterns */
+.v-parol { border: 0; background: none; padding: 0 10px; vertical-align: middle; }
+.v-parol:active { -webkit-transform: scale(0.94); transform: scale(0.94); }
+.v-wordsrow { min-height: 20px; }
+.v-fw { background: #fff6c9; font-size: 22px; min-height: 60px; }
+
+@media (max-width: 600px) {
+  .v-line { font-size: 21px; }
+  .v-opt, .v-tile, .v-path, .v-bin { font-size: 17px; }
+  .v-tile { width: 130px; }
+  .v-em { font-size: 44px; }
+}
+.v-path { position: relative; }
+
+/* chapter 1: singing */
+.v-notes { padding: 10px 0; }
+.v-note { width: 104px; height: 104px; margin: 8px; border-radius: 50%; border: 5px solid #fff; color: #fff; font-size: 40px; opacity: 0.45; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.18); box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
+.v-note.glow { opacity: 1; border-color: #ffe066; -webkit-animation: vpulse 1s infinite; animation: vpulse 1s infinite; }
