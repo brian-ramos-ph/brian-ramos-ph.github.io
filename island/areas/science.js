@@ -237,9 +237,9 @@
       var i, h = '', left = 0, missed = {};
       for (i = 0; i < c.items.length; i++) {
         if (c.items[i].ok) { left++; }
-        h += sp(c.items[i].ch, c.items[i].x, c.items[i].y, { s: c.items[i].s || 54, act: 'hit', i: i, cls: 'sci-tap' + (c.gray ? ' sci-gray' : ''), tag: c.items[i].tag });
+        h += sp(c.items[i].ch, c.items[i].x, c.items[i].y, { s: c.items[i].s || 54, act: 'hit', i: i, cls: 'sci-tap' + (c.gray ? ' sci-gray' : '') + (c.items[i].cls ? ' ' + c.items[i].cls : ''), tag: c.items[i].tag });
       }
-      shell(el, c.ask, h, c.bg, '', c.h);
+      shell(el, c.ask, (c.extra || '') + h, c.bg, '', c.h);
       api.on('hit', function (b) {
         var it = c.items[+b.getAttribute('data-i')];
         if (it.ok) {
@@ -403,7 +403,7 @@
       for (k in (d.n || {})) { if (d.n.hasOwnProperty(k)) { total++; } }
       el.innerHTML = '<div class="sci-book"><h2 class="sci-bt">&#128211; ' + E(T(W.book)) + '</h2>' + h +
         '<p class="sci-q">' + E(T(W.pages)) + ': <b>' + total + '</b></p></div>' +
-        '<div class="sci-bow">' + S.rainbow(Math.min(idx + 1, 7), 260) + '</div>' +
+        '<div class="sci-bow">' + S.rainbow(Math.min(idx + 1, 7), 210) + '</div>' +
         (idx < 7 ? line(T(W.color) + ': ' + T(RNAME[idx]), 'sci-good') : line(W.full, 'sci-good')) +
         '<div class="row"><button class="btn big go" data-act="next">' + E(T(I.L.next)) + ' &#9654;</button></div>';
       if (idx < 7) { $('custom').querySelector('.sci-good').style.color = RAIN[idx]; }
