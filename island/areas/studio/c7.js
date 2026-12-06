@@ -2,19 +2,26 @@
 (function () {
   var S = Island.studio, T = Island.t, E = Island.esc, $ = S.$, uid = 0;
   var SKINS = ['#f3c9a0', '#d9a066', '#a8703f'], HAIRS = ['short', 'pony', 'pig'];
-  var DEF = { a: '0p00', b: '3b00', me: '2g00' };
+  var DEF = { a: '0p00', b: '3b00', me: '2g00', k: '2o00', s: '1y00', w: '3b00', p: '0r00' };
 
   // An outfit is 4 characters: shape number, color letter, pattern number, extra number.
   S.outfit = function (who) { var o = S.D()['out' + who]; return (o && o.length === 4) ? o : DEF[who]; };
   function person(who) {
     var h = Island.state.hero || { skin: 1, hair: 1 };
-    if (who === 'a') { return { skin: '#d9a066', hair: 'pig' }; }
+    if (who === 'a' || who === 's') { return { skin: '#d9a066', hair: 'pig' }; }
     if (who === 'b') { return { skin: '#c68b55', hair: 'short' }; }
+    if (who === 'k' || who === 'w') { return { skin: '#a8703f', hair: 'short' }; }
     return { skin: SKINS[h.skin] || SKINS[1], hair: HAIRS[h.hair] || 'short' };
   }
   S.fig = function (who, code, size) {
     var p = person(who), sh = +code.charAt(0), col = S.hex(code.charAt(1)), pat = +code.charAt(2), ex = +code.charAt(3);
-    var id = 'fp' + (uid++), fill = col, defs = '', hair = '#2b1b12', dark = '#3d4a5c', r, c, k, s;
+    var pt = S.pat(pat, col), fill = pt.fill, defs = pt.defs, hair = '#2b1b12', dark = '#3d4a5c', s;
+    s = '<svg class="spic" width="' + size + '" height="' + Math.round(size * 1.6) + '" viewBox="0 0 120 196">' + defs;
+    return S.figBody(s, p, sh, fill, ex, hair, dark);
+  };
+  // A fill for clothes and masks: 0 plain, 1 stripes, 2 dots, 3 zigzag, 4 her own woven cloth.
+  S.pat = function (pat, col) {
+    var id = 'fp' + (uid++), fill = col, defs = '', r, c, k;
     if (pat === 1) { defs = '<rect width="10" height="10" fill="' + col + '"/><rect width="4" height="10" fill="#fff" opacity="0.8"/>'; }
     if (pat === 2) { defs = '<rect width="10" height="10" fill="' + col + '"/><circle cx="5" cy="5" r="2.4" fill="#fff" opacity="0.85"/>'; }
     if (pat === 3) { defs = '<rect width="12" height="10" fill="' + col + '"/><polyline points="0,8 3,2 6,8 9,2 12,8" fill="none" stroke="#fff" stroke-width="2"/>'; }
@@ -26,7 +33,9 @@
       defs = '<defs><pattern id="' + id + '" width="' + (pat === 4 ? 24 : (pat === 3 ? 12 : 10)) + '" height="' + (pat === 4 ? 24 : 10) + '" patternUnits="userSpaceOnUse">' + defs + '</pattern></defs>';
       fill = 'url(#' + id + ')';
     }
-    s = '<svg class="spic" width="' + size + '" height="' + Math.round(size * 1.6) + '" viewBox="0 0 120 196">' + defs;
+    return { defs: defs, fill: fill };
+  };
+  S.figBody = function (s, p, sh, fill, ex, hair, dark) {
     if (p.hair === 'pony') { s += '<ellipse cx="88" cy="52" rx="9" ry="20" fill="' + hair + '" transform="rotate(-20 88 52)"/>'; }
     if (p.hair === 'pig') { s += '<circle cx="32" cy="58" r="10" fill="' + hair + '"/><circle cx="88" cy="58" r="10" fill="' + hair + '"/>'; }
     s += '<rect x="50" y="150" width="8" height="38" fill="' + p.skin + '"/><rect x="62" y="150" width="8" height="38" fill="' + p.skin + '"/>' +
@@ -51,6 +60,9 @@
     if (ex === 2) { s += '<polygon points="44,32 44,14 52,23 60,10 68,23 76,14 76,32" fill="#ffc91f" stroke="#a87b00" stroke-width="1.5"/>'; }
     if (ex === 3) { s += '<polygon points="60,27 45,18 45,36" fill="#e23b3b"/><polygon points="60,27 75,18 75,36" fill="#e23b3b"/><circle cx="60" cy="27" r="4" fill="#b71c1c"/>'; }
     if (ex === 4) { s += '<polygon points="26,36 60,8 94,36" fill="#d9b36a" stroke="#8a6a2b" stroke-width="2"/>'; }
+    if (ex === 5) { s += '<g stroke="#f58a1f" stroke-width="5" stroke-linecap="round"><path d="M60 22 V8 M42 26 L34 14 M78 26 L86 14 M30 40 L18 34 M90 40 L102 34"/></g>'; }
+    if (ex === 6) { s += '<g fill="#fff" stroke="#667" stroke-width="1.5"><path d="M40 86 Q6 66 10 122 Q28 114 42 104 Z"/><path d="M80 86 Q114 66 110 122 Q92 114 78 104 Z"/></g>'; }
+    if (ex === 7) { s += '<path d="M40 80 Q50 92 60 82 Q70 92 80 80 L86 92 Q70 106 60 94 Q50 106 34 92 Z" fill="#2b9bd6" stroke="#1f6a8f" stroke-width="1.5"/>'; }
     return s + '</svg>';
   };
 
@@ -72,7 +84,7 @@
         body: '<div class="dz"><span id="fig" class="figbox"></span><span class="dzc">' +
           '<button class="btn sopt" id="cyS" data-act="cyc" data-f="0" data-n="4">&#128087; ' + E(T({ en: 'Shape', fil: 'Hugis' })) + ' &#9654;</button><br>' +
           '<button class="btn sopt" id="cyP" data-act="cyc" data-f="2" data-n="5">&#10070; Pattern &#9654;</button><br>' +
-          '<button class="btn sopt" id="cyX" data-act="cyc" data-f="3" data-n="5">&#11088; ' + E(T({ en: 'Extra', fil: 'Palamuti' })) + ' &#9654;</button></span></div>' +
+          '<button class="btn sopt" id="cyX" data-act="cyc" data-f="3" data-n="8">&#11088; ' + E(T({ en: 'Extra', fil: 'Palamuti' })) + ' &#9654;</button></span></div>' +
           '<div class="row">' + S.pal(['r', 'o', 'y', 'g', 'b', 'v', 'p']) + '</div>' });
       function draw() {
         $('fig').innerHTML = S.fig(who, o.join(''), 132);
@@ -91,6 +103,8 @@
       api.on('next', function () { S.D()['out' + who] = o.join(''); Island.save(); api.done(); });
     });
   }
+
+  S.dress = dress;
 
   function ico(code) { return '<span class="ico">&#' + code + ';</span>'; }
   function svgIco(d) { return '<svg class="ico" width="46" height="46" viewBox="0 0 40 40">' + d + '</svg>'; }
