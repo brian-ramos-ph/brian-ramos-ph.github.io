@@ -142,3 +142,10 @@
 .v-ri { font-size: 26px; }
 .v-kid[disabled] { opacity: 0.8; }
 .v-kid .v-oi { font-size: 28px; }
+
+/* chapter 7: the road */
+.v-road { position: relative; height: 96px; max-width: 700px; margin: 4px auto; background: #8d99a3; border-radius: 12px; overflow: hidden; }
+.v-lane { position: absolute; left: 30%; top: 0; width: 40%; height: 100%; background: -webkit-repeating-linear-gradient(left, #fff 0, #fff 18px, #8d99a3 18px, #8d99a3 36px); background: repeating-linear-gradient(to right, #fff 0, #fff 18px, #8d99a3 18px, #8d99a3 36px); opacity: 0.8; }
+.v-jeep { position: absolute; left: 44%; top: 8px; font-size: 62px; line-height: 1.2; }
+.v-walkers { position: absolute; top: 14px; white-space: nowrap; background: rgba(255,255,255,0.85); border-radius: 12px; padding: 2px; -webkit-transition: left 1s; transition: left 1s; }
+.v-walkers .v-who { margin: 0; }
