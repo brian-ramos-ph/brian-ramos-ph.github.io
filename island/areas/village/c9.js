@@ -84,7 +84,7 @@
           { icon: '&#127968;', label: B('Gab tells them his address.', 'Sasabihin ni Gab ang tirahan niya.'), faces: [['gab', 'nervous'], '&#10067;'],
             text: B('Now someone he does not know has his address. Gab feels worried.', 'May hindi niya kilalang nakaaalam na ng tirahan niya. Nag-aalala si Gab.') },
           { icon: '&#128105;', label: B('Gab stops and shows his mom.', 'Hihinto si Gab at ipapakita ito sa nanay niya.'), good: true, faces: [['gab', 'calm'], ['mama', 'happy']],
-            text: B('Mom blocks the stranger. She says, "Thank you for telling me."', 'Bi-nlock ni Nanay ang hindi kilala. Sabi niya, "Salamat sa pagsasabi mo sa akin."') }],
+            text: B('Mom blocks the stranger. She says, "Thank you for telling me."', 'Na-block ni Nanay ang hindi kilala. Sabi niya, "Salamat sa pagsasabi mo sa akin."') }],
         win: B('You will not be in trouble for telling. Telling keeps you safe.', 'Hindi ka mapapagalitan kapag nagsabi ka. Nagiging ligtas ka kapag nagsasabi.') }),
       V.order({
         prompt: B('If something online feels wrong, what do you do? Put the steps in order.', 'Kapag may mali sa pakiramdam mo online, ano ang gagawin mo? Ayusin ang mga hakbang.'),

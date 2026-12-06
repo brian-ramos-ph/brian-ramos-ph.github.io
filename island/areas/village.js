@@ -219,7 +219,7 @@
   V.ask = function (o) {
     return scene(function (el, api) {
       var opts = o.fixed ? o.options : I.shuffle(o.options), i, c, done = false;
-      var h = top(o) + bubble(T(o.prompt)) + '<div class="v-opts">';
+      var h = top(o, 104) + bubble(T(o.prompt)) + '<div class="v-opts">';
       for (i = 0; i < opts.length; i++) {
         c = opts[i];
         h += '<button class="btn v-opt" data-act="pick" data-i="' + i + '">' +
@@ -242,7 +242,7 @@
   V.body = function (o) {
     var P = { head: [50, 14], chest: [50, 37], tummy: [50, 57], hands: [13, 55], legs: [50, 84] };
     return scene(function (el, api) {
-      var found = 0, i, p, h = bubble(T(o.prompt)) + '<div class="v-split"><div class="v-fig' + (o.g ? ' v-g' + o.g : '') + '">' + bodySvg(cOf(o.who), o.mood, null, 210);
+      var found = 0, i, p, h = bubble(T(o.prompt)) + '<div class="v-split"><div class="v-fig"><span class="' + (o.g ? 'v-g' + o.g : '') + '">' + bodySvg(cOf(o.who), o.mood, null, 210) + '</span>';
       for (i = 0; i < o.spots.length; i++) {
         p = P[o.spots[i].at];
         h += '<button class="v-spot" data-act="spot" data-i="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%">?</button>';
@@ -382,7 +382,7 @@
       for (i = 0; i < o.steps.length; i++) { idx.push(i); }
       idx = I.shuffle(idx);
       function draw() {
-        var j, s, h = top(o, 90) + bubble(T(o.prompt)) + '<div class="v-slots">';
+        var j, s, h = top(o, 70) + bubble(T(o.prompt)) + '<div class="v-slots">';
         for (j = 0; j < o.steps.length; j++) {
           s = o.steps[j];
           h += '<div class="v-slot' + (j < k ? ' full' : '') + '"><b>' + (j + 1) + '</b> ' + (j < k ? '<span class="v-si">' + s.icon + '</span> ' + line(T(s.label)) : '') + '</div>';
@@ -430,7 +430,7 @@
       tiles = I.shuffle(tiles);
       function used(t) { var j; for (j = 0; j < picked.length; j++) { if (picked[j] === t) { return true; } } return false; }
       function draw() {
-        var j, h = top(o, 100) + bubble(T(o.prompt)) + '<div class="v-strip">';
+        var j, h = top(o, 76) + bubble(T(o.prompt)) + '<div class="v-strip">';
         for (j = 0; j < o.parts.length; j++) {
           h += '<button class="v-pslot' + (picked[j] ? ' full' : '') + (solved ? ' good' : '') + '" data-act="undo">' + (picked[j] ? E(T(picked[j].w)) : '&nbsp;') + '</button>';
         }

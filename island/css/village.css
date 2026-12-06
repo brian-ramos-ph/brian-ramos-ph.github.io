@@ -1,11 +1,11 @@
 /* Isla Liwanag - The Village. Old iPad Safari: no variables, no grid, no gap; flexbox has -webkit- prefixes. */
 .v-stage { padding: 4px 0 0; }
 .v-who { display: inline-block; vertical-align: middle; margin: 0 4px; }
-.v-g3 svg { -webkit-filter: grayscale(1); filter: grayscale(1); }
-.v-g2 svg { -webkit-filter: grayscale(0.66); filter: grayscale(0.66); }
-.v-g1 svg { -webkit-filter: grayscale(0.33); filter: grayscale(0.33); }
+.v-g3 { -webkit-filter: grayscale(1); filter: grayscale(1); }
+.v-g2 { -webkit-filter: grayscale(0.66); filter: grayscale(0.66); }
+.v-g1 { -webkit-filter: grayscale(0.33); filter: grayscale(0.33); }
 .v-em { font-size: 64px; line-height: 1.1; vertical-align: middle; margin: 0 6px; }
-.v-bub { padding: 10px 14px 8px; margin: 6px auto; max-width: 94%; }
+.v-bub { padding: 6px 14px 4px; margin: 4px auto; max-width: 94%; }
 .v-line { display: block; width: 100%; min-height: 60px; margin: 0; padding: 6px 8px; border: 0; background: none; font-size: 26px; font-weight: bold; line-height: 1.3; text-align: center; white-space: normal; }
 .v-line.good { color: #24804a; }
 .v-line.warn { color: #b0552b; }
@@ -59,7 +59,7 @@
 
 /* order and phrases */
 .v-slots { display: inline-block; text-align: left; min-width: 320px; max-width: 94%; }
-.v-slot { min-height: 50px; margin: 4px 0; padding: 4px 10px; border: 3px dashed #8fb2c8; border-radius: 14px; background: #f4fbff; font-size: 20px; }
+.v-slot { min-height: 44px; margin: 3px 0; padding: 4px 10px; border: 3px dashed #8fb2c8; border-radius: 14px; background: #f4fbff; font-size: 20px; }
 .v-slot.full { border-style: solid; background: #e2f6e8; border-color: #58c47a; }
 .v-slot .v-line { display: inline; width: auto; min-height: 0; font-size: 20px; padding: 0; }
 .v-si { font-size: 26px; }
@@ -111,7 +111,7 @@
 .v-out .v-who svg { width: 84px; height: 84px; }
 
 /* chapter 3: taking turns */
-.v-kid { width: 170px; margin: 6px; padding: 8px 4px; font-size: 22px; }
+.v-kid { width: 170px; margin: 6px; padding: 8px 4px; font-size: 19px; }
 .v-kid.last { background: #fff3cf; }
 .v-kid .v-turns { display: block; min-height: 34px; }
 .v-kid .v-turns svg { width: 30px; height: 30px; }
@@ -161,3 +161,4 @@
 .v-day { padding: 2px 0; }
 .v-sun { display: inline-block; width: 60px; height: 60px; margin: 2px 4px; border-radius: 50%; background: #fff; border: 4px dashed #e6c65c; font-size: 30px; line-height: 50px; opacity: 0.6; }
 .v-sun.on { border-style: solid; border-color: #ffb629; background: #fff6c9; opacity: 1; }
+.v-fig > span { display: block; }

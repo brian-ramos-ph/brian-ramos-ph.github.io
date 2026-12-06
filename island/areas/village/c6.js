@@ -56,7 +56,7 @@
     return V.game(function (el, api) {
       var seen = {}, n = 0, cur = -1;
       function draw() {
-        var i, s = h.top({ who: 'pepe', mood: n === 3 ? 'happy' : 'nervous', g: 2 }, 100) + h.bubble(h.T(B('Pepe goes to tell a grown-up. Tap a door.', 'Magsasabi si Pepe sa isang nakatatanda. Pindutin ang isang pinto.'))) + h.dots(n, 3, '&#128172;') + '<div class="v-opts">';
+        var i, s = h.top({ who: 'pepe', mood: n === 3 ? 'happy' : 'nervous', g: 2 }, 70) + h.bubble(h.T(B('Pepe goes to tell a grown-up. Tap a door.', 'Magsasabi si Pepe sa isang nakatatanda. Pindutin ang isang pinto.'))) + h.dots(n, 3, '&#128172;') + '<div class="v-opts">';
         for (i = 0; i < 3; i++) {
           s += '<button class="btn v-kid' + (cur === i ? ' last' : '') + '" data-act="door" data-i="' + i + '"' + ((seen[i] || n === 3) ? ' disabled' : '') + '><span class="v-oi">&#128682;</span>' + h.who(D[i], seen[i] === 3 ? 'happy' : 'flat', 80) + '<span class="v-ot">' + h.E(h.nm(D[i])) + '</span></button>';
         }

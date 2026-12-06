@@ -85,7 +85,7 @@
           { w: B('angry', 'galit'), mood: 'angry', reply: B('That makes sense. Now you know how a friend feels when we do not share.', 'Naiintindihan ko. Ngayon alam mo na ang nararamdaman ng kaibigan kapag hindi tayo nagpapahiram.') },
           { w: B('left out', 'hindi kasali'), mood: 'cry', reply: B('That makes sense. Now you know how a friend feels when we do not share.', 'Naiintindihan ko. Ngayon alam mo na ang nararamdaman ng kaibigan kapag hindi tayo nagpapahiram.') }] }),
       turns(),
-      V.order({ who: 'dado', mood: 'wow', w: ['luz', 'sad'], art: h.em('&#128167;'),
+      V.order({ who: 'dado', mood: 'wow', w: ['luz', 'sad'],
         prompt: B('Oops! Dado bumped Luz and her water spilled. Help him say a real sorry.', 'Naku! Nabangga ni Dado si Luz at natapon ang tubig niya. Tulungan siyang humingi ng tawad nang totoo.'),
         steps: [
           { icon: '&#128583;', label: B('Say "I am sorry."', 'Sabihin: "Pasensiya na."') },

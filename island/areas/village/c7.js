@@ -11,7 +11,7 @@
       look: { icon: '&#128064;', w: B('Look left, right, left', 'Tumingin sa kaliwa, kanan, kaliwa') },
       listen: { icon: '&#128066;', w: B('Listen', 'Makinig') },
       wait: { icon: '&#9203;', w: B('Wait', 'Maghintay') },
-      walk: { icon: '&#128694;', w: B('Walk across', 'Tumawid nang palakad') }
+      walk: { icon: '&#128694;', w: B('Walk across', 'Tumawid nang naglalakad') }
     };
     var keys = ['hold', 'stop', 'look', 'listen', 'wait', 'walk'], seq = ['hold', 'stop', 'look', 'listen', 'wait', 'look', 'walk'];
     var said = [
@@ -77,7 +77,7 @@
         prompt: B('Make the lost-and-found plan. Put the steps in order.', 'Gawin ang plano kapag naligaw. Ayusin ang mga hakbang.'),
         steps: [
           { icon: '&#9995;', label: B('STOP. Stay where you are.', 'HUMINTO. Manatili kung nasaan ka.') },
-          { icon: '&#128064;', label: B('LOOK for a safe helper.', 'HUMANAP ng ligtas na matutulong.') },
+          { icon: '&#128064;', label: B('LOOK for a safe helper.', 'HUMANAP ng ligtas na mahihingan ng tulong.') },
           { icon: '&#128172;', label: B('TELL the helper, "I am lost."', 'SABIHIN: "Nawawala po ako."') }],
         end: B('Stop. Look. Tell. That is the plan!', 'Huminto. Humanap. Magsabi. Iyan ang plano!') }),
       V.find({
@@ -89,11 +89,11 @@
           { icon: '&#128663;', label: B('someone who offers a ride', 'taong nag-aalok ng sakay'), reply: B('We never get into a car with someone we do not know.', 'Hindi tayo sumasakay sa sasakyan ng hindi natin kilala.') },
           { icon: '&#127852;', label: B('someone who offers candy to come along', 'taong nag-aalok ng kendi para sumama ka'), reply: B('We do not go with someone because of candy or gifts.', 'Hindi tayo sumasama kahit kanino dahil sa kendi o regalo.') },
           { icon: '&#128021;', label: B('a stray dog', 'asong gala'), reply: B('A dog cannot help us find Lola.', 'Hindi tayo matutulungan ng aso na hanapin si Lola.') }],
-        end: B('You found the three safe helpers!', 'Nahanap mo ang tatlong ligtas na matutulong!') }),
+        end: B('You found the three safe helpers!', 'Nahanap mo ang tatlong ligtas na mahihingan ng tulong!') }),
       V.ask({ who: 'me', mood: 'uneasy', w: ['man', 'happy'],
         prompt: B('A man you do not know says, "Come with me. I will take you to your Lola." What do you do?', 'May lalaking hindi mo kilala na nagsabing, "Sumama ka sa akin. Dadalhin kita sa Lola mo." Ano ang gagawin mo?'),
         options: [
-          { icon: '&#9995;', w: B('Say "No, thank you" and stay with the guard.', 'Sabihing "Huwag na po, salamat" at manatili sa guwardiya.'), ok: true, reply: B('Yes. Stay where you are, with a safe helper. Lola will come to you.', 'Tama. Manatili sa kinaroroonan mo, kasama ang ligtas na matutulong. Pupuntahan ka ni Lola.') },
+          { icon: '&#9995;', w: B('Say "No, thank you" and stay with the guard.', 'Sabihing "Huwag na po, salamat" at manatili sa guwardiya.'), ok: true, reply: B('Yes. Stay where you are, with a safe helper. Lola will come to you.', 'Tama. Manatili sa kinaroroonan mo, kasama ang ligtas na mahihingan ng tulong. Pupuntahan ka ni Lola.') },
           { icon: '&#128694;', w: B('Go with him.', 'Sumama sa kanya.'), reply: B('We never go anywhere with someone we do not know, even if they seem nice. Try again.', 'Hindi tayo sumasama sa hindi natin kilala, kahit mukha silang mabait. Subukan ulit.') },
           { icon: '&#127852;', w: B('Ask him for candy first.', 'Humingi muna ng kendi sa kanya.'), reply: B('We do not take things from people we do not know. Try again.', 'Hindi tayo tumatanggap ng bagay mula sa hindi natin kilala. Subukan ulit.') }] }),
       V.phrase({ who: 'guard', mood: 'happy', w: ['nene', 'uneasy', 2],
@@ -115,7 +115,7 @@
       V.glow({ who: 'nene',
         prompt: B('Tap the lantern to bring back Nene\'s colors!', 'Pindutin ang parol para ibalik ang mga kulay ni Nene!'),
         words: [B('scared', 'natatakot'), B('calm', 'kalmado'), B('careful', 'maingat'), B('safe', 'ligtas')],
-        text: B('Nene\'s lantern is glowing! When lost: stop, look for a safe helper, and tell.', 'Umiilaw na ang parol ni Nene! Kapag naligaw: huminto, humanap ng ligtas na matutulong, at magsabi.') })
+        text: B('Nene\'s lantern is glowing! When lost: stop, look for a safe helper, and tell.', 'Umiilaw na ang parol ni Nene! Kapag naligaw: huminto, humanap ng ligtas na mahihingan ng tulong, at magsabi.') })
     ]
   });
 }());
