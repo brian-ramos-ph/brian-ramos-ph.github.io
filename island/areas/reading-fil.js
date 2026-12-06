@@ -137,6 +137,8 @@
     chest: sv('<path d="M14 44 Q14 20 50 20 Q86 20 86 44 Z" fill="#a9713d"/><rect x="14" y="44" width="72" height="40" fill="#8f5d30"/><rect x="14" y="40" width="72" height="8" fill="#d6a62f"/><rect x="43" y="40" width="14" height="20" rx="3" fill="#ffe066"/><circle cx="50" cy="50" r="3" fill="#8f5d30"/>'),
     whistle: sv('<rect x="14" y="34" width="46" height="20" rx="6" fill="#ffb629"/><circle cx="64" cy="54" r="24" fill="#ffb629"/><circle cx="64" cy="54" r="9" fill="#8a5a00"/><rect x="24" y="26" width="16" height="8" fill="#8a5a00"/>'),
     bed: sv('<rect x="8" y="30" width="10" height="56" fill="#8f5d30"/><rect x="82" y="46" width="10" height="40" fill="#8f5d30"/><rect x="14" y="56" width="74" height="18" fill="#7fb7e6"/><rect x="18" y="44" width="26" height="14" rx="6" fill="#fff" stroke="#cfdde6" stroke-width="2"/>'),
+    kite: sv('<path d="M50 6 L80 40 L50 78 L20 40 Z" fill="#e05a7a" stroke="#555" stroke-width="2"/><path d="M50 6 L50 78 M20 40 L80 40" stroke="#fff" stroke-width="2"/><path d="M50 78 Q40 86 52 92 Q62 96 54 99" stroke="#35618f" stroke-width="3" fill="none"/>'),
+    fly: sv('<ellipse cx="28" cy="38" rx="22" ry="12" fill="#cfeeff" transform="rotate(-25 28 38)"/><ellipse cx="72" cy="38" rx="22" ry="12" fill="#cfeeff" transform="rotate(25 72 38)"/><ellipse cx="50" cy="66" rx="19" ry="24" fill="#ffd21f"/><circle cx="50" cy="36" r="18" fill="#5a3418"/><circle cx="43" cy="35" r="5" fill="#fff"/><circle cx="57" cy="35" r="5" fill="#fff"/><circle cx="44" cy="36" r="2.5" fill="#222"/><circle cx="58" cy="36" r="2.5" fill="#222"/>'),
     mango: sv('<path d="M22 56 Q22 26 52 22 Q84 22 84 50 Q82 80 50 82 Q24 80 22 56 Z" fill="#ffc533"/><path d="M52 22 Q54 12 64 10" stroke="#3fa66b" stroke-width="5" fill="none" stroke-linecap="round"/>')
   };
   // word: [English meaning, picture]
@@ -152,6 +154,8 @@
     gitara: ['guitar', e(127928)], palaka: ['frog', e(128056)], regalo: ['gift', e(127873)], raketa: ['racket', SVG.racket], kamote: ['sweet potato', e(127840)],
     hangin: ['wind', e(128168)], payong: ['umbrella', e(9748)], langit: ['sky', e(9729) + e(65039)], singsing: ['ring', e(128141)], ilong: ['nose', e(128067)], bangka: ['boat', e(9973)],
     damit: ['dress', e(128087)], sapatos: ['shoes', e(128095)],
+    kaibigan: ['friend', e(128107)], bahaghari: ['rainbow', e(127752)], saranggola: ['kite', SVG.kite], alitaptap: ['firefly', SVG.fly], kalabasa: ['squash', e(127875)], bulaklak: ['flower', e(127800)],
+    sino: ['who', e(128100)], ano: ['what', e(10067)], saan: ['where', e(128205)],
     tuta: ['puppy', e(128054)], bola: ['ball', SVG.ball], sili: ['chili', e(127798)], labi: ['lips', e(128068)]
   };
   function it(x) {
@@ -335,7 +339,7 @@
         if (!fin) {
           h += hearBtn() + '<div class="rf-flies">';
           for (i = 0; i < pool.length; i++) {
-            h += '<button class="rf-fly rf-a rf-d' + (i % 4) + (pool[i].length > 3 ? ' rf-long' : '') + '" id="rfF' + i + '" data-act="fly" data-i="' + i + '">' + esc(pool[i]) + '</button>';
+            h += '<button class="rf-fly rf-a rf-d' + (i % 4) + (pool[i].length > 3 ? ' rf-long' : '') + (pool[i].length > 5 ? ' rf-xlong' : '') + '" id="rfF' + i + '" data-act="fly" data-i="' + i + '">' + esc(pool[i]) + '</button>';
           }
           h += '</div>';
         } else { h += '<div class="rf-show">' + bibo(120) + '</div>'; }
@@ -433,9 +437,9 @@
      o.track {mv, goal} draws a road the mover travels, one step per round. */
   function quest(o) {
     return scene(function (S, api) {
-      var r = 0, n = o.rounds.length, opts = [], lock = false, R = null;
+      var rounds = (typeof o.rounds === 'function') ? o.rounds() : o.rounds, r = 0, n = rounds.length, opts = [], lock = false, R = null;
       function make() {
-        var q = o.rounds[r], kind = q.k || o.k || 'p2w', a = it(q.a), i, list = [], parts = null, miss = 0, b;
+        var q = rounds[r], kind = q.k || o.k || 'p2w', a = it(q.a), i, list = [], parts = null, miss = 0, b;
         if (kind === 'fill') {
           parts = q.parts || syl(a.f); miss = (q.miss === undefined) ? parts.length - 1 : q.miss;
           list.push({ t: parts[miss], ok: true });
@@ -445,7 +449,7 @@
           for (i = 0; i < q.o.length; i++) { b = it(q.o[i]); list.push({ t: b.f, it: b }); }
         }
         opts = I.shuffle(list);
-        R = { kind: kind, a: a, parts: parts, miss: miss };
+        R = { kind: kind, a: a, parts: parts, miss: miss, q: q };
       }
       function track() {
         var i, h = '<div class="rf-road">';
@@ -456,7 +460,9 @@
       }
       function card(solved) {
         var a = R.a, i, h = '<div class="rf-card">';
-        if (R.kind === 'w2p') {
+        if (R.kind === 'ask') {
+          h += '<button class="rf-cword rf-tap rf-small" data-act="hear">' + esc(R.q.q) + ' <span class="rf-spk">&#128266;</span></button><span class="rf-gl">' + esc(R.q.qe) + '</span>';
+        } else if (R.kind === 'w2p') {
           h += '<button class="rf-cword rf-tap' + (a.f.length > 9 ? ' rf-small' : '') + '" data-act="hear">' + esc(a.f) + ' <span class="rf-spk">&#128266;</span></button>';
         } else if (R.kind === 'h2w') {
           h += '<button class="rf-bigear" id="rfHear" data-act="hear">&#128266;</button>';
@@ -487,7 +493,7 @@
         h += '</div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
         S.draw(h);
       }
-      function hear() { if (R && r < n) { sayW(R.a.f); } }
+      function hear() { if (R && r < n) { sayW(R.kind === 'ask' ? R.q.q : R.a.f); } }
       S.hint = function () {
         var i;
         if (r >= n) { return $('rfNext'); }
@@ -505,7 +511,7 @@
           sayW(R.a.f);
           S.fb(means(R.a), true);
           r++;
-          S.later(1500, function () { draw(); if (r < n && R.kind !== 'w2p') { hear(); } });
+          S.later(1500, function () { draw(); if (r < n && R.kind !== 'w2p' && R.kind !== 'ask') { hear(); } });
         } else {
           S.miss();
           b.className += ' bad'; b.disabled = true;
@@ -514,7 +520,7 @@
         }
       });
       draw();
-      if (R.kind !== 'w2p') { hear(); }
+      if (R.kind !== 'w2p' && R.kind !== 'ask') { hear(); }
     });
   }
 
@@ -851,13 +857,13 @@
   /* page: a page of the Big Book. Tap each sleeping word to read it awake. */
   function page(o) {
     return scene(function (S, api) {
-      var seen = {}, left = o.words.length;
+      var words = (typeof o.words === 'function') ? o.words() : o.words, seen = {}, left = words.length;
       function draw() {
         var i, a, h, fin = left === 0;
         S.lines = [];
         h = S.line(o.prompt) + '<div class="rf-book' + (fin ? ' awake' : '') + '"><div class="rf-pgnum">' + esc(T({ en: 'Page', fil: 'Pahina' })) + ' ' + o.n + '</div>';
-        for (i = 0; i < o.words.length; i++) {
-          a = it(o.words[i]);
+        for (i = 0; i < words.length; i++) {
+          a = it(words[i]);
           h += '<button class="rf-entry rf-a' + (a.f.indexOf(' ') > 0 ? ' rf-wide' : '') + (seen[i] ? ' on' : '') + '" id="rfE' + i + '" data-act="entry" data-i="' + i + '">' +
             '<span class="rf-pic">' + (seen[i] ? a.p : '&nbsp;') + '</span><b>' + esc(a.f) + '</b>' + (seen[i] ? '<span class="rf-gl">' + esc(a.e) + '</span>' : '<span class="rf-gl">&nbsp;</span>') + '</button>';
         }
@@ -866,13 +872,137 @@
       }
       S.hint = function () {
         var i;
-        for (i = 0; i < o.words.length; i++) { if (!seen[i]) { return $('rfE' + i); } }
+        for (i = 0; i < words.length; i++) { if (!seen[i]) { return $('rfE' + i); } }
         return $('rfNext');
       };
       api.on('entry', function (b) {
         var i = +b.getAttribute('data-i');
         if (!seen[i]) { seen[i] = true; left--; beep(TONES[i % 6], 0.12); }
-        draw(); sayW(it(o.words[i]).f);
+        draw(); sayW(it(words[i]).f);
+      });
+      draw();
+    });
+  }
+
+  /* sort: clap the word, then drop it in the drum with the right number of syllables. */
+  function sort(o) {
+    return scene(function (S, api) {
+      var r = 0, n = o.words.length, lock = false;
+      function draw(split) {
+        var i, h, fin = r >= n, a = fin ? null : it(o.words[r]);
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-band">';
+        if (!fin) {
+          h += '<div class="rf-card"><span class="rf-cpic">' + a.p + '</span><span class="rf-gl">' + esc(a.e) + '</span>' +
+            '<button class="rf-cword rf-tap' + (a.f.length > 9 ? ' rf-small' : '') + '" data-act="hear">' + esc(split ? syl(a.f).join(' · ') : a.f) + ' <span class="rf-spk">&#128266;</span></button></div><div class="rf-bins">';
+          for (i = 0; i < o.bins.length; i++) { h += '<button class="rf-bin rf-a" id="rfB' + o.bins[i] + '" data-act="bin" data-n="' + o.bins[i] + '">' + SVG.drum + '<b>' + o.bins[i] + '</b></button>'; }
+          h += '</div>';
+        } else { h += '<div class="rf-show">' + em(127926) + '</div>'; }
+        h += '</div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () {
+        if (r >= n) { return $('rfNext'); }
+        return lock ? null : $('rfB' + syl(o.words[r]).length);
+      };
+      api.on('hear', function () { if (r < n) { sayW(slow(o.words[r])); } });
+      api.on('bin', function (b) {
+        var w = o.words[r], p = syl(w);
+        if (lock || r >= n) { return; }
+        if (+b.getAttribute('data-n') === p.length) {
+          lock = true; S.wrong = 0; beep(660, 0.12); draw(true); sayW(slow(w));
+          S.fb(tx(L.yes) + ' ' + p.length + ' : ' + esc(p.join(' - ')), true);
+          S.later(2000, function () { r++; lock = false; draw(); });
+        } else { S.miss(); b.className += ' rf-no'; sayW(slow(w)); S.fb(tx(L.notYet)); S.later(600, function () { b.className = b.className.replace(' rf-no', ''); }); }
+      });
+      draw();
+    });
+  }
+
+  /* tuck: many doing-words hide "um" after the first letter. Tap the gap where it goes. */
+  function tuck(o) {
+    return scene(function (S, api) {
+      var r = 0, n = o.words.length, lock = false;
+      function made(w, g) { return w.substring(0, g) + 'um' + w.substring(g); }
+      function draw(done) {
+        var i, h, fin = r >= n, q = fin ? null : o.words[r], w = fin ? '' : q.root;
+        S.lines = [];
+        h = S.line(o.prompt) + '<div class="rf-magic">';
+        if (!fin) {
+          h += '<div class="rf-card"><span class="rf-cpic">' + q.p + '</span><span class="rf-gl">' + esc(q.e) + '</span>';
+          if (done) { h += '<div class="rf-cword">' + esc(w.charAt(0)) + '<span class="rf-w">um</span>' + esc(w.substring(1)) + '</div>'; }
+          else {
+            h += '<div class="rf-cword rf-gaps">';
+            for (i = 0; i < w.length; i++) {
+              h += '<span>' + esc(w.charAt(i)) + '</span>';
+              if (i < w.length - 1) { h += '<button class="rf-gap rf-a" id="rfGp' + (i + 1) + '" data-act="gap" data-g="' + (i + 1) + '">&#9662;</button>'; }
+            }
+            h += '</div><div class="rf-um">um</div>';
+          }
+          h += '<button class="btn hear rf-hear" id="rfHear" data-act="hear">&#128266;</button></div>';
+        } else { h += '<div class="rf-show">' + bibo(120) + '</div>'; }
+        h += '</div><p class="feedback' + (fin ? ' good' : '') + '" id="rfFb">' + (fin ? tx(o.end || I.L.great) : '') + '</p>' + (fin ? S.next() : '');
+        S.draw(h);
+      }
+      S.hint = function () { if (r >= n) { return $('rfNext'); } return lock ? null : $('rfGp1'); };
+      api.on('hear', function () { if (r < n) { sayW(made(o.words[r].root, 1)); } });
+      api.on('gap', function (b) {
+        var g = +b.getAttribute('data-g'), w = o.words[r].root, word = made(w, g);
+        if (lock || r >= n) { return; }
+        sayW(word);
+        if (g === 1) {
+          lock = true; S.wrong = 0; beep(660, 0.12); draw(true);
+          S.fb('<b class="rf-w">' + esc(word) + '</b> = ' + esc(o.words[r].e), true);
+          S.later(1900, function () { r++; lock = false; draw(); if (r < n) { sayW(made(o.words[r].root, 1)); } });
+        } else { S.miss(); S.fb('<b class="rf-w">' + esc(word) + '</b>? ' + tx(L.notYet)); }
+      });
+      draw();
+      sayW(made(o.words[0].root, 1));
+    });
+  }
+
+  /* chooser: the player decides what happens (every choice is right), then reads the story made. */
+  function chooser(o) {
+    return scene(function (S, api) {
+      var step = 0, seen = {}, left = 0, lines = [];
+      function draw() {
+        var i, a, h, st = o.steps[step];
+        S.lines = [];
+        if (st) {
+          h = S.line(st.q) + '<div class="rf-quest"><div class="rf-opts">';
+          for (i = 0; i < st.opts.length; i++) {
+            a = it(st.opts[i]);
+            h += '<button class="rf-opt rf-a rf-pick" id="rfO' + i + '" data-act="opt" data-i="' + i + '"><span class="rf-pic">' + a.p + '</span>' + esc(a.f) + '<span class="rf-gl">' + esc(a.e) + '</span></button>';
+          }
+          h += '</div></div>';
+        } else {
+          h = S.line(o.read) + '<div class="rf-book' + (left === 0 ? ' awake' : '') + '">';
+          for (i = 0; i < lines.length; i++) {
+            a = lines[i];
+            h += '<button class="rf-entry rf-wide rf-a' + (seen[i] ? ' on' : '') + '" id="rfE' + i + '" data-act="entry" data-i="' + i + '"><span class="rf-pic">' + (seen[i] ? a.p : '&nbsp;') + '</span><b>' + esc(a.f) + '</b><span class="rf-gl">' + (seen[i] ? esc(a.e) : '&nbsp;') + '</span></button>';
+          }
+          h += '</div>' + (left === 0 ? S.line(o.end, 'rf-reply') + S.next() : '');
+        }
+        S.draw(h);
+      }
+      S.hint = function () {
+        var i;
+        if (o.steps[step]) { return $('rfO0'); }
+        for (i = 0; i < lines.length; i++) { if (!seen[i]) { return $('rfE' + i); } }
+        return $('rfNext');
+      };
+      api.on('opt', function (b) {
+        var st = o.steps[step], i = +b.getAttribute('data-i');
+        if (!st) { return; }
+        o.set(st.key, i); sayW(it(st.opts[i]).f); beep(TONES[step % 6], 0.12);
+        step++;
+        if (!o.steps[step]) { lines = o.lines(); left = lines.length; }
+        draw();
+      });
+      api.on('entry', function (b) {
+        var i = +b.getAttribute('data-i');
+        if (!seen[i]) { seen[i] = true; left--; }
+        draw(); sayW(lines[i].f);
       });
       draw();
     });
@@ -1229,10 +1359,152 @@
     ]
   };
 
+  var ch9 = {
+    id: 'fil-apat-na-pantig',
+    title: { en: 'Hangin\'s Blank Book', fil: 'Ang Blangkong Aklat ni Hangin' },
+    scenes: [
+      talk('hangin', A.hangin + A.dark, 'Lola gave me a little blank book! I want to write my own story. But I only know short words.', 'Binigyan ako ni Lola ng maliit na blangkong aklat! Gusto kong sumulat ng sarili kong kuwento. Pero maiikling salita lang ang alam ko.'),
+      talk('lola', A.lola, 'Then let us find big words. A big word is just many small syllables. Clap them!', 'Maghanap tayo ng mahahabang salita. Maraming maliliit na pantig lang ang mahabang salita. Ipalakpak natin!'),
+      drum({ words: ['bulaklak', 'kaibigan', 'bahaghari', 'saranggola'],
+        prompt: { en: 'Tap the drum once for each syllable. Then tap Done.', fil: 'Paluin ang tambol nang isang beses sa bawat pantig. Tapos pindutin ang Tapos.' },
+        end: { en: 'Four syllables! Those are big words.', fil: 'Apat na pantig! Mahahabang salita iyan.' } }),
+      sort({ bins: [2, 3, 4], words: ['laso', 'kalabasa', 'gitara', 'alitaptap', 'bola', 'kaibigan'],
+        prompt: { en: 'How many syllables? Tap the word to hear it slowly. Then tap the right drum.', fil: 'Ilang pantig? Pindutin ang salita para marinig nang dahan-dahan. Tapos pindutin ang tamang tambol.' },
+        end: { en: 'You sorted short words and long words!', fil: 'Napagbukod mo ang maiikli at mahahabang salita!' } }),
+      build({ w: 'saranggola', ghost: true, extra: ['ran', 'ga', 'lo'],
+        prompt: { en: 'Hangin loves this one! Tap the four pieces of [saranggola] in order.', fil: 'Paborito ito ni Hangin! Pindutin nang sunod-sunod ang apat na pantig ng [saranggola].' } }),
+      build({ w: 'kaibigan', extra: ['ke', 'ba', 'gin'],
+        prompt: { en: 'Listen. This is the word Hangin wants most.', fil: 'Makinig. Ito ang salitang pinakagusto ni Hangin.' } }),
+      quest({ k: 'fill', prompt: { en: 'Hangin sneezed! One piece flew out of each big word. Put it back.', fil: 'Bumahing si Hangin! May isang pantig na lumipad sa bawat mahabang salita. Ibalik ito.' },
+        end: { en: 'Every big word is whole.', fil: 'Buo na ang bawat mahabang salita.' }, endArt: A.hangin,
+        rounds: [{ a: 'bahaghari', miss: 1, o: ['hang', 'ha'] }, { a: 'kalabasa', miss: 2, o: ['bo', 'la'] }, { a: 'saranggola', miss: 1, o: ['ran', 'ra'] }, { a: 'alitaptap', miss: 2, o: ['tip', 'pat'] }] }),
+      memory({ words: ['kaibigan', 'bahaghari', 'saranggola', 'alitaptap'],
+        prompt: { en: 'Turn two cards. Find each big word and its picture.', fil: 'Buksan ang dalawang baraha. Hanapin ang mahabang salita at ang larawan nito.' } }),
+      quest({ k: 'h2w', prompt: { en: 'Hangin whispers a big word. Check every piece. Tap the right one.', fil: 'May ibinubulong na mahabang salita si Hangin. Tingnan ang bawat pantig. Pindutin ang tama.' },
+        end: { en: 'You have sharp eyes and ears!', fil: 'Matalas ang mata at tainga mo!' }, endArt: A.hangin,
+        rounds: [{ a: 'kaibigan', o: ['kaibagan', 'kabigan'] }, { a: 'bahaghari', o: ['bahagari', 'bahaghara'] }, { a: 'saranggola', o: ['sarangola', 'saranggala'] }, { a: 'alitaptap', o: ['alitaptip', 'alaptaptap'] }] }),
+      page({ n: 9, words: ['kaibigan', 'saranggola', 'bahaghari', 'alitaptap', 'bulaklak', 'kalabasa'],
+        prompt: { en: 'These go in Hangin\'s own book! Tap each word to read it in.', fil: 'Ilalagay ito sa sariling aklat ni Hangin! Pindutin ang bawat salita para maisulat.' },
+        end: { en: 'Hangin has his first page of words.', fil: 'May unang pahina na ng mga salita si Hangin.' } }),
+      imagine(A.hangin, { en: 'Hangin wrote [kaibigan] first. Why do you think he chose that word first?', fil: 'Unang isinulat ni Hangin ang [kaibigan]. Bakit kaya iyon ang una niyang pinili?' }, [
+        f('He was lonely before', 'Malungkot siya noon', 128532, 'Yes. Now the word means a lot to him.', 'Oo. Kaya mahalaga na sa kanya ang salitang iyan.'),
+        f('He is thankful', 'Nagpapasalamat siya', 128591, 'Thankful! Friends gave him a second chance.', 'Nagpapasalamat! Binigyan siya ng mga kaibigan ng isa pang pagkakataon.'),
+        f('It is his favorite thing', 'Ito ang paborito niya', 128155, 'Friends are his favorite thing now.', 'Mga kaibigan na ang paborito niya ngayon.'),
+        f('He wants to remember it', 'Ayaw niya itong makalimutan', 128161, 'Writing a word helps you keep it.', 'Nakakatulong ang pagsulat para hindi makalimutan.')])
+    ]
+  };
+
+  function act(actor, icon) { return pair(typeof actor === 'string' && W[actor] ? it(actor).p : actor, e(icon)); }
+  var ch10 = {
+    id: 'fil-kilos',
+    title: { en: 'Run, Sing, Dance!', fil: 'Takbo, Kanta, Sayaw!' },
+    scenes: [
+      talk('hangin', A.hangin, 'My book has words, but nothing happens in it! How do I make things happen?', 'May mga salita na ang aklat ko, pero walang nangyayari! Paano ko ito bubuhayin?'),
+      talk('lola', A.lola, 'With doing-words! Many of them hide a tiny [um] inside. [takbo] becomes [tumakbo]: ran.', 'Gamit ang mga salitang kilos! Marami sa kanila ang may maliit na [um] sa loob. Ang [takbo] ay nagiging [tumakbo].'),
+      tuck({ words: [
+          { root: 'takbo', e: 'ran', p: e(127939) }, { root: 'kanta', e: 'sang', p: e(127908) },
+          { root: 'sayaw', e: 'danced', p: e(128131) }, { root: 'lipad', e: 'flew', p: e(128038) }],
+        prompt: { en: 'Where does [um] hide? Tap a gap to tuck it in. Listen to what you made!', fil: 'Saan nagtatago ang [um]? Pindutin ang puwang para isingit ito. Pakinggan ang nabuo mo!' },
+        end: { en: 'You found it: um goes after the first letter.', fil: 'Nakita mo: nasa likod ng unang titik ang um.' } }),
+      build({ w: { f: 'tumakbo', e: 'ran', p: e(127939) }, skin: 'road', mv: rider, extra: ['ta', 'mok', 'ba'],
+        prompt: { en: 'Listen. Skate along the doing-word, piece by piece.', fil: 'Makinig. Mag-skate sa salitang kilos, pantig-pantig.' } }),
+      catchGame({ pool: ['kumanta', 'kumain', 'sumayaw', 'sumakay', 'lumipad', 'tumakbo'], targets: ['sumayaw', 'kumanta', 'lumipad', 'tumakbo'],
+        prompt: { en: 'Listen. Catch the doing-word you hear. Some look alike!', fil: 'Makinig. Hulihin ang salitang kilos na naririnig mo. May magkakahawig!' } }),
+      quest({ k: 'w2p', prompt: { en: 'Read the sentence. Tap the picture that shows what happened.', fil: 'Basahin ang pangungusap. Pindutin ang larawang nagpapakita ng nangyari.' },
+        end: { en: 'Now things are happening!', fil: 'May nangyayari na!' },
+        rounds: [
+          { a: ph('Kumanta si Lola.', 'Lola sang.', act('lola', 127908)), o: [ph('Sumayaw si Lola.', 'Lola danced.', act('lola', 128131)), ph('Kumanta ang bata.', 'The child sang.', act('bata', 127908))] },
+          { a: ph('Lumipad ang ibon.', 'The bird flew.', act('ibon', 9729)), o: [ph('Kumanta ang ibon.', 'The bird sang.', act('ibon', 127908)), ph('Lumipad ang saranggola.', 'The kite flew.', act('saranggola', 9729))] },
+          { a: ph('Sumayaw ang bata.', 'The child danced.', act('bata', 128131)), o: [ph('Tumakbo ang bata.', 'The child ran.', act('bata', 128168)), ph('Sumayaw ang pusa.', 'The cat danced.', act('pusa', 128131))] },
+          { a: ph('Tumakbo ang aso.', 'The dog ran.', act('aso', 128168)), o: [ph('Tumakbo ang kabayo.', 'The horse ran.', act('kabayo', 128168)), ph('Kumanta ang aso.', 'The dog sang.', act('aso', 127908))] }] }),
+      talk('bibe', '<span class="emoji">' + SVG.duck + '</span>' + catArt, 'Kwak! Meow! We heard doing-words. We want to be in the story too!', 'Kwak! Miyaw! Narinig namin ang mga salitang kilos. Gusto rin naming mapasama sa kuwento!'),
+      quest({ k: 'fill', prompt: { en: 'The doing-word blew away. Look at the picture. Read all three before you choose.', fil: 'Natangay ang salitang kilos. Tingnan ang larawan. Basahin ang tatlo bago pumili.' },
+        end: { en: 'Every sentence moves again.', fil: 'Gumagalaw na ulit ang bawat pangungusap.' },
+        rounds: [
+          { a: ph('Kumanta si Pusa', 'Pusa sang.', act(e(128049), 127908)), parts: ['Kumanta', 'si', 'Pusa'], miss: 0, o: ['Kumain', 'Kumaway'] },
+          { a: ph('Sumayaw si Bibe', 'Bibe danced.', act(SVG.duck, 128131)), parts: ['Sumayaw', 'si', 'Bibe'], miss: 0, o: ['Sumakay', 'Sumulat'] },
+          { a: ph('Tumakbo ang kabayo', 'The horse ran.', act('kabayo', 128168)), parts: ['Tumakbo', 'ang', 'kabayo'], miss: 0, o: ['Tumalon', 'Tumayo'] }] }),
+      build({ w: ph('Lumipad si Bibo', 'Bibo flew.', act(SVG.fly, 9729)), extra: ['Lumapit', 'ang', 'Bibe'],
+        prompt: { en: 'Listen to the sentence. Tap the words in order.', fil: 'Pakinggan ang pangungusap. Pindutin ang mga salita nang sunod-sunod.' } }),
+      page({ n: 10, words: [ph('Tumakbo ang aso.', 'The dog ran.', act('aso', 128168)), ph('Kumanta si Lola.', 'Lola sang.', act('lola', 127908)), ph('Sumayaw si Bibe.', 'Bibe danced.', act(SVG.duck, 128131)), ph('Lumipad si Bibo.', 'Bibo flew.', act(SVG.fly, 9729))],
+        prompt: { en: 'Hangin writes them down. Tap each sentence to read it in.', fil: 'Isinusulat ito ni Hangin. Pindutin ang bawat pangungusap para maisulat.' },
+        end: { en: 'Hangin\'s book is alive with doing-words.', fil: 'Buhay na buhay na ang aklat ni Hangin.' } }),
+      imagine('<span class="emoji">' + SVG.duck + '</span>', { en: 'Bibe danced even though everyone was watching. Imagine you dance in front of your friends. How do you feel?', fil: 'Sumayaw si Bibe kahit nanonood ang lahat. Isipin mong sumasayaw ka sa harap ng mga kaibigan mo. Ano ang nararamdaman mo?' }, [
+        f('Nervous at first', 'Kinakabahan sa simula', 128556, 'Nervous at first. That feeling often fades once you start.', 'Kinakabahan sa simula. Madalas nawawala iyan kapag nagsimula ka na.'),
+        f('Full of energy', 'Punong-puno ng sigla', 128513, 'Full of energy! Moving feels good.', 'Punong-puno ng sigla! Masarap gumalaw.'),
+        f('Proud', 'Ipinagmamalaki ang sarili', 128170, 'Proud! You did something brave.', 'Dapat lang! Matapang ang ginawa mo.'),
+        f('Shy but glad', 'Nahihiya pero natutuwa', 128563, 'Both at once. Feelings can mix like colors.', 'Sabay ang dalawa. Naghahalo ang damdamin gaya ng mga kulay.')])
+    ]
+  };
+
+  var WHO = [['Bibe', SVG.duck], ['Pusa', e(128049)], ['Bibo', SVG.fly]];
+  var ACT = [['Kumanta', 'sang', 127908], ['Sumayaw', 'danced', 128131], ['Lumipad', 'flew', 9729]];
+  var WHERE = [['puno', 'in the tree'], ['pulo', 'on the island'], ['kubo', 'at the hut']];
+  var tale = { who: 0, act: 0, where: 0 };
+  function others(list, k, mk) { var i, out = []; for (i = 0; i < list.length; i++) { if (i !== k) { out.push(mk(i)); } } return out; }
+  function whoItem(i) { return ph('si ' + WHO[i][0], WHO[i][0], WHO[i][1]); }
+  function actItem(i) { return ph(ACT[i][0].toLowerCase(), ACT[i][1], e(ACT[i][2])); }
+  function whereItem(i) { return ph('sa ' + WHERE[i][0], WHERE[i][1], it(WHERE[i][0]).p); }
+  function taleLines() {
+    var w = WHO[tale.who], a = ACT[tale.act], p = WHERE[tale.where];
+    return [
+      ph('Si ' + w[0] + ' ay nasa ' + p[0] + '.', w[0] + ' is ' + p[1] + '.', pair(w[1], it(p[0]).p)),
+      ph(a[0] + ' si ' + w[0] + '.', w[0] + ' ' + a[1] + '.', pair(w[1], e(a[2]))),
+      ph('Masaya si Hangin!', 'Hangin is happy!', pair(wind, e(128516)))];
+  }
+  var ch11 = {
+    id: 'fil-kuwento-ni-hangin',
+    title: { en: 'Hangin Writes a Story', fil: 'Ang Kuwento ni Hangin' },
+    scenes: [
+      talk('hangin', A.hangin + A.book, 'I am ready to write a real story! Will you choose what happens, {name}?', 'Handa na akong sumulat ng totoong kuwento! Ikaw ba ang pipili ng mangyayari, {name}?'),
+      talk('lola', A.lola, 'Three little question words help every writer: [sino], [ano] and [saan].', 'Tatlong maliit na tanong ang tumutulong sa bawat manunulat: [sino], [ano] at [saan].'),
+      match({ words: ['sino', 'ano', 'saan'],
+        prompt: { en: 'Tap a question word. Then tap what it means.', fil: 'Pindutin ang salitang pananong. Tapos pindutin ang kahulugan nito.' } }),
+      chooser({ set: function (k, i) { tale[k] = i; }, lines: taleLines,
+        steps: [
+          { key: 'who', q: { en: '[Sino]? Who is the story about? You decide!', fil: '[Sino]? Tungkol kanino ang kuwento? Ikaw ang bahala!' }, opts: [whoItem(0), whoItem(1), whoItem(2)] },
+          { key: 'where', q: { en: '[Saan]? Where are they? You decide!', fil: '[Saan]? Nasaan sila? Ikaw ang bahala!' }, opts: [whereItem(0), whereItem(1), whereItem(2)] },
+          { key: 'act', q: { en: '[Ano]? What did they do there? Imagine it!', fil: '[Ano]? Ano ang ginawa nila roon? Isipin mo!' }, opts: [actItem(0), actItem(1), actItem(2)] }],
+        read: { en: 'You made a story! Tap each sentence to read it to Hangin.', fil: 'Nakagawa ka ng kuwento! Pindutin ang bawat pangungusap para basahin kay Hangin.' },
+        end: { en: 'Hangin claps so hard the pages flutter!', fil: 'Pumalakpak si Hangin kaya gumalaw ang mga pahina!' } }),
+      quest({ k: 'ask', prompt: { en: 'Hangin wants to check your story. Read his question. Tap the answer.', fil: 'Gustong tiyakin ni Hangin ang kuwento mo. Basahin ang tanong niya. Pindutin ang sagot.' },
+        end: { en: 'You know your own story well!', fil: 'Alam na alam mo ang sarili mong kuwento!' }, endArt: A.hangin,
+        rounds: function () {
+          var a = ACT[tale.act][0], w = WHO[tale.who][0];
+          return [
+            { q: 'Sino ang ' + a.toLowerCase() + '?', qe: 'Who ' + ACT[tale.act][1] + '?', a: whoItem(tale.who), o: others(WHO, tale.who, whoItem) },
+            { q: 'Saan ' + a.toLowerCase() + ' si ' + w + '?', qe: 'Where?', a: whereItem(tale.where), o: others(WHERE, tale.where, whereItem) },
+            { q: 'Ano ang ginawa ni ' + w + '?', qe: 'What did ' + w + ' do?', a: actItem(tale.act), o: others(ACT, tale.act, actItem) }];
+        } }),
+      imagine(A.hangin + em(9748), { en: 'Hangin asks: what if a big rain came in the story? Imagine it. What would the friends do?', fil: 'Tanong ni Hangin: paano kung umulan nang malakas sa kuwento? Isipin mo. Ano ang gagawin ng magkakaibigan?' }, [
+        f('Share one umbrella', 'Magsasalo sa isang payong', 9748, 'Cozy! Sharing keeps everyone dry.', 'Ang saya! Walang mababasa kapag nagsalo.'),
+        f('Run to the hut', 'Tatakbo papunta sa kubo', 127969, 'Quick thinking! The hut is warm and safe.', 'Ang bilis mag-isip! Mainit at ligtas sa kubo.'),
+        f('Dance in the rain', 'Sasayaw sa ulan', 128131, 'What fun! Some days are for splashing.', 'Ang saya! May mga araw na para magtampisaw.'),
+        f('Wait for the rainbow', 'Hihintayin ang bahaghari', 127752, 'How hopeful! After rain comes a rainbow.', 'Punong-puno ng pag-asa! May bahaghari pagkatapos ng ulan.')]),
+      quest({ k: 'w2p', prompt: { en: 'The little word [ay] joins two parts of a sentence. Read. Tap the picture.', fil: 'Pinagdurugtong ng [ay] ang dalawang bahagi ng pangungusap. Basahin. Pindutin ang larawan.' },
+        end: { en: 'Long sentences do not scare you!', fil: 'Hindi ka takot sa mahahabang pangungusap!' },
+        rounds: [
+          { a: ph('Si Hangin ay masaya.', 'Hangin is happy.', pair(wind, e(128516))), o: [ph('Si Hangin ay malungkot.', 'Hangin is sad.', pair(wind, e(128546))), ph('Si Lola ay masaya.', 'Lola is happy.', pair(it('lola').p, e(128516)))] },
+          { a: ph('Ang saranggola ay nasa langit.', 'The kite is in the sky.', on('saranggola', 'langit')), o: [ph('Ang saranggola ay nasa mesa.', 'The kite is on the table.', on('saranggola', 'mesa')), ph('Ang ibon ay nasa langit.', 'The bird is in the sky.', on('ibon', 'langit'))] },
+          { a: ph('Ang mga kaibigan ay nasa pulo.', 'The friends are on the island.', on('kaibigan', 'pulo')), o: [ph('Ang mga kaibigan ay nasa puno.', 'The friends are in the tree.', on('kaibigan', 'puno')), ph('Ang mga pusa ay nasa pulo.', 'The cats are on the island.', on('pusa', 'pulo'))] }] }),
+      build({ w: ph('Salamat mga kaibigan', 'Thank you, friends.', it('kaibigan').p), extra: ['Salabat', 'ang', 'kaibagan'],
+        prompt: { en: 'Every story needs a last line. Listen. Tap the words in order.', fil: 'Kailangan ng huling linya ang bawat kuwento. Makinig. Pindutin ang mga salita nang sunod-sunod.' } }),
+      page({ n: 11, words: function () { return taleLines().concat([ph('Salamat, mga kaibigan!', 'Thank you, friends!', it('kaibigan').p)]); },
+        prompt: { en: 'Here is the whole story you and Hangin wrote. Tap each line to read it aloud.', fil: 'Narito ang buong kuwentong isinulat ninyo ni Hangin. Pindutin ang bawat linya para basahin nang malakas.' },
+        end: { en: 'Hangin\'s first story is finished!', fil: 'Tapos na ang unang kuwento ni Hangin!' } }),
+      imagine(A.hangin + A.book, { en: 'Imagine you wrote a story and read it aloud to your family. How would you feel?', fil: 'Isipin mong sumulat ka ng kuwento at binasa mo ito nang malakas sa pamilya mo. Ano ang mararamdaman mo?' }, [
+        f('Proud', 'Ipinagmamalaki ang sarili', 128170, 'Proud! You made something new.', 'Dapat lang! May bago kang nilikha.'),
+        f('Nervous but brave', 'Kinakabahan pero matapang', 128556, 'Brave readers feel nervous too, and read anyway.', 'Kinakabahan din ang matatapang, pero bumabasa pa rin sila.'),
+        f('Excited to write more', 'Sabik sumulat pa', 128515, 'Wonderful! Every story leads to another.', 'Ang galing! May kasunod palagi ang bawat kuwento.'),
+        f('Warm inside', 'Masarap sa pakiramdam', 128522, 'Warm inside. Sharing a story is a kind of hug.', 'Masarap sa pakiramdam. Parang yakap ang pagbabahagi ng kuwento.')]),
+      talk('lola', A.lola + A.hangin, 'Every reader can become a writer. What story will you write next, {name}?', 'Puwedeng maging manunulat ang bawat mambabasa. Anong kuwento ang susunod mong isusulat, {name}?')
+    ]
+  };
+
   I.addTrack('reading', {
     id: 'fil',
     name: { en: 'Filipino Shelf', fil: 'Estante ng Filipino' },
-    chapters: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8]
+    chapters: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11]
   });
   // kept for later chapters and for testing the voice spelling
   I.rfKit = { syl: syl, resp: resp };
