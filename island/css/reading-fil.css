@@ -122,6 +122,20 @@
 .rf-step.past { border-bottom-color: #58c47a; }
 .rf-rider .art, .rf-rider .rf-sv { -webkit-animation: rf-pop 0.4s; animation: rf-pop 0.4s; }
 
+/* skating */
+.rf-skater { display: inline-block; position: relative; line-height: 1; }
+.rf-skater .art { display: block; }
+.rf-skater .rf-sv { display: block; font-size: 54px; margin-top: -30px; }
+.rf-road .rf-step { font-size: 40px; }
+.rf-path.rf-road { background: #6f7f8c; white-space: normal; border-radius: 24px; padding: 10px 6px 8px; margin: 4px auto; }
+.rf-path.rf-road .rf-st { border-radius: 14px; border-color: #fff; }
+.rf-path.rf-road .rf-st.full { background: #ffb629; border-color: #ffb629; -webkit-box-shadow: none; box-shadow: none; }
+.rf-path.rf-road .rf-st.good { background: #58c47a; border-color: #58c47a; }
+.rf-path.rf-road .rf-glrow { color: #fff; }
+.rf-mv .rf-skater .art { width: 46px; height: 46px; margin: 0 auto; }
+.rf-mv .rf-skater .rf-sv { font-size: 46px; margin-top: -26px; margin-left: auto; margin-right: auto; }
+.rf-mv .rf-skater { vertical-align: bottom; line-height: 1; }
+
 /* little decorations */
 .rf-deco { font-size: 54px; line-height: 1; height: 60px; }
 .rf-deco .art { vertical-align: middle; }
@@ -158,7 +172,7 @@
 .rf-ok { min-height: 80px; font-size: 26px; vertical-align: middle; }
 
 /* memory */
-.rf-mem { margin: 4px auto; max-width: 640px; }
+.rf-mem { margin: 4px auto; max-width: 800px; }
 .rf-mcard { display: inline-block; width: 176px; height: 132px; margin: 7px; padding: 4px; border-radius: 18px; background: #7b5cc4; color: #fff; vertical-align: top; -webkit-box-shadow: 0 4px 0 rgba(0,0,0,0.2); box-shadow: 0 4px 0 rgba(0,0,0,0.2); }
 .rf-mcard.up { background: #fff; color: #24323d; }
 .rf-mcard.good { background: #dff5e6; }

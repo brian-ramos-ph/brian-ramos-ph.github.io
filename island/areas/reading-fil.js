@@ -136,6 +136,7 @@
     board: sv('<rect x="10" y="50" width="80" height="12" rx="6" fill="#e05a7a"/><circle cx="28" cy="70" r="8" fill="#35618f"/><circle cx="72" cy="70" r="8" fill="#35618f"/>'),
     chest: sv('<path d="M14 44 Q14 20 50 20 Q86 20 86 44 Z" fill="#a9713d"/><rect x="14" y="44" width="72" height="40" fill="#8f5d30"/><rect x="14" y="40" width="72" height="8" fill="#d6a62f"/><rect x="43" y="40" width="14" height="20" rx="3" fill="#ffe066"/><circle cx="50" cy="50" r="3" fill="#8f5d30"/>'),
     whistle: sv('<rect x="14" y="34" width="46" height="20" rx="6" fill="#ffb629"/><circle cx="64" cy="54" r="24" fill="#ffb629"/><circle cx="64" cy="54" r="9" fill="#8a5a00"/><rect x="24" y="26" width="16" height="8" fill="#8a5a00"/>'),
+    bed: sv('<rect x="8" y="30" width="10" height="56" fill="#8f5d30"/><rect x="82" y="46" width="10" height="40" fill="#8f5d30"/><rect x="14" y="56" width="74" height="18" fill="#7fb7e6"/><rect x="18" y="44" width="26" height="14" rx="6" fill="#fff" stroke="#cfdde6" stroke-width="2"/>'),
     mango: sv('<path d="M22 56 Q22 26 52 22 Q84 22 84 50 Q82 80 50 82 Q24 80 22 56 Z" fill="#ffc533"/><path d="M52 22 Q54 12 64 10" stroke="#3fa66b" stroke-width="5" fill="none" stroke-linecap="round"/>')
   };
   // word: [English meaning, picture]
@@ -147,6 +148,8 @@
     tasa: ['cup', e(9749)], baso: ['glass', SVG.glass], lata: ['can', SVG.can], laso: ['ribbon', e(127872)], lobo: ['balloon', e(127880)],
     susi: ['key', e(128273)], tala: ['bright star', e(11088)], bota: ['boots', e(128098)], lola: ['grandmother', e(128117)], lolo: ['grandfather', e(128116)],
     saging: ['banana', e(127820)], kabayo: ['horse', e(128052)], kuko: ['nails', e(128133)], paa: ['feet', e(128099)], pusa: ['cat', e(128049)], pito: ['whistle', SVG.whistle],
+    puso: ['heart', e(10084) + e(65039)], puno: ['tree', e(127795)], pulo: ['island', e(127965)], kama: ['bed', SVG.bed], kubo: ['hut', e(127969)], nota: ['music note', e(127925)],
+    gitara: ['guitar', e(127928)], palaka: ['frog', e(128056)], regalo: ['gift', e(127873)], raketa: ['racket', SVG.racket], kamote: ['sweet potato', e(127840)],
     tuta: ['puppy', e(128054)], bola: ['ball', SVG.ball], sili: ['chili', e(127798)], labi: ['lips', e(128068)]
   };
   function it(x) {
@@ -157,7 +160,7 @@
   }
   function pic(x) { return '<span class="rf-pic">' + it(x).p + '</span>'; }
   function gl(x) { return '<span class="rf-gl">' + esc(it(x).e) + '</span>'; }
-  function means(x) { var a = it(x); return '<b class="rf-w">' + esc(a.f) + '</b> = ' + a.p + ' ' + esc(a.e); }
+  function means(x) { var a = it(x); return '<b class="rf-w">' + esc(a.f) + '</b>' + (a.e ? ' = ' + a.p + ' ' + esc(a.e) : ''); }
 
   /* characters */
   var A = {};
@@ -375,7 +378,8 @@
       var tiles = [], pos = 0, i, all = parts.concat(o.extra || []), n = parts.length, sentence = item.f.indexOf(' ') > 0;
       for (i = 0; i < all.length; i++) { tiles.push({ t: all[i], used: false }); }
       tiles = I.shuffle(tiles);
-      function mover(at) { return '<span class="rf-mv">' + (pos === at ? (o.mv || bibo(64)) : '') + '</span>'; }
+      function mvArt() { return typeof o.mv === 'function' ? o.mv() : (o.mv || bibo(64)); }
+      function mover(at) { return '<span class="rf-mv">' + (pos === at ? mvArt() : '') + '</span>'; }
       function draw(note, good) {
         var k, h, fin = pos >= n;
         S.lines = [];
@@ -385,7 +389,7 @@
           h += '<span class="rf-cell">' + mover(fin ? -1 : k + 1) + '<span class="rf-st' + (k < pos ? ' full' : '') + (fin ? ' good' : '') + '">' +
             (k < pos ? esc(parts[k]) : (o.ghost ? '<i>' + esc(parts[k]) + '</i>' : '&nbsp;')) + '</span></span>';
         }
-        h += '<span class="rf-cell rf-goal">' + (fin ? '<span class="rf-mv rf-hop">' + (o.mv || bibo(64)) + '</span>' : '<span class="rf-mv"></span>') +
+        h += '<span class="rf-cell rf-goal">' + (fin ? '<span class="rf-mv rf-hop">' + mvArt() + '</span>' : '<span class="rf-mv"></span>') +
           '<span class="rf-st rf-end">' + item.p + '</span></span></div>' +
           '<div class="rf-glrow">' + esc(item.e) + '</div></div><div class="rf-tiles">';
         for (k = 0; k < tiles.length; k++) {
@@ -444,7 +448,7 @@
       function track() {
         var i, h = '<div class="rf-road">';
         for (i = 0; i <= n; i++) {
-          h += '<span class="rf-step' + (i < r ? ' past' : '') + '">' + (i === r ? '<span class="rf-rider">' + o.track.mv + '</span>' : (i === n ? o.track.goal : '&nbsp;')) + '</span>';
+          h += '<span class="rf-step' + (i < r ? ' past' : '') + '">' + (i === r ? '<span class="rf-rider">' + (typeof o.track.mv === 'function' ? o.track.mv() : o.track.mv) + '</span>' : (i === n ? o.track.goal : '&nbsp;')) + '</span>';
         }
         return h + '</div>';
       }
@@ -926,10 +930,89 @@
     ]
   };
 
+  function rider() { return '<span class="rf-skater">' + I.heroSvg(I.state.hero, 54) + SVG.board + '</span>'; }
+  var catArt = em(128049);
+  NAMES.pusa = 'Pusa';
+
+  var ch4 = {
+    id: 'fil-ka-na-pa',
+    title: { en: 'The Song in the Tree', fil: 'Ang Awit sa Puno' },
+    scenes: [
+      talk('lola', A.lola + em(127925), 'Page 4 was my song page. The wind carried its notes up to the big tree.', 'Ang Pahina 4 ang pahina ng awit ko. Dinala ng hangin ang mga nota nito sa malaking puno.'),
+      talk('bibo', A.bibo + '<span class="emoji">' + SVG.board + '</span>', 'The tree is far. Take my skateboard! Three new letters show the way: p, k and n.', 'Malayo ang puno. Gamitin mo ang skateboard ko! Tatlong bagong titik ang magtuturo ng daan: p, k at n.'),
+      family('p', { en: 'Tap each vowel to join it with p.', fil: 'Pindutin ang bawat patinig para sumama kay p.' }, { en: 'pa, pe, pi, po, pu!', fil: 'pa, pe, pi, po, pu!' }),
+      family('k', { en: 'Now k. Tap each vowel!', fil: 'Si k naman. Pindutin ang bawat patinig!' }, { en: 'ka, ke, ki, ko, ku!', fil: 'ka, ke, ki, ko, ku!' }),
+      catchGame({ pool: ['pa', 'ka', 'na', 'pu', 'ku', 'nu'], targets: ['na', 'pu', 'ka', 'nu', 'pa'],
+        prompt: { en: 'Here comes n too! Listen. Catch p, k or n.', fil: 'Narito na rin si n! Makinig. Hulihin si p, k o n.' } }),
+      quest({ k: 'p2w', skin: 'road', track: { mv: rider, goal: e(127795) },
+        prompt: { en: 'Skate to the tree! Look at the picture. Tap the sign with its word.', fil: 'Mag-skate papunta sa puno! Tingnan ang larawan. Pindutin ang karatula ng salita nito.' },
+        end: { en: 'You made it to the big tree!', fil: 'Nakarating ka sa malaking puno!' }, endArt: em(127795),
+        rounds: [{ a: 'paa', o: ['pusa', 'puno'] }, { a: 'kuko', o: ['kubo', 'kama'] }, { a: 'pusa', o: ['puso', 'puno'] }, { a: 'puno', o: ['pulo', 'puso'] }] }),
+      talk('pusa', catArt + em(127925), 'Meow! I am Pusa. I am minding these notes. Play with me first!', 'Miyaw! Ako si Pusa. Binabantayan ko ang mga nota. Makipaglaro ka muna sa akin!'),
+      memory({ words: ['pusa', 'puso', 'puno', 'paa'],
+        prompt: { en: 'Turn two cards. Find each word and its picture.', fil: 'Buksan ang dalawang baraha. Hanapin ang salita at ang larawan nito.' },
+        end: { en: 'Pusa purrs. You found every pair!', fil: 'Natuwa si Pusa. Nahanap mo ang lahat ng pares!' } }),
+      swap({ chain: ['pusa', 'puso', 'puno', 'pulo'], d: [['su', 'to'], ['na', 'mo'], ['la', 'le']],
+        prompt: { en: 'Pusa knows magic too. Tap a new piece, then the piece to change.', fil: 'Marunong din ng mahika si Pusa. Pindutin ang bagong pantig, tapos ang papalitan.' },
+        end: { en: 'Cat, heart, tree, island!', fil: 'Pusa, puso, puno, pulo!' } }),
+      talk('pusa', catArt, 'That was fun! Here, take the notes. Come and play again.', 'Ang saya! Heto, kunin mo ang mga nota. Balik ka at maglaro ulit tayo.'),
+      build({ w: 'nota', extra: ['na', 'to', 'ka'],
+        prompt: { en: 'Listen. Light the way to bring it down from the tree.', fil: 'Makinig. Ilawan ang daan para maibaba ito mula sa puno.' } }),
+      quest({ k: 'w2p', prompt: { en: 'Each note holds a word. Read it. Tap its picture.', fil: 'May salita ang bawat nota. Basahin. Pindutin ang larawan nito.' },
+        end: { en: 'The song is whole again.', fil: 'Buo na ulit ang awit.' }, endArt: em(127926),
+        rounds: [{ a: 'nota', o: ['puso', 'paa'] }, { a: 'kuko', o: ['paa', 'kama'] }, { a: 'puso', o: ['pusa', 'puno'] }, { a: 'kama', o: ['kubo', 'kuko'] }] }),
+      page({ n: 4, words: ['pusa', 'puso', 'puno', 'paa', 'kuko', 'nota'],
+        prompt: { en: 'Page 4 is back! Tap each word to read it awake.', fil: 'Bumalik na ang Pahina 4! Pindutin ang bawat salita para magising.' },
+        end: { en: 'Page 4 is awake, and it is singing.', fil: 'Gising na ang Pahina 4, at umaawit ito.' } }),
+      imagine(catArt, { en: 'Pusa sat alone in the tree until you came to play. Imagine you are Pusa. How do you feel now?', fil: 'Mag-isa si Pusa sa puno hanggang dumating ka. Isipin mong ikaw si Pusa. Ano ang nararamdaman mo ngayon?' }, [
+        f('Cheerful', 'Masigla', 128516, 'Cheerful! Playing makes the day bright.', 'Masigla! Pinasasaya ng laro ang araw.'),
+        f('Included', 'Kasali', 128525, 'Included. Someone chose to play with you.', 'Kasali ka. May pumiling makipaglaro sa iyo.'),
+        f('A little shy', 'Medyo nahihiya', 128563, 'A little shy. New friends can feel like that.', 'Medyo nahihiya. Ganyan minsan sa bagong kaibigan.'),
+        f('Sad to say goodbye', 'Malungkot magpaalam', 128546, 'Sad to say goodbye. That is why Pusa said: come again.', 'Malungkot magpaalam. Kaya sabi ni Pusa: balik ka.')])
+    ]
+  };
+
+  var ch5 = {
+    id: 'fil-tatlong-pantig',
+    title: { en: 'The Drum and the Guitar', fil: 'Ang Tambol at ang Gitara' },
+    scenes: [
+      talk('lola', A.lola + '<span class="emoji">' + SVG.drum + '</span>', 'Page 5 has long words. Do not worry! A long word is only more syllables.', 'Mahahaba ang salita sa Pahina 5. Huwag mag-alala! Mas maraming pantig lang ang mahabang salita.'),
+      drum({ words: ['puno', 'gitara', 'bola', 'kabayo', 'raketa'],
+        prompt: { en: 'Tap the drum once for each syllable. Then tap Done.', fil: 'Paluin ang tambol nang isang beses sa bawat pantig. Tapos pindutin ang Tapos.' },
+        end: { en: 'You can hear the syllables in long words!', fil: 'Naririnig mo ang mga pantig sa mahahabang salita!' } }),
+      family('h', { en: 'Bibo is laughing! Tap each vowel to hear his h laugh.', fil: 'Tumatawa si Bibo! Pindutin ang bawat patinig para marinig ang tawa niya sa h.' }, { en: 'ha, he, hi, ho, hu!', fil: 'ha, he, hi, ho, hu!' }),
+      catchGame({ pool: ['ga', 'da', 'ha', 'ra', 'ya', 'wa'], targets: ['ga', 'ra', 'ya', 'da', 'wa'],
+        prompt: { en: 'More letters want to play: g, d, r, y, w. Listen and catch!', fil: 'May iba pang titik na gustong maglaro: g, d, r, y, w. Makinig at hulihin!' } }),
+      build({ w: 'gitara', ghost: true, extra: ['ga', 'ri', 'to'],
+        prompt: { en: 'Three pieces now! Tap the pieces of [gitara] in order.', fil: 'Tatlong pantig na! Pindutin nang sunod-sunod ang mga pantig ng [gitara].' } }),
+      build({ w: 'kabayo', skin: 'road', mv: rider, extra: ['ko', 'ya', 'be'],
+        prompt: { en: 'Listen. Skate along the word, piece by piece.', fil: 'Makinig. Mag-skate sa salita, pantig-pantig.' } }),
+      quest({ k: 'fill', prompt: { en: 'The middle pieces fell out! Put each one back.', fil: 'Nahulog ang mga pantig sa gitna! Ibalik ang bawat isa.' },
+        end: { en: 'Every long word is whole.', fil: 'Buo na ang bawat mahabang salita.' },
+        rounds: [{ a: 'palaka', miss: 1, o: ['ta', 'lo'] }, { a: 'regalo', miss: 1, o: ['ba', 'go'] }, { a: 'raketa', miss: 1, o: ['ki', 'ka'] }, { a: 'kamote', miss: 1, o: ['ma', 'mu'] }] }),
+      memory({ words: ['gitara', 'kabayo', 'palaka', 'regalo'],
+        prompt: { en: 'Turn two cards. Find each long word and its picture.', fil: 'Buksan ang dalawang baraha. Hanapin ang mahabang salita at ang larawan nito.' } }),
+      talk('?', A.dark + em(128168), 'Whooo... I like that song...', 'Huuu... gusto ko ang awit na iyan...'),
+      talk('bibo', A.bibo, 'Who said that? Nobody is there! Quick, let us play the song again.', 'Sino iyon? Wala namang tao! Dali, tugtugin natin ulit ang awit.'),
+      quest({ k: 'h2w', deco: '<div class="rf-deco">' + e(127928) + ' ' + SVG.drum + ' ' + e(127926) + '</div>',
+        prompt: { en: 'The band calls out a word. Look at every piece. Tap the right one.', fil: 'May isinisigaw na salita ang banda. Tingnan ang bawat pantig. Pindutin ang tama.' },
+        end: { en: 'The band plays on!', fil: 'Tuloy ang tugtog ng banda!' }, endArt: em(127926),
+        rounds: [{ a: 'kabayo', o: ['kabaya', 'kabuyo'] }, { a: 'palaka', o: ['paluka', 'palako'] }, { a: 'regalo', o: ['regala', 'rigalo'] }, { a: 'gitara', o: ['gitaro', 'gatara'] }] }),
+      page({ n: 5, words: ['gitara', 'kabayo', 'palaka', 'regalo', 'raketa', 'kamote'],
+        prompt: { en: 'Page 5 is back! Tap each long word to read it awake.', fil: 'Bumalik na ang Pahina 5! Pindutin ang bawat mahabang salita para magising.' },
+        end: { en: 'Page 5 is awake. But who was that shy voice?', fil: 'Gising na ang Pahina 5. Pero kanino kaya ang mahiyaing boses?' } }),
+      imagine(A.dark + em(128168), { en: 'Imagine you want to join a game, but you feel shy. What would help you most?', fil: 'Isipin mong gusto mong sumali sa laro, pero nahihiya ka. Ano ang pinakamakakatulong sa iyo?' }, [
+        f('A friend says "Come play!"', 'May kaibigang magsasabing "Tara, laro!"', 128587, 'Yes. An invitation makes it easier.', 'Oo. Mas madali kapag may nag-anyaya.'),
+        f('Someone smiles at me', 'May ngingiti sa akin', 128522, 'A smile says: you are welcome here.', 'Ang ngiti ay nagsasabing: tanggap ka rito.'),
+        f('I take a deep breath', 'Hihinga ako nang malalim', 128524, 'A deep breath helps you feel calm and brave.', 'Nakakakalma at nakakatapang ang malalim na paghinga.'),
+        f('I ask "Can I join?"', 'Itatanong ko, "Puwede bang sumali?"', 128170, 'That is brave! Asking is a strong thing to do.', 'Ang tapang niyan! Lakas ng loob ang magtanong.')])
+    ]
+  };
+
   I.addTrack('reading', {
     id: 'fil',
     name: { en: 'Filipino Shelf', fil: 'Estante ng Filipino' },
-    chapters: [ch1, ch2, ch3]
+    chapters: [ch1, ch2, ch3, ch4, ch5]
   });
   // kept for later chapters and for testing the voice spelling
   I.rfKit = { syl: syl, resp: resp };
