@@ -188,7 +188,7 @@
     var r = 0, busy = false, i, h = '';
     for (i = 0; i < 3; i++) { h += '<button class="btn sopt" id="lt' + i + '" data-act="light" data-i="' + i + '"><i class="mini big" style="background:' + LIGHTS[i].c + '"></i> ' + E(T(LIGHTS[i].n)) + '</button>'; }
     S.lay(el, { who: S.who.ami, text: { en: 'Stage lights change the mood. Which light fits each scene?', fil: 'Binabago ng ilaw ang damdamin sa entablado. Aling ilaw ang bagay sa bawat eksena?' },
-      body: '<div id="job" class="gtxt"></div><div id="pic"></div><div class="row">' + h + '</div>' });
+      body: '<div id="job" class="gtxt"></div><div class="side"><span id="pic"></span><span class="sidepal">' + h + '</span></div>' });
     function draw(tint) { $('pic').innerHTML = S.drop(S.dropCode(), 290, null, tint); if (r < MOODS.length) { $('job').innerHTML = S.line(MOODS[r].t); S.want = 'lt' + MOODS[r].ok; } }
     draw();
     api.on('light', function (b) {
