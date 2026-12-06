@@ -4,7 +4,7 @@ Please read this before your child plays. It lists, chapter by chapter, what eac
 The Village teaches and every sentence your child can read or hear, in English and Filipino, so
 you can check that the words match what you want her to learn. If you would word something
 differently at home, change the sentence in the chapter file named in each section
-(`island/areas/village/c1.js` to `c14.js`), or tell her your family's words when you play together.
+(`island/areas/village/c1.js` to `c17.js`), or tell her your family's words when you play together.
 
 ## Start here: one line per chapter
 
@@ -22,6 +22,9 @@ differently at home, change the sentence in the chapter file named in each secti
 12. Sol is teased: jokes and hurtful teasing, bullying, standing up for a friend, telling a grown-up.
 13. Nene misses her Papa on a rainy day: sad and disappointed, comforting a friend, being thankful.
 14. Ready Day: earthquake and typhoon drills, when to call 911, the uh-oh feeling, check first.
+15. Mira and the storm: scary or really unsafe, calming down, asking for comfort.
+16. Benjie and the dare: pressure from other children, saying no, what good friends do.
+17. Helper's eyes: noticing who needs help, quiet and loud places, caring for shared places.
 
 On screen, each line is at most two short sentences, and every mini-game shows a short "what to tap" hint under its prompt.
 
@@ -30,8 +33,9 @@ On screen, each line is at most two short sentences, and every mini-game shows a
 - The villagers lost their colors when they stopped understanding their feelings and each other.
   Lola Sinag, the lantern keeper, asks the player to help one villager per chapter. Each villager
   helped lights one lantern for the Festival of Lanterns. Chapter 10 is the festival.
-  Chapters 11 to 14 come after the festival and deepen the same themes: mistakes and honesty,
-  teasing and bullying, sadness and comfort, and being prepared.
+  Chapters 11 to 17 come after the festival and deepen the same themes: mistakes and honesty,
+  teasing and bullying, sadness and comfort, being prepared, night-time fears, pressure from
+  other children, and noticing the people and places around her.
 - Most scenes are small games: tapping spots on a body to find where a feeling lives, a breathing
   guide, counting on a drum, sorting, building kind sentences, crossing a road step by step.
 - "Imagine what would happen if..." scenes let her look at each choice, see what happens to the
@@ -53,7 +57,7 @@ On screen, each line is at most two short sentences, and every mini-game shows a
   (Mama or Nanay, Lolo, a teacher, Tita...).
 - What is saved, on this device only: her calm-down kit, what she likes, what she is good at, what is
   hard for her, her banner colors, the roles on her helping hand, what helps her when she is
-  sad, and what she is thankful for. Nothing is sent anywhere.
+  sad, what she is thankful for, her bedtime kit, and her kind acts for the day. Nothing is sent anywhere.
   "Erase all progress" in the grown-ups corner removes it.
 
 ## Things to do together afterwards
@@ -1372,6 +1376,296 @@ The written Filipino is what to rely on; reading those lines aloud with her is t
 | startled | nagulat |
 | alert | alisto |
 | Practice the plan, listen to your body, and check first. | Sanayin ang plano, pakinggan ang katawan, at magpaalam muna. |
+
+## Chapter 15. Mira and the Stormy Night
+
+**Story:** Mira is scared of thunder and her dark room.
+
+**What it teaches**
+
+- Naming feelings: scared, comforted, peaceful, brave.
+- Telling apart things that only feel scary (thunder far away, shadows, wind) from things that are really not safe (smoke, water coming in), and getting a grown-up for those.
+- Calming down: shining a light on shadows, counting, slow breaths.
+- Asking for comfort is brave. Telling someone about a fear makes it smaller.
+- Her own bedtime kit (she picks; saved on the device only).
+- Mini-games: body map, sorting, tap the shadows, counting drum, breathing, build words.
+
+**Every sentence the child can read or hear** (in the order written in the chapter file)
+
+| English | Filipino |
+|---|---|
+| a shirt on a chair | damit sa upuan |
+| a tree branch | sanga ng puno |
+| the cat | ang pusa |
+| your school bag | ang bag mo |
+| The room is full of shadows. What are they really? | Puno ng anino ang kuwarto. Ano ba talaga ang mga ito? |
+| Tap a shadow to shine the light. | Pindutin ang anino para ilawan. |
+| Just everyday things! Light helps us see what is real. | Karaniwang bagay lang pala! Sa liwanag, nakikita natin ang totoo. |
+| Mira and the Stormy Night | Si Mira at ang Maulang Gabi |
+| A storm is coming tonight. Mira does not want to go to bed. | May bagyo mamayang gabi. Ayaw matulog ni Mira. |
+| The thunder is so loud! And my room is so dark. | Ang lakas ng kulog! At ang dilim ng kuwarto ko. |
+| What is Mira's body telling her? | Ano ang sinasabi ng katawan ni Mira? |
+| Her heart thumps. | Kumakabog ang puso niya. |
+| Her mind makes scary pictures. | Nakakatakot ang naiisip niya. |
+| She grips her blanket tight. | Mahigpit ang hawak niya sa kumot. |
+| Fear is the body's alarm. Sometimes it rings when we are safe. | Alarma ng katawan ang takot. Minsan tumutunog ito kahit ligtas tayo. |
+| Is it only scary, or is it really not safe? | Nakakatakot lang ba ito, o talagang hindi ligtas? |
+| I am safe. It only feels scary. | Ligtas ako. Nakakatakot lang. |
+| not safe: get a grown-up | hindi ligtas: tumawag ng matanda |
+| Thunder far away, and I am inside. | Kulog sa malayo, at nasa loob ako. |
+| Thunder is loud, but it cannot come inside. | Malakas ang kulog, pero hindi ito makakapasok. |
+| A shadow on the wall. | Anino sa dingding. |
+| A shadow cannot touch you. | Hindi ka mahahawakan ng anino. |
+| The wind whistles at the window. | Sumisipol ang hangin sa bintana. |
+| That is only the wind. | Hangin lang iyon. |
+| I smell smoke. | May naaamoy akong usok. |
+| Tell a grown-up right away. | Magsabi agad sa matanda. |
+| Water is coming into the house. | Pumapasok ang tubig sa bahay. |
+| It is okay to be scared. We can show our body that it is safe. | Ayos lang matakot. Kaya nating ipakita sa katawan na ligtas ito. |
+| Lightning! Count slowly until the thunder comes. | Kidlat! Magbilang nang dahan-dahan hanggang kumulog. |
+| Five! The storm is far away, and counting keeps us calm. | Lima! Malayo ang bagyo, at nakakakalma ang pagbibilang. |
+| Breathe with Mira. Smell the flower... then blow the candle. | Huminga kasama si Mira. Amuyin ang bulaklak... tapos hipan ang kandila. |
+| Her heart is slowing down. | Bumabagal na ang tibok ng puso niya. |
+| Mira still feels a little scared. | Medyo takot pa rin si Mira. |
+| What should Mira do? | Ano ang dapat gawin ni Mira? |
+| Hide under the blanket all night. | Magtago sa ilalim ng kumot buong gabi. |
+| Alone in the dark, the fear grows bigger. | Mag-isa sa dilim, lalong lumalaki ang takot. |
+| Call Mama and tell her. | Tawagin si Mama at magsabi. |
+| Mama sits with her. The fear gets small. | Tinabihan siya ni Mama. Lumiit ang takot. |
+| Telling someone about a fear makes it smaller. | Lumiliit ang takot kapag sinabi mo ito sa iba. |
+| Help Mira ask for comfort. | Tulungan si Mira na humingi ng kasama. |
+| I feel scared. | Natatakot po ako. |
+| Can you stay with me | Puwede po ba ninyo akong |
+| for a while? | samahan sandali? |
+| I am fine. | Ayos lang po ako. |
+| It is okay to say you are scared. Try again. | Ayos lang sabihing natatakot ka. Subukan ulit. |
+| Asking for comfort is brave. | Matapang ang humihingi ng kasama. |
+| What helps YOU feel safe at bedtime? | Ano ang nakakatulong sa IYO para panatag kang matulog? |
+| a small light | maliit na ilaw |
+| a hug | yakap |
+| a story | kuwento |
+| soft music | mahinang musika |
+| a favorite toy | paboritong laruan |
+| a prayer | dasal |
+| calling Mama or Papa | pagtawag kay Mama o Papa |
+| slow breaths | mabagal na paghinga |
+| Now you have a bedtime kit! | May pampatulog ka nang panatag! |
+| The storm has passed. If you were Mira, how would you feel? | Tapos na ang bagyo. Kung ikaw si Mira, ano ang mararamdaman mo? |
+| safe | ligtas |
+| Safe! Mama is near, and the storm is gone. | Ligtas! Malapit si Mama, at wala na ang bagyo. |
+| peaceful | panatag |
+| Peaceful is a quiet, soft feeling inside. | Tahimik at magaan sa loob kapag panatag ka. |
+| sleepy | inaantok |
+| Sleepy! Time for sweet dreams. | Inaantok! Oras na para matulog nang mahimbing. |
+| Tap the lantern to make it shine brighter! | Pindutin ang parol para lalo itong lumiwanag! |
+| scared | natatakot |
+| comforted | naaliw |
+| brave | matapang |
+| Fears are okay. Check if it is real, breathe, and tell someone. | Ayos lang matakot. Alamin kung totoo, huminga, at magsabi. |
+
+## Chapter 16. Benjie and the Dare
+
+**Story:** Bigger children dare Benjie to climb a tall tree.
+
+**What it teaches**
+
+- Naming feelings: pressured, strong inside, true to myself, respected.
+- The uh-oh feeling as a signal to stop.
+- Saying no to a dare: say no, say why, share a better idea. No name-calling back.
+- What a good friend says, and what pressure sounds like ("everyone does it", "do not tell your mom").
+- Safe, silly dares and unsafe ones (roof, road, eating unknown things).
+- Mini-games: body map, build words, sort friend or pressure, find the safe dares.
+
+**Every sentence the child can read or hear** (in the order written in the chapter file)
+
+| English | Filipino |
+|---|---|
+| Benjie and the Dare | Si Benjie at ang Hamon |
+| The big kids are at the old mango tree. Benjie wants them to like him. | Nasa lumang puno ng mangga ang malalaking bata. Gusto ni Benjie na magustuhan nila siya. |
+| I dare you to climb to the very top, Benjie! Or are you a baby? | Sige nga, Benjie, umakyat ka hanggang tuktok! O baka duwag ka? |
+| What is Benjie's body telling him? | Ano ang sinasabi ng katawan ni Benjie? |
+| His tummy says, "Uh-oh." | Sabi ng tiyan niya, "Naku." |
+| His heart beats fast. | Mabilis ang tibok ng puso niya. |
+| He thinks, "What if they laugh at me?" | Naiisip niya, "Paano kung pagtawanan nila ako?" |
+| The uh-oh feeling is his body's alarm. | Alarma ng katawan niya ang pakiramdam na "naku." |
+| The others push Benjie to do something he does not want to do. | Pinipilit si Benjie ng iba na gawin ang ayaw niya. |
+| pressured | napipilitan |
+| Pressured is when others push you to do something you do not want. | Napipilitan ka kapag itinutulak ka ng iba sa ayaw mong gawin. |
+| proud | taas-noo |
+| Proud is feeling good about what you did. Look at Benjie again. | Masaya ka sa nagawa mo kapag ganoon. Tingnan ulit si Benjie. |
+| sleepy | inaantok |
+| Sleepy feels slow and heavy. Look at Benjie again. | Mabagal at mabigat ang antok. Tingnan ulit si Benjie. |
+| The tree is very tall. Everyone is watching Benjie. | Napakataas ng puno. Nakatingin ang lahat kay Benjie. |
+| What should Benjie do? | Ano ang dapat gawin ni Benjie? |
+| Climb, so they will like him. | Umakyat, para magustuhan nila siya. |
+| Benjie gets stuck up high. Mang Ambo has to help him down. | Hindi makababa si Benjie. Kinailangan siyang tulungan ni Mang Ambo. |
+| Shout, "You are the baby!" | Sumigaw ng, "Ikaw ang duwag!" |
+| Now there is a fight. Nobody is having fun. | Nag-away na sila. Wala nang masaya. |
+| Say, "No, thanks. Let us play tag!" | Sabihing, "Ayoko. Habulan na lang tayo!" |
+| Luz and Dado join the game. Benjie feels strong. | Sumali sina Luz at Dado sa laro. Matatag ang pakiramdam ni Benjie. |
+| Saying no to a dare takes real courage. | Tunay na tapang ang pagtanggi sa hamon. |
+| Help Benjie say no in a strong, friendly way. | Tulungan si Benjie na tumanggi nang matatag at maayos. |
+| No, thanks. | Ayoko, salamat. |
+| That is not safe. | Hindi iyan ligtas. |
+| Let us play tag instead. | Habulan na lang tayo. |
+| Okay, fine... | Sige na nga... |
+| You do not have to say yes to a dare. Try again. | Hindi mo kailangang pumayag sa hamon. Subukan ulit. |
+| Say no, say why, and share a better idea. | Tumanggi, sabihin kung bakit, at magbigay ng mas magandang ideya. |
+| Does a good friend say this, or is it pressure? | Sinasabi ba ito ng mabuting kaibigan, o pamimilit ito? |
+| a good friend | mabuting kaibigan |
+| pressure | pamimilit |
+| Does it let you choose? Or does it push you? | Hinahayaan ka bang pumili? O itinutulak ka? |
+| "Come on, everyone does it!" | "Sige na, lahat naman gumagawa niyan!" |
+| "Everyone" is not a reason. You choose for yourself. | Hindi dahilan ang "lahat." Ikaw ang pipili para sa sarili mo. |
+| "It is okay if you do not want to." | "Ayos lang kung ayaw mo." |
+| A good friend lets you choose. | Hinahayaan kang pumili ng mabuting kaibigan. |
+| "Do it, or you cannot play with us." | "Gawin mo, kundi hindi ka kasali." |
+| That is a threat, not friendship. | Pananakot iyan, hindi pagkakaibigan. |
+| "I will stay with you." | "Sasamahan kita." |
+| Good friends stay by your side. | Nasa tabi mo ang mabuting kaibigan. |
+| "Do not tell your mom." | "Huwag mong sabihin sa nanay mo." |
+| Hiding it from grown-ups is a warning sign. | Babala ang paglilihim sa matatanda. |
+| "Let us ask a grown-up first." | "Magpaalam muna tayo." |
+| Checking first keeps everyone safe. | Ligtas ang lahat kapag nagpapaalam muna. |
+| Tap the safe, fun dares. | Pindutin ang mga hamong ligtas at masaya. |
+| Some dares are just silly fun! Which ones are safe? | May mga hamong katuwaan lang! Alin ang ligtas? |
+| sing a silly song | kumanta ng nakakatawang kanta |
+| Silly and safe! | Nakakatawa at ligtas! |
+| make a funny face | gumawa ng nakakatawang mukha |
+| hop on one foot | magkandirit |
+| jump off the roof | tumalon mula sa bubong |
+| That could hurt you. Not a safe dare. | Masasaktan ka roon. Hindi ligtas na hamon. |
+| run across the road | tumakbo patawid ng kalsada |
+| Roads are never for dares. | Hindi kailanman para sa hamon ang kalsada. |
+| eat a wild mushroom | kumain ng kabuteng ligaw |
+| We never eat things we do not know. | Hindi tayo kumakain ng hindi natin kilala. |
+| A good dare makes everyone laugh, and nobody gets hurt. | Sa magandang hamon, tumatawa ang lahat at walang nasasaktan. |
+| A real friend never makes you prove yourself. You are enough. | Hindi ka pinapatunay ng tunay na kaibigan. Sapat ka na. |
+| Imagine friends push you to do something you do not want. What could you do? | Isipin mong pinipilit ka ng mga kaibigan sa ayaw mo. Ano ang puwede mong gawin? |
+| say no and walk away | tumanggi at umalis |
+| Strong choice. Your feet can take you somewhere safe. | Matatag na pasya. Kaya kang dalhin ng mga paa mo sa ligtas na lugar. |
+| share another idea | magbigay ng ibang ideya |
+| Smart choice. A new game changes everything. | Matalinong pasya. Nagbabago ang lahat sa bagong laro. |
+| tell a grown-up | magsabi sa matanda |
+| Wise choice. Grown-ups can help. | Mahusay na pasya. Makakatulong ang matatanda. |
+| I was scared to climb too. Can I play tag with you? | Takot din akong umakyat. Puwede ba akong sumali sa habulan? |
+| Tap the lantern to make it shine brighter! | Pindutin ang parol para lalo itong lumiwanag! |
+| strong inside | matatag |
+| true to myself | totoo sa sarili |
+| respected | iginagalang |
+| Listen to your uh-oh feeling. Say no, and share a better idea. | Pakinggan ang pakiramdam na "naku." Tumanggi, at magbigay ng mas magandang ideya. |
+
+## Chapter 17. Helper's Eyes
+
+**Story:** Lola Sinag teaches the player to notice the people and places around her.
+
+**What it teaches**
+
+- Noticing who needs help, and asking first before helping.
+- Reading a quiet friend's face and checking on him kindly.
+- Quiet-voice places and loud-voice places.
+- Caring for shared places (cleaning the plaza).
+- When someone is hurt: look, ask, get a grown-up.
+- Giving up a seat for an older person. Her own kind acts for the day (she picks; saved on the device only).
+- Naming qualities: caring, helpful, polite, thankful.
+- Mini-games: find who needs help, build words, sort places, clean-up, order the helper steps.
+
+**Every sentence the child can read or hear** (in the order written in the chapter file)
+
+| English | Filipino |
+|---|---|
+| Helper's Eyes | Mga Matang Matulungin |
+| Today you get helper's eyes, (name). Helper's eyes notice who needs help. | Ngayon, magkakaroon ka ng matang matulungin, (name). Napapansin nito kung sino ang nangangailangan. |
+| Tap the ones who need help. | Pindutin ang mga nangangailangan ng tulong. |
+| Look around the plaza. Who needs help? | Tumingin sa plasa. Sino ang nangangailangan ng tulong? |
+| carrying heavy bags | may mabibigat na dala |
+| Good noticing! You can offer to carry one. | Ang galing! Puwede kang mag-alok na magbuhat. |
+| cannot find her slipper | hindi makita ang tsinelas |
+| Good noticing! You can help her look. | Ang galing! Puwede mo siyang tulungang maghanap. |
+| dropped his papers | nalaglag ang mga papel |
+| Good noticing! You can help pick them up. | Ang galing! Puwede kang tumulong pumulot. |
+| playing happily | masayang naglalaro |
+| They are fine. Look again. | Ayos lang sila. Tumingin ulit. |
+| resting in the shade | nagpapahinga sa lilim |
+| He is fine. Look again. | Ayos lang siya. Tumingin ulit. |
+| You saw three people who need a hand. | Nakita mo ang tatlong nangangailangan ng tulong. |
+| Tita Rosa's bags are very heavy. | Napakabigat ng mga dala ni Tita Rosa. |
+| What will you do? | Ano ang gagawin mo? |
+| Run past to my game. | Tumakbo papunta sa laro ko. |
+| Tita Rosa walks slowly. Her arms hurt. | Mabagal maglakad si Tita Rosa. Masakit ang mga braso niya. |
+| Ask, "May I help you carry that?" | Itanong, "Puwede ko po ba kayong tulungan?" |
+| Tita Rosa smiles. Helping feels warm inside. | Ngumiti si Tita Rosa. Masarap sa loob ang tumulong. |
+| Ask first, then help. | Magtanong muna, saka tumulong. |
+| Pepe is quiet today. He looks at the floor. | Tahimik si Pepe ngayon. Nakatingin siya sa sahig. |
+| sad | malungkot |
+| Good noticing. You can ask him, "Are you okay?" | Ang galing mong pumansin. Puwede mong itanong, "Ayos ka lang ba?" |
+| excited | sabik |
+| Excited is bouncy and bright. Look at Pepe again. | Masigla at masaya ang sabik. Tingnan ulit si Pepe. |
+| angry | galit |
+| Angry looks hot and tight. Look at Pepe again. | Mainit at mahigpit ang galit. Tingnan ulit si Pepe. |
+| Help yourself check on Pepe. | Kumustahin si Pepe. |
+| Are you okay? | Ayos ka lang ba? |
+| Do you want to | Gusto mo bang |
+| sit with me? | tumabi sa akin? |
+| Why are you so weird? | Bakit ang weird mo? |
+| Those words would hurt. Try kind words. | Makakasakit ang salitang iyan. Subukan ang mabait na salita. |
+| Kind eyes, kind words. | Mabait na mata, mabait na salita. |
+| Where are we? Do we use a quiet voice or a loud voice? | Nasaan tayo? Mahina ba o malakas ang boses natin? |
+| quiet voice | mahinang boses |
+| loud is okay | puwedeng malakas |
+| Look around. What are the people there doing? | Tumingin sa paligid. Ano ang ginagawa ng mga tao roon? |
+| in the library | sa aklatan |
+| People are reading. | Nagbabasa ang mga tao. |
+| in church | sa simbahan |
+| People are praying. | Nagdarasal ang mga tao. |
+| a baby is sleeping | may natutulog na sanggol |
+| Shh. Let the baby sleep. | Shh. Hayaang matulog ang sanggol. |
+| at the clinic | sa klinika |
+| Sick people need rest. | Kailangan ng pahinga ng maysakit. |
+| cheering at a volleyball game | nagchi-cheer sa laro ng volleyball |
+| Cheer as loud as you like! | Mag-cheer nang malakas! |
+| at the playground | sa palaruan |
+| Playgrounds are for happy noise. | Para sa masayang ingay ang palaruan. |
+| Tap the trash. | Pindutin ang mga basura. |
+| The plaza is messy after the festival. Help clean up! | Makalat ang plasa pagkatapos ng pista. Tumulong maglinis! |
+| candy wrapper | balat ng kendi |
+| Into the bin! | Sa basurahan! |
+| banana peel | balat ng saging |
+| old newspaper | lumang diyaryo |
+| empty bottle | boteng walang laman |
+| flowers | mga bulaklak |
+| Leave the flowers for everyone to enjoy. | Iwan ang mga bulaklak para sa lahat. |
+| a little bird | munting ibon |
+| The bird lives here. Let it be. | Dito nakatira ang ibon. Hayaan ito. |
+| The plaza is clean! This place belongs to all of us. | Malinis na ang plasa! Sa ating lahat ang lugar na ito. |
+| A child falls at the playground. What does a helper do? | May batang nadapa sa palaruan. Ano ang ginagawa ng matulungin? |
+| Stop and look. | Huminto at tumingin. |
+| Ask, "Are you okay?" | Itanong, "Ayos ka lang ba?" |
+| Get a grown-up. | Tumawag ng matanda. |
+| Look, ask, and get a grown-up. | Tumingin, magtanong, at tumawag ng matanda. |
+| The jeepney is full. Mang Ambo is standing, and you have a seat. | Puno ang dyip. Nakatayo si Mang Ambo, at may upuan ka. |
+| Keep my seat. | Manatili sa upuan ko. |
+| Mang Ambo holds on tight as the jeepney bumps. | Mahigpit ang kapit ni Mang Ambo habang umaalog ang dyip. |
+| Say, "Please take my seat." | Sabihing, "Dito na po kayo umupo." |
+| Mang Ambo sits and says thank you. You feel tall inside. | Umupo si Mang Ambo at nagpasalamat. Taas-noo ka. |
+| Small kind acts make a big difference. | Malaki ang nagagawa ng maliliit na kabutihan. |
+| What kind thing will YOU do today? | Anong kabutihan ang gagawin MO ngayon? |
+| help carry something | tumulong magbuhat |
+| say thank you | magpasalamat |
+| share | magbahagi |
+| ask someone to play | magyaya ng kalaro |
+| pick up trash | pumulot ng basura |
+| listen well | makinig nang mabuti |
+| say something nice | magsabi ng maganda |
+| help at home | tumulong sa bahay |
+| Those are your kind acts for today! | Iyan ang mga kabutihan mo ngayong araw! |
+| You see people, and you see what they need. That is a gift, (name). | Nakikita mo ang mga tao at ang kailangan nila. Biyaya iyan, (name). |
+| Tap the lantern to make it shine brighter! | Pindutin ang parol para lalo itong lumiwanag! |
+| caring | maalalahanin |
+| helpful | matulungin |
+| polite | magalang |
+| thankful | nagpapasalamat |
+| Look around, notice, ask first, and help. | Tumingin sa paligid, pumansin, magtanong muna, at tumulong. |
 
 ## Shared prompts used in many chapters
 
