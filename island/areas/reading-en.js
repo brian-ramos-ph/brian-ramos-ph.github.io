@@ -3,7 +3,8 @@
    Each chapter wins one page back and the player reads it. A choice at the end of each
    page is saved and changes how the next page starts.
    Order taught: sh/ch, th (thin/this), wh/ck/ng, blends, long vowels, chunks (syllables),
-   -tion and -ing/-ed/-er, then a mixed finale. Words come back in later chapters on purpose.
+   -tion and -ing/-ed/-er, then a mixed finale. Chapters 9 to 11 are a second, shorter
+   book that Whoosh writes with the player: ar/or, er/ir/ur, then oo, ou and ow. Words come back in later chapters on purpose.
    Engine additions live in this file only: the mini-games below (all custom scenes),
    the scene type enIf (picks a scene by a saved choice), and a <link> for
    css/reading-en.css added from here so index.html stays untouched. */
@@ -42,7 +43,7 @@
     '<circle cx="30" cy="50" r="5" fill="#f7b6c8"/><circle cx="72" cy="48" r="5" fill="#f7b6c8"/>' +
     '<path d="M44 52 Q52 60 60 51" stroke="#24323d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
   var A = {
-    shelf: em(128218), buklat: em(128027), kiko: em(129408), page: em(128220), book: em(128214), ping: em(128038), skip: em(128012), jade: em(128011), spark: em(10024), rocket: em(128048), motion: em(128018), station: em(128649),
+    shelf: em(128218), buklat: em(128027), kiko: em(129408), page: em(128220), book: em(128214), ping: em(128038), skip: em(128012), jade: em(128011), spark: em(10024), rocket: em(128048), motion: em(128018), myrtle: em(128034), cow: em(128046), moon: em(127769), star: em(11088), station: em(128649),
     beth: '<svg class="art" width="150" height="150" viewBox="0 0 100 100"><path d="M50 50L14 20Q4 44 22 56ZM50 50L86 20Q96 44 78 56Z" fill="#c9a7e8"/>' +
       '<path d="M50 54L24 62Q20 84 42 78ZM50 54L76 62Q80 84 58 78Z" fill="#e3cdf5"/><ellipse cx="50" cy="54" rx="7" ry="22" fill="#6b4a8a"/>' +
       '<circle cx="47" cy="38" r="2" fill="#fff"/><circle cx="53" cy="38" r="2" fill="#fff"/>' +
@@ -271,7 +272,7 @@
 
   /* paint: read the line, pick the paint pot with that color word, then tap the thing to paint.
      The pots hide their color until it is used. { p, pots:['black','pink'], objs:['flag','dress'], steps:[['Paint the flag black.','flag','black']] } */
-  var INK = { black: '#2b2b2b', pink: '#f06aa6', red: '#e2413a', green: '#3fa66b', gray: '#8b949c', blue: '#2f9bd6', white: '#ffffff' };
+  var INK = { black: '#2b2b2b', pink: '#f06aa6', red: '#e2413a', green: '#3fa66b', gray: '#8b949c', blue: '#2f9bd6', white: '#ffffff', purple: '#8e5bd0', silver: '#9aa3ab' };
   var SHP = {
     flag: '<path d="M22 8v86" stroke="#555" stroke-width="6" stroke-linecap="round"/><path d="M25 12h60l-14 19 14 19H25z" fill="@" stroke="#555" stroke-width="2"/>',
     dress: '<path d="M38 8h24l7 22-11 8 22 54H20l22-54-11-8z" fill="@" stroke="#555" stroke-width="2"/>',
@@ -279,6 +280,8 @@
     tent: '<path d="M50 10L94 88H6z" fill="@" stroke="#555" stroke-width="2"/><path d="M50 44L64 88H36z" fill="#fff" opacity="0.75"/>',
     skate: '<path d="M8 40h84q-2 14-16 14H24Q10 54 8 40z" fill="@" stroke="#555" stroke-width="2"/><circle cx="28" cy="66" r="11" fill="#555"/><circle cx="72" cy="66" r="11" fill="#555"/>',
     kite: '<path d="M50 6L82 40 50 78 18 40z" fill="@" stroke="#555" stroke-width="2"/><path d="M50 78q-8 8 2 16" fill="none" stroke="#555" stroke-width="3"/>',
+    shirt: '<path d="M30 10L8 28l12 16 10-8v48h40V36l10 8 12-16L70 10q-20 14-40 0z" fill="@" stroke="#555" stroke-width="2"/>',
+    skirt: '<path d="M32 16h36l22 70H10z" fill="@" stroke="#555" stroke-width="2"/><path d="M30 8h40v10H30z" fill="#555"/>',
     boat: '<path d="M10 62h80l-12 24H22z" fill="@" stroke="#555" stroke-width="2"/><path d="M50 10v50M50 12l28 44H50z" fill="#fff" stroke="#555" stroke-width="2"/>'
   };
   function paint(c) {
@@ -464,16 +467,32 @@
         'They all sang and danced until bedtime.', 'It was a fantastic celebration.'];
       if (end[mem().c8]) { l.push(end[mem().c8]); }
       return l;
+    },
+    /* pages 9 to 11 are a second book, "Whoosh's Book". The hero's name is in it. */
+    function () {
+      return ['Whoosh and {name} went to the park. It was dark.', 'A big star fell by the skate ramp. Thud!',
+        '"I am lost," said the star. "My home is far up north."', 'The star was too hot to hold in your arms.'];
+    },
+    function () {
+      return [mem().c9 === 'horse' ? 'They put the star on a horse.' : 'They put the star in a cart.', 'Up north it was cold. The star began to shiver.',
+        'A turtle had a shirt shop. "Her fire must not go out!" she said.', '"Pick a red shirt or a fur hat."'];
+    },
+    function () {
+      return [mem().c10 === 'hat' ? 'The star put on the fur hat.' : 'The star put on the red shirt.', 'Soon they got to a town on a hill. The moon was out.',
+        '"Look! My home is up by that cloud," said the star.', 'But how can a star get up to a cloud?'];
     }
   ];
+
+  function pn(n) { return '<span class="re-pn">' + (n > 8 ? 'Whoosh\'s Book &middot; ' + (n - 8) : 'Shan and Chip &middot; ' + n) + '</span>'; }
+  function pageLines(n) { var l = PAGES[n](), i, o = []; for (i = 0; i < l.length; i++) { o.push(I.t(l[i])); } return o; }
 
   /* page: read a page of the book (tap a line to hear it), then make a choice about it.
      { n, q, key, opts:[{l, set, r, no:true}] }  no:true marks a choice that does not fit the page. */
   function page(c) {
     c.p = c.q;
     return game(c, function (g, api) {
-      var lines = PAGES[c.n](), opts = I.shuffle(c.opts || []), solved = false, i;
-      var h = '<div class="re-page"><span class="re-pn">Shan and Chip &middot; ' + c.n + '</span>';
+      var lines = pageLines(c.n), opts = I.shuffle(c.opts || []), solved = false, i;
+      var h = '<div class="re-page">' + pn(c.n);
       for (i = 0; i < lines.length; i++) { h += '<button class="re-pl" data-act="ln" data-i="' + i + '">' + E(lines[i]) + '</button>'; }
       h += '</div>';
       if (c.q) {
@@ -501,8 +520,8 @@
     return game(c, function (g, api) {
       var pi = 0, lines;
       function draw() {
-        var i, last = pi === c.ns.length - 1, h = '<div class="re-tight">' + head(c.p) + '</div><div class="re-page"><span class="re-pn">Shan and Chip &middot; ' + c.ns[pi] + '</span>';
-        lines = PAGES[c.ns[pi]]();
+        var i, last = pi === c.ns.length - 1, h = '<div class="re-tight">' + head(c.p) + '</div><div class="re-page">' + pn(c.ns[pi]);
+        lines = pageLines(c.ns[pi]);
         for (i = 0; i < lines.length; i++) { h += '<button class="re-pl" data-act="ln" data-i="' + i + '">' + E(lines[i]) + '</button>'; }
         h += '</div><div class="row">' + (pi ? '<button class="btn re-ok" data-act="turn" data-d="-1">&#9664;</button>' : '') +
           (last ? '<button class="btn big go" data-act="next">' + E(I.t(I.L.next)) + ' &#9654;</button>'
@@ -907,9 +926,149 @@
     ]
   };
 
+  /* ---------- Whoosh's Book. chapter 9: ar and or ---------- */
+  var SAME = T('It sounds right! But this word uses other letters. Try again.', 'Tama ang tunog! Pero ibang mga titik ang gamit ng salitang ito. Subukan ulit.');
+  var ch9 = {
+    id: 'en-park',
+    title: T('The Star Park', 'Ang Parke ng Bituin'),
+    scenes: [
+      S('Whoosh', WHOOSH, '{name}! I want to make my own book. But I need new words. Will you hunt for words with me?',
+        '{name}! Gusto kong gumawa ng sarili kong aklat. Pero kailangan ko ng mga bagong salita. Sasamahan mo ba akong maghanap?'),
+      S('Buklat', A.buklat, 'A fine plan! Start at the skate park. Listen for ar, like in star, and or, like in fork.',
+        'Magandang balak! Magsimula sa skate park. Pakinggan ang ar, gaya ng sa star, at ang or, gaya ng sa fork.'),
+      tap({ skin: 'ramps', goal: 11088,
+        p: T('Skate to the star! Listen. Then roll up the ramp with that word.', 'Mag-skate papunta sa bituin! Makinig. Tapos umakyat sa rampang may salitang iyon.'),
+        win: T('You got to the star!', 'Narating mo ang bituin!'),
+        rounds: [['star', 'stir', 'store'], ['park', 'pork', 'pack'], ['farm', 'form', 'firm'], ['short', 'shirt', 'shot'], ['born', 'barn', 'burn'], ['card', 'cord', 'cod']] }),
+      sort({ p: T('Whoosh blew word cards all over the park. Tap the card to hear it. Is it ar like car, or or like corn?', 'Ikinalat ni Whoosh ang mga kard sa parke. Pindutin ang kard para marinig. ar ba gaya ng car, o or gaya ng corn?'),
+        win: T('Whoosh has a stack of new words!', 'May bunton na ng mga bagong salita si Whoosh!'),
+        bins: [{ l: 'car', i: '&#128663;' }, { l: 'corn', i: '&#127805;' }],
+        items: [['star', 0], ['fork', 1], ['dark', 0], ['storm', 1], ['shark', 0], ['horse', 1], ['yarn', 0], ['sport', 1]] }),
+      fill({ p: T('Whoosh tries to spell. Tap the picture to hear the word. Pick the letters for the middle.', 'Sinusubukan ni Whoosh na magbaybay. Pindutin ang larawan para marinig ang salita. Piliin ang mga titik sa gitna.'),
+        win: T('Whoosh can spell them now!', 'Kaya na itong baybayin ni Whoosh!'), o: ['ar', 'or', 'ir'],
+        rounds: [{ pic: 11088, pre: 'st', post: '', a: 'ar' }, { pic: 127805, pre: 'c', post: 'n', a: 'or' }, { pic: 128663, pre: 'c', post: '', a: 'ar' },
+          { pic: 128052, pre: 'h', post: 'se', a: 'or' }, { pic: 127860, pre: 'f', post: 'k', a: 'or' }] }),
+      memo({ p: T('A memory game with Whoosh! Flip two cards. Match each word with its picture.', 'Laro ng memorya kasama si Whoosh! Baligtarin ang dalawang kard. Itugma ang bawat salita sa larawan nito.'),
+        win: T('You and Whoosh found them all!', 'Nahanap ninyo ni Whoosh ang lahat!'),
+        pairs: [['car', 128663], ['star', 11088], ['corn', 127805], ['horse', 128052], ['fork', 127860]] }),
+      doIt({ p: T('Whoosh has questions for the book. Read each one. Tap the answer.', 'May mga tanong si Whoosh para sa aklat. Basahin ang bawat isa. Pindutin ang sagot.'),
+        win: T('Whoosh writes it all down!', 'Isinulat lahat ni Whoosh!'),
+        things: [{ k: 'star', pic: '&#11088;' }, { k: 'car', pic: '&#128663;' }, { k: 'horse', pic: '&#128052;' }, { k: 'corn', pic: '&#127805;' }, { k: 'fork', pic: '&#127860;' }],
+        steps: [['What is far up in the dark?', 'star'], ['What can you ride on a farm?', 'horse'], ['What has a horn?', 'car'], ['What is sharp?', 'fork']] }),
+      order({ p: T('Whoosh has a first line! But it is mixed up. Tap the words in order.', 'May unang linya na si Whoosh! Pero magulo ito. Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is ready for the book!', 'Handa na ang linya para sa aklat!'), s: 'A big star fell in the dark park.', x: ['pork', 'stir'] }),
+      page({ n: 9, key: 'c9',
+        q: T('You are in the story now! How will you start to help the star?', 'Kasama ka na sa kuwento! Paano mo sisimulang tulungan ang bituin?'),
+        opts: [
+          { l: 'Put the star in a cart.', set: 'cart', r: T('Smart! A cart can carry a hot star.', 'Ang talino! Kayang dalhin ng kariton ang mainit na bituin.') },
+          { l: 'Get a horse for the star.', set: 'horse', r: T('Smart! The star can ride north on a horse.', 'Ang talino! Makakasakay ang bituin sa kabayo pahilaga.') },
+          { l: 'Hug the star.', no: true, r: T('Ouch! The star is too hot to hold. Read the page again.', 'Aray! Masyadong mainit ang bituin para hawakan. Basahin ulit ang pahina.') }] }),
+      feel(A.star, 'The star is far from home. Imagine you are the star. How do you feel?', 'Malayo sa tahanan ang bituin. Isipin mong ikaw ang bituin. Ano ang nararamdaman mo?', [
+        ['Homesick', 'Nangungulila', 'Homesick. You miss your own sky.', 'Nangungulila. Hinahanap-hanap mo ang sarili mong langit.'],
+        ['Frightened', 'Takot na takot', 'Frightened. It is dark and new down here.', 'Takot na takot. Madilim at bago ang lahat dito.'],
+        ['Hopeful', 'Umaasa', 'Hopeful. Two new friends want to help.', 'Umaasa. May dalawang bagong kaibigang gustong tumulong.']]),
+      S('Whoosh', WHOOSH, 'Page 1 of MY book! Next I need words for cold days. To the shirt shop!',
+        'Pahina 1 ng AKLAT KO! Kailangan ko naman ng mga salita para sa malalamig na araw. Tara sa tindahan ng kamiseta!')
+    ]
+  };
+
+  /* ---------- chapter 10: er, ir, ur ---------- */
+  var ch10 = {
+    id: 'en-shop',
+    title: T('The Shirt Shop', 'Ang Tindahan ng Kamiseta'),
+    scenes: [
+      IF('c9', 'cart', {
+        cart: S('Whoosh', WHOOSH, 'In my book, we put the star in a cart. Now we go north. Brr, it is cold there!', 'Sa aklat ko, isinakay natin ang bituin sa kariton. Pahilaga na tayo. Brr, ang lamig doon!'),
+        horse: S('Whoosh', WHOOSH, 'In my book, we put the star on a horse. Now we go north. Brr, it is cold there!', 'Sa aklat ko, isinakay natin ang bituin sa kabayo. Pahilaga na tayo. Brr, ang lamig doon!') }),
+      S('Tala', null, 'Here is a secret, {name}. The letters er, ir and ur all say the same sound! Her. Bird. Turn.',
+        'May sikreto ako, {name}. Iisa ang tunog ng mga titik na er, ir at ur! Her. Bird. Turn.'),
+      tap({ skin: 'pages', goal: 128034,
+        p: T('Word tags flap in the cold wind. Listen. Then catch the tag with that word.', 'Pumapagaspas ang mga etiketa sa malamig na hangin. Makinig. Tapos saluhin ang etiketang may salitang iyon.'),
+        win: T('You are at the shirt shop!', 'Nasa tindahan ka na ng kamiseta!'),
+        rounds: [['bird', 'bard', 'bed'], ['shirt', 'short', 'shut'], ['turn', 'torn', 'tan'], ['hurt', 'hut', 'hot'], ['girl', 'grill', 'gull'], ['fur', 'far', 'for']] }),
+      S('Myrtle', A.myrtle, 'I am Myrtle the turtle. Welcome to my shirt shop! All my labels fell off. Will you help me?',
+        'Ako si Myrtle, ang pagong. Tuloy sa tindahan ko ng kamiseta! Natanggal ang lahat ng etiketa ko. Tutulungan mo ba ako?'),
+      fill({ p: T('The sound is the same, so look and remember! Tap the picture. Pick the letters this word uses.', 'Pareho ang tunog, kaya tingnan at tandaan! Pindutin ang larawan. Piliin ang mga titik na gamit ng salitang ito.'),
+        win: T('Every label is back!', 'Nakabalik na ang lahat ng etiketa!'), o: ['er', 'ir', 'ur'], bad: SAME,
+        rounds: [{ pic: 128038, pre: 'b', post: 'd', a: 'ir' }, { pic: 128085, pre: 'sh', post: 't', a: 'ir' }, { pic: 128034, pre: 't', post: 'tle', a: 'ur' },
+          { pic: 128156, pre: 'p', post: 'ple', a: 'ur' }, { pic: 128047, pre: 'tig', post: '', a: 'er' }] }),
+      paint({ p: T('Myrtle needs new colors for her shop. Read the line. Tap the paint pot, then the thing.', 'Kailangan ni Myrtle ng mga bagong kulay sa tindahan. Basahin ang linya. Pindutin ang lata ng pintura, tapos ang bagay.'),
+        win: T('So stylish! Myrtle loves them.', 'Ang ganda! Gustong-gusto ni Myrtle.'),
+        pots: ['purple', 'silver', 'green'], objs: ['shirt', 'skirt', 'dress'],
+        steps: [['Paint the skirt purple.', 'skirt', 'purple'], ['Paint the shirt green.', 'shirt', 'green'], ['Paint the dress silver.', 'dress', 'silver']] }),
+      drum({ p: T('Myrtle drums on her shell! Tap the word to hear it. Drum once for each chunk. Then tap Done.', 'Tumatambol si Myrtle sa talukab niya! Pindutin ang salita para marinig. Pumalo nang isang beses sa bawat piraso. Tapos pindutin ang Tapos na.'),
+        win: T('Whoosh claps along!', 'Sumasabay sa palakpak si Whoosh!'),
+        words: ['shirt', 'tur-tle', 'pur-ple', 'sis-ter', 'thun-der', 'skate-board-er'] }),
+      order({ p: T('Whoosh has a new line! But it is mixed up. Tap the words in order.', 'May bagong linya si Whoosh! Pero magulo ito. Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is ready for the book!', 'Handa na ang linya para sa aklat!'), s: 'A turtle had a shirt shop.', x: ['short', 'turn'] }),
+      page({ n: 10, key: 'c10',
+        q: T('What will you pick for the star?', 'Ano ang pipiliin mo para sa bituin?'),
+        opts: [
+          { l: 'A red shirt', set: 'shirt', r: T('Snug! The star stops shivering.', 'Sakto! Hindi na nanginginig ang bituin.') },
+          { l: 'A fur hat', set: 'hat', r: T('Toasty! The star glows again.', 'Ang init! Kumikinang na ulit ang bituin.') },
+          { l: 'A cold drink', no: true, r: T('Brr! The star is cold and shivering. Read the page again.', 'Brr! Giniginaw at nanginginig ang bituin. Basahin ulit ang pahina.') }] }),
+      feel(A.myrtle, 'Imagine you are cold, and someone shares something warm with you. How do you feel?', 'Isipin mong giniginaw ka, at may nagbahagi sa iyo ng pampainit. Ano ang nararamdaman mo?', [
+        ['Cared for', 'Inaalagaan', 'Cared for. Someone saw what you needed.', 'Inaalagaan. May nakapansin sa kailangan mo.'],
+        ['Cozy', 'Maginhawa', 'Cozy. Warm outside and inside.', 'Maginhawa. Mainit sa labas at sa loob.'],
+        ['Touched', 'Naantig', 'Touched. Kindness can make your heart full.', 'Naantig. Napupuno ng kabutihan ang puso.']]),
+      S('Whoosh', WHOOSH, 'Two pages of my book! One more to go. How will the star get home? Come to Moon Town!',
+        'Dalawang pahina na ng aklat ko! Isa na lang. Paano makakauwi ang bituin? Tara sa Bayan ng Buwan!')
+    ]
+  };
+
+  /* ---------- chapter 11: oo (moon, book), ou and ow ---------- */
+  var ch11 = {
+    id: 'en-moon',
+    title: T('Moon Town', 'Bayan ng Buwan'),
+    scenes: [
+      IF('c10', 'shirt', {
+        shirt: S('Whoosh', WHOOSH, 'In my book, the star has a red shirt on now. It is warm! One page to go.', 'Sa aklat ko, nakasuot na ng pulang kamiseta ang bituin. Mainit na ito! Isang pahina na lang.'),
+        hat: S('Whoosh', WHOOSH, 'In my book, the star has a fur hat on now. It is warm! One page to go.', 'Sa aklat ko, nakasuot na ng balahibong sombrero ang bituin. Mainit na ito! Isang pahina na lang.') }),
+      S('Tala', A.moon, 'Two o\'s can say oo, long like moon or short like book. And ou and ow can both say ow, like cloud and town!',
+        'Ang dalawang o ay puwedeng mahaba gaya ng sa moon o maikli gaya ng sa book. At ang ou at ow ay parehong puwedeng tumunog na "aw", gaya ng cloud at town!'),
+      sort({ p: T('Tap the card to hear it. Is oo long like moon, or short like book?', 'Pindutin ang kard para marinig. Mahaba ba ang oo gaya ng moon, o maikli gaya ng book?'),
+        win: T('The moon cards are sorted!', 'Ayos na ang mga kard!'),
+        bins: [{ l: 'moon', i: '&#127769;' }, { l: 'book', i: '&#128214;' }],
+        items: [['pool', 0], ['look', 1], ['food', 0], ['good', 1], ['roof', 0], ['foot', 1], ['zoom', 0], ['cook', 1]] }),
+      tap({ skin: 'stones', goal: 127769,
+        p: T('Step up the hill to Moon Town. Listen. Then hop on the stone with that word.', 'Umakyat sa burol papunta sa Bayan ng Buwan. Makinig. Tapos tumalon sa batong may salitang iyon.'),
+        win: T('You are in Moon Town!', 'Nasa Bayan ng Buwan ka na!'),
+        rounds: [['town', 'tone', 'ton'], ['cloud', 'clod', 'clown'], ['moon', 'moan', 'man'], ['shout', 'shoot', 'shot'], ['book', 'back', 'beak'], ['house', 'hose', 'horse']] }),
+      S('Brown Cow', A.cow, 'Moo! I am Brown Cow. I look after Moon Town. Fix my signs, and I will show you the way up.',
+        'Moo! Ako si Brown Cow. Ako ang nag-aalaga sa Bayan ng Buwan. Ayusin ang mga karatula ko, at ituturo ko ang daan paakyat.'),
+      fill({ p: T('Tap the picture to hear the word. Pick the letters for the middle.', 'Pindutin ang larawan para marinig ang salita. Piliin ang mga titik sa gitna.'),
+        win: T('The town signs are fixed!', 'Ayos na ang mga karatula ng bayan!'), o: ['oo', 'ou', 'ow'],
+        bad: T('Not this time. Look at the word and try other letters.', 'Hindi pa. Tingnan ang salita at subukan ang ibang mga titik.'),
+        rounds: [{ pic: 127769, pre: 'm', post: 'n', a: 'oo' }, { pic: 128046, pre: 'c', post: '', a: 'ow' }, { pic: 127968, pre: 'h', post: 'se', a: 'ou' },
+          { pic: 128214, pre: 'b', post: 'k', a: 'oo' }, { pic: 9729, pre: 'cl', post: 'd', a: 'ou' }, { pic: 128081, pre: 'cr', post: 'n', a: 'ow' }] }),
+      memo({ p: T('Brown Cow hid the way up under the cards! Flip two. Match each word with its picture.', 'Itinago ni Brown Cow ang daan sa ilalim ng mga kard! Baligtarin ang dalawa. Itugma ang bawat salita sa larawan nito.'),
+        win: T('There is the way up!', 'Ayan ang daan paakyat!'),
+        pairs: [['moon', 127769], ['book', 128214], ['cow', 128046], ['house', 127968], ['cloud', 9729]] }),
+      chop({ p: T('Long words again! Tap between two letters to chop them into chunks.', 'Mahahabang salita ulit! Pindutin ang pagitan ng dalawang titik para hatiin ang mga ito.'),
+        win: T('Chop, chop! Easy to read now.', 'Hati, hati! Madali nang basahin.'),
+        words: ['bal-loon', 'roof-top', 'out-side', 'thun-der-cloud'] }),
+      order({ p: T('Whoosh has one more line! Tap the words in order.', 'May isa pang linya si Whoosh! Pindutin ang mga salita nang sunod-sunod.'),
+        win: T('The line is ready for the book!', 'Handa na ang linya para sa aklat!'), s: 'The moon was out in the town.', x: ['ton', 'moan'] }),
+      page({ n: 11, key: 'c11',
+        q: T('Imagine what would happen next. How will the star get home?', 'Isipin kung ano ang susunod na mangyayari. Paano makakauwi ang bituin?'),
+        opts: [
+          { l: 'Whoosh can lift the star up.', set: 'whoosh', r: T('Yes! A wind is just what a star needs.', 'Oo! Hangin ang kailangan ng bituin.') },
+          { l: 'Go up in a balloon.', set: 'balloon', r: T('Yes! Up, up, with a little push from Whoosh.', 'Oo! Paakyat, paakyat, sa kaunting tulak ni Whoosh.') },
+          { l: 'Dig down in the ground.', no: true, r: T('Down? Her home is up by the cloud! Read the page again.', 'Pababa? Nasa itaas ang tahanan niya, sa may ulap! Basahin ulit ang pahina.') }] }),
+      IF('c11', 'whoosh', {
+        whoosh: S('Whoosh', WHOOSH, 'So I blow, soft and slow, and the star floats home. The end! {name}, I wrote a book!', 'Kaya umihip ako nang marahan, at lumutang pauwi ang bituin. Wakas! {name}, nakasulat ako ng aklat!'),
+        balloon: S('Whoosh', WHOOSH, 'So I push the balloon, soft and slow, and the star gets home. The end! {name}, I wrote a book!', 'Kaya itinulak ko nang marahan ang lobo, at nakauwi ang bituin. Wakas! {name}, nakasulat ako ng aklat!') }),
+      book({ p: T('Read Whoosh\'s Book from the start. You are in it! Tap a line if you want help.', 'Basahin ang Aklat ni Whoosh mula sa simula. Kasama ka rito! Pindutin ang linya kung kailangan mo ng tulong.'), ns: [9, 10, 11] }),
+      feel(A.book, 'You taught the wind to read, and now it writes books. How do you feel about your own reading?', 'Tinuruan mong bumasa ang hangin, at ngayon ay sumusulat na ito ng aklat. Ano ang nararamdaman mo sa sarili mong pagbasa?', [
+        ['Confident', 'May tiwala sa sarili', 'Confident! You know so many sounds now.', 'May tiwala sa sarili! Ang dami mo nang alam na tunog.'],
+        ['Proud', 'Ipinagmamalaki', 'Proud! You worked for every word.', 'Dapat lang! Pinaghirapan mo ang bawat salita.'],
+        ['Curious', 'Gusto pang matuto', 'Curious! There are always more stories.', 'Gusto pang matuto! Marami pang kuwentong naghihintay.']])
+    ]
+  };
+
   I.addTrack('reading', {
     id: 'en',
     name: T('English Shelf', 'Estante ng Ingles'),
-    chapters: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8]
+    chapters: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11]
   });
 }());

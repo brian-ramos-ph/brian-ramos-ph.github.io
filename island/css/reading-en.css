@@ -58,10 +58,10 @@
 .re-far { opacity: 0.75; -webkit-transform: scale(0.6); transform: scale(0.6); }
 
 /* the book page */
-.re-page { position: relative; max-width: 860px; margin: 6px auto 4px; padding: 26px 16px 10px; text-align: left; background: #fffdf2; border: 3px solid #d8cfa8; border-left: 14px solid #7b5cc4; border-radius: 6px 18px 18px 6px; }
+.re-page { position: relative; max-width: 860px; margin: 4px auto 2px; padding: 22px 16px 4px; text-align: left; background: #fffdf2; border: 3px solid #d8cfa8; border-left: 14px solid #7b5cc4; border-radius: 6px 18px 18px 6px; }
 .re-pn { position: absolute; top: 4px; right: 12px; font-size: 15px; color: #8a7f5a; }
 .re-pl { display: block; width: 100%; min-height: 60px; line-height: 1.2; padding: 4px 8px; border: 0; border-bottom: 2px dashed #e6dfc0; background: none; text-align: left; font-size: 29px; font-weight: bold; color: #1f4f6e; }
-.btn.re-o { font-size: 27px; min-height: 64px; padding: 14px 18px; }
+.btn.re-o { font-size: 27px; min-height: 62px; padding: 12px 18px; margin: 5px 8px; }
 .re-tight .bubble { margin: 4px auto; padding: 6px 16px 2px; }
 .re-tight .line { font-size: 24px; margin: 2px 0; }
 
