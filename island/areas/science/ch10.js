@@ -31,16 +31,18 @@
     var opts = [B('The fullest glass', 'Ang pinakapunong baso'), B('The emptiest glass', 'Ang halos walang laman'), B('All the same', 'Pare-pareho')];
     for (i = 0; i < 4; i++) { h += sp(glass(LV[i]), 17 + i * 22, 58, { s: 20, act: 'tap', i: i, id: 'sciG' + i }); }
     for (i = 0; i < 3; i++) { c += '<button class="btn opt sci-o" data-act="g" data-i="' + i + '">' + E(T(opts[i])) + '</button>'; }
-    S.shell(el, B('Four glasses, each with more water. Tap them with a spoon. Which will make the LOWEST sound?', 'Apat na baso, padami nang padami ang tubig. Tapikin ng kutsara. Alin ang may PINAKAMABABANG tunog?'), h, S.BG.table, c);
+    S.shell(el, B('Each glass has more water. Which will make the LOWEST sound when tapped?', 'Padami nang padami ang tubig sa mga baso. Alin ang may PINAKAMABABANG tunog kapag tinapik?'), h, S.BG.table, c);
     api.on('g', function (b) {
       guess = +b.getAttribute('data-i');
       S.ctl('');
+      S.pulse(el, '[data-act=tap]', true);
       S.ask(B('Now tap every glass and listen. High or low?', 'Tapikin ang bawat baso at makinig. Mataas o mababa?'));
     });
     api.on('tap', function (b) {
       var k = +b.getAttribute('data-i');
       if (guess < 0) { S.fb(B('Make your guess first!', 'Humula ka muna!'), false); return; }
       tone(NOTE[k], 600);
+      S.pulse(el, '[data-act=tap]', false);
       S.wiggle(b, 'sci-yay');
       S.fb([B('Ting! A high sound.', 'Ting! Mataas na tunog.'), B('Tang! A little lower.', 'Tang! Mas mababa nang kaunti.'), B('Tong! Lower still.', 'Tong! Mas mababa pa.'), B('Tung! The lowest sound.', 'Tung! Ang pinakamababang tunog.')][k], true, true);
       if (!seen[k]) { seen[k] = 1; n++; }
@@ -51,7 +53,7 @@
         S.$('sciFb').innerHTML = S.line(guess === 0 ? W.right : W.wow, guess === 0 ? 'sci-good' : 'sci-hint') + S.noteCard(glasses.note[1]);
       }
     });
-  }, ['pitch', B('Slow vibrations sound low. Fast vibrations sound high.', 'Mababa ang tunog ng mabagal na yanig. Mataas ang tunog ng mabilis na yanig.')]);
+  }, ['pitch', B('Slow shakes sound low. Fast shakes sound high.', 'Mababa ang tunog ng mabagal na yanig. Mataas ang tunog ng mabilis na yanig.')]);
 
   /* Bamboo pipes: listen to Tala's tune, then play it back. Short pipes are high, long pipes are low. */
   var tunes = [[0, 2, 1], [3, 1, 0, 2], [2, 0, 3, 1]];
@@ -82,7 +84,7 @@
         pos++;
         if (pos === t.length) {
           r++; pos = 0; missed = false; busy = true;
-          S.fb(B('You played it! Short pipes sing high. Long pipes sing low.', 'Natugtog mo! Mataas ang tunog ng maikli. Mababa ang tunog ng mahaba.'), true);
+          S.fb(B('You played it! Short pipes sing high, and long pipes sing low.', 'Natugtog mo! Mataas ang tunog ng maikli, at mababa ang sa mahaba.'), true);
           S.later(el, 1800, function () {
             busy = false;
             if (r < 3) { S.ask(ask()); }
@@ -135,16 +137,16 @@
       }
     });
     draw();
-  }, ['loud', B('Big vibrations are loud. Small ones are soft. Very loud sounds can hurt your ears.', 'Malakas ang tunog ng malaking yanig. Mahina ang maliit. Nakasasakit ng tainga ang sobrang lakas.')]);
+  }, ['loud', B('Big shakes are loud. Small shakes are soft.', 'Malakas ang tunog ng malaking yanig. Mahina ang sa maliit.')]);
 
   S.chapter({
     id: 'sound',
     title: B('The Garden Concert', 'Konsiyerto sa Hardin'),
     scenes: [
-      S.story('Lola Ising', A.lola, 'The rainbow is back! Let us have a concert in the garden. But oh, we have no instruments!', 'Bumalik na ang bahaghari! Magkonsiyerto tayo sa hardin. Pero naku, wala tayong mga instrumento!'),
+      S.story('Lola Ising', A.lola, 'The rainbow is back, so let us have a concert! But we have no instruments.', 'Bumalik na ang bahaghari, kaya magkonsiyerto tayo! Pero wala tayong mga instrumento.'),
 
       S.lab({
-        ask: B('Buboy puts rice grains on a drum. Then he hits the drum. What will the rice do?', 'Naglagay si Buboy ng mga butil ng bigas sa tambol. Tapos pinalo niya ito. Ano ang gagawin ng bigas?'),
+        ask: B('Buboy puts rice on a drum and hits it. What will the rice do?', 'Naglagay si Buboy ng bigas sa tambol at pinalo ito. Ano ang gagawin ng bigas?'),
         opts: [B('Jump up', 'Tatalon'), B('Stay still', 'Hindi gagalaw'), B('Roll off slowly', 'Dahan-dahang gugulong')], right: 0,
         tryLabel: B('Hit the drum!', 'Paluin ang tambol!'), bg: S.BG.table,
         view: function () {
@@ -156,17 +158,17 @@
           return h + sp('<i style="display:block;width:10px;height:90px;border-radius:5px;background:#7a5230"></i>', 70, 4, { s: 20, ist: tf('rotate(30deg)'), to: 'top:26%;left:62%', st: '-webkit-transition-duration:.6s;transition-duration:.6s;' });
         },
         wait: 2200,
-        see: B('The rice jumped! The drum skin shakes very fast. We say it vibrates.', 'Tumalon ang bigas! Napakabilis yumanig ng balat ng tambol.'),
-        note: ['vib', B('Sound is made when something vibrates: it shakes very fast.', 'Nabubuo ang tunog kapag may yumayanig nang napakabilis.')]
+        see: B('The rice jumped! The drum skin shakes very fast.', 'Tumalon ang bigas! Napakabilis yumanig ng balat ng tambol.'),
+        note: ['vib', B('Sound is made when something shakes very fast. We say it vibrates.', 'Nabubuo ang tunog kapag may yumayanig nang napakabilis.')]
       }),
 
-      S.story('Tala', null, 'Different things make different sounds. Some are high, like a bird. Some are low, like Kiko!', 'Iba-iba ang tunog ng mga bagay. May mataas, gaya ng ibon. May mababa, gaya ni Kiko!'),
+      S.story('Tala', null, 'Some sounds are high, like a bird. Some are low, like Kiko!', 'May tunog na mataas, gaya ng ibon. May mababa, gaya ni Kiko!'),
       glasses,
       tune,
       loud,
 
       S.lab({
-        ask: B('Two cups are joined by a long, tight string. Buboy whispers into one. Can you hear him in the other?', 'Dalawang baso ang pinagdugtong ng mahaba at banat na tali. Bumulong si Buboy sa isa. Maririnig mo ba siya sa kabila?'),
+        ask: B('A tight string joins two cups. Can you hear Buboy whisper in the other cup?', 'Pinagdugtong ng banat na tali ang dalawang baso. Maririnig mo ba ang bulong ni Buboy sa kabilang baso?'),
         opts: [B('Yes, clearly', 'Oo, malinaw'), B('No, nothing', 'Hindi, wala')], right: 0,
         tryLabel: B('Whisper!', 'Bumulong!'),
         view: function () {
@@ -181,7 +183,7 @@
       }),
 
       S.lab({
-        ask: B('A storm is far away. Lightning flashes and thunder booms. Which one reaches you first?', 'May bagyo sa malayo. Kumidlat at kumulog. Alin ang unang makararating sa iyo?'),
+        ask: B('Far away, lightning flashes and thunder booms. Which reaches you first?', 'Sa malayo, kumidlat at kumulog. Alin ang unang makakarating sa iyo?'),
         opts: [B('The flash', 'Ang kidlat'), B('The boom', 'Ang kulog'), B('Both together', 'Sabay')], right: 0, bg: S.BG.night,
         tryLabel: B('Watch and listen', 'Manood at makinig'),
         view: function () {
@@ -200,8 +202,8 @@
         ['Birds and rain', 'Ibon at ulan', 'Yes! Nature has its own concert every day.', 'Oo! May sariling konsiyerto ang kalikasan araw-araw.']
       ]),
 
-      S.story('Ulap', A.ulap(3, true), 'May I play too? Listen: pitter, patter, pitter, patter. My soft rain is the drum!', 'Puwede ba akong sumali? Makinig: tik, tak, tik, tak. Ang mahinang ulan ko ang tambol!'),
-      S.story('Tala', null, 'What a concert, {name}! A scientist can even find science in a song.', 'Ang gandang konsiyerto, {name}! Nakakikita ng agham ang siyentipiko kahit sa isang awit.')
+      S.story('Ulap', A.ulap(3, true), 'May I play too? My soft rain is the drum: pitter, patter!', 'Puwede ba akong sumali? Tambol ang mahinang ulan ko: tik, tak!'),
+      S.story('Tala', null, 'What a concert, {name}! A scientist can find science even in a song.', 'Ang gandang konsiyerto, {name}! May agham kahit sa isang awit.')
     ]
   });
 }());

@@ -17,7 +17,7 @@
     { say: B('My soil is dry and cracked. I am so thirsty!', 'Tuyo at bitak-bitak ang lupa ko. Uhaw na uhaw ako!'), need: 0,
       yes: B('Water! The roots drink it up.', 'Tubig! Sinisipsip ito ng mga ugat.'), prop: box(86, 22, 'background:#d9b98a;border-radius:50%;border:2px dashed #a37b45') },
     { say: B('I am in a dark corner. My leaves are pale.', 'Nasa madilim na sulok ako. Maputla ang mga dahon ko.'), need: 1,
-      yes: B('Sunlight! Now the leaves can make food.', 'Sikat ng araw! Makagagawa na ng pagkain ang mga dahon.'), prop: box(104, 150, 'background:#39424a;border-radius:12px;opacity:.8') },
+      yes: B('Sunlight! Now the leaves can make food.', 'Sikat ng araw! Makakagawa na ng pagkain ang mga dahon.'), prop: box(104, 150, 'background:#39424a;border-radius:12px;opacity:.8') },
     { say: B('I am stuck under a jar. I cannot breathe!', 'Nakakulong ako sa garapon. Hindi ako makahinga!'), need: 2,
       yes: B('Fresh air! Plants need air too.', 'Sariwang hangin! Kailangan din ng halaman ang hangin.'), prop: box(96, 140, 'border:4px solid #7fb7d1;border-radius:30px 30px 8px 8px;background:rgba(255,255,255,.45)') },
     { say: B('My roots are on a hard stone. They cannot hold on.', 'Nasa matigas na bato ang mga ugat ko. Wala silang makapitan.'), need: 3,
@@ -63,13 +63,13 @@
     });
   }, ['needs', B('Plants need water, sunlight, air and soil.', 'Kailangan ng halaman ang tubig, sikat ng araw, hangin at lupa.')]);
 
-  /* Plant parts: tap the part that does each job. */
+  /* Plant parts: tap each part and watch what it does. Exploring, so nothing is wrong. */
   var parts = [
-    { name: B('roots', 'ugat'), x: 50, y: 86, ask: B('Which part drinks water from the soil?', 'Aling bahagi ang sumisipsip ng tubig mula sa lupa?'), yes: B('The roots! They also hold the plant in the soil.', 'Ang mga ugat! Sila rin ang kumakapit sa lupa.') },
-    { name: B('stem', 'tangkay'), x: 50, y: 50, ask: B('Which part carries water up to the leaves?', 'Aling bahagi ang nagdadala ng tubig paakyat sa mga dahon?'), yes: B('The stem! It also holds the plant up.', 'Ang tangkay! Ito rin ang nagpapatayo sa halaman.') },
-    { name: B('leaf', 'dahon'), x: 20, y: 42, ask: B('Which part makes food from sunlight?', 'Aling bahagi ang gumagawa ng pagkain mula sa sikat ng araw?'), yes: B('The leaves! They are the plant\'s kitchen.', 'Ang mga dahon! Sila ang kusina ng halaman.') },
-    { name: B('flower', 'bulaklak'), x: 50, y: 14, ask: B('Which part do bees visit? Later it becomes a fruit.', 'Aling bahagi ang dinadalaw ng bubuyog? Nagiging bunga ito.'), yes: B('The flower!', 'Ang bulaklak!') },
-    { name: B('fruit', 'bunga'), x: 80, y: 52, ask: B('Which part keeps the seeds inside?', 'Aling bahagi ang may mga buto sa loob?'), yes: B('The fruit! New plants grow from its seeds.', 'Ang bunga! Tumutubo ang bagong halaman mula sa mga buto nito.') }
+    { name: B('roots', 'ugat'), x: 50, y: 86, fx: '&#128167;', fy: 74, say: B('Roots drink water from the soil.', 'Sumisipsip ng tubig mula sa lupa ang mga ugat.') },
+    { name: B('stem', 'tangkay'), x: 50, y: 50, fx: '&#128167;', fy: 22, say: B('The stem carries water up.', 'Dinadala ng tangkay ang tubig paakyat.') },
+    { name: B('leaf', 'dahon'), x: 20, y: 42, fx: '&#9728;&#65039;', fy: 24, say: B('Leaves make food from sunlight.', 'Gumagawa ng pagkain ang dahon mula sa sikat ng araw.') },
+    { name: B('flower', 'bulaklak'), x: 50, y: 14, fx: '&#128029;', fy: 10, say: B('Bees visit the flower. Later it becomes a fruit.', 'Dinadalaw ng bubuyog ang bulaklak. Nagiging bunga ito.') },
+    { name: B('fruit', 'bunga'), x: 80, y: 52, fx: A.seed, fy: 70, say: B('The fruit keeps the seeds inside.', 'Nasa loob ng bunga ang mga buto.') }
   ];
   var plantArt = '<svg viewBox="0 0 300 260" style="position:absolute;left:0;top:0;width:100%;height:100%">' +
     '<path d="M150 185 V50" stroke="#3f9a52" stroke-width="9" fill="none"/>' +
@@ -79,23 +79,23 @@
     '<g fill="#f6d743"><circle cx="150" cy="16" r="13"/><circle cx="127" cy="33" r="13"/><circle cx="173" cy="33" r="13"/><circle cx="136" cy="58" r="13"/><circle cx="164" cy="58" r="13"/></g><circle cx="150" cy="38" r="12" fill="#a8703f"/>' +
     '<path d="M150 185 V250 M150 195 Q130 215 112 240 M150 195 Q170 215 190 240 M150 210 Q138 228 134 252 M150 210 Q162 228 168 252" stroke="#e8d3ad" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
   var partsGame = S.scene(function (el, api) {
-    var k = 0, i, h = plantArt, missed = false;
-    for (i = 0; i < parts.length; i++) { h += sp('<b class="sci-hot">?</b>', parts[i].x, parts[i].y, { s: 30, act: 'part', i: i, id: 'sciH' + i }); }
-    S.shell(el, parts[0].ask, '<div class="sci-plant">' + h + '</div>', 'linear-gradient(#cfe9f5 0,#cfe9f5 71%,#8a6238 71%)', '', 290);
+    var seen = [0, 0, 0, 0, 0], n = 0, i, h = plantArt;
+    for (i = 0; i < parts.length; i++) { h += sp('<b class="sci-hot">?</b>', parts[i].x, parts[i].y, { s: 30, act: 'part', i: i, cls: 'sci-tap' }); }
+    S.shell(el, B('Tap each part of the plant. See what it does!', 'Pindutin ang bawat bahagi ng halaman. Tingnan ang ginagawa nito!'),
+      '<div class="sci-plant">' + h + '<div id="sciFx"></div></div>', 'linear-gradient(#cfe9f5 0,#cfe9f5 71%,#8a6238 71%)', '', 290);
+    S.pulse(el, '.sci-tap', true);
     api.on('part', function (b) {
-      var n = +b.getAttribute('data-i');
-      if (k >= parts.length) { return; }
-      if (n === k) {
-        b.firstChild.innerHTML = '<b class="sci-hot sci-hotok">' + E(T(parts[k].name)) + '</b>';
-        b.disabled = true;
-        S.fb(parts[k].yes, true);
-        k++; missed = false;
-        if (k < parts.length) { S.ask(parts[k].ask); }
-        else { S.ask(B('You know every part of the plant!', 'Kilala mo na ang bawat bahagi ng halaman!')); S.fin(partsGame.note, true); }
-      } else {
-        if (!missed) { missed = true; api.mistake(); }
-        S.wiggle(b, 'sci-no');
-        S.fb(B('That part is the ' + parts[n].name.en + '. Try another part.', 'Iyan ang ' + parts[n].name.fil + '. Subukan ang ibang bahagi.'), false);
+      var k = +b.getAttribute('data-i'), p = parts[k];
+      S.pulse(el, '.sci-tap', false);
+      b.firstChild.innerHTML = '<b class="sci-hot sci-hotok">' + E(T(p.name)) + '</b>';
+      S.$('sciFx').innerHTML = sp(p.fx, p.x + (k === 2 ? 0 : 14), p.y, { s: 34, id: 'sciFxS', st: '-webkit-transition-duration:1.2s;transition-duration:1.2s;' });
+      window.setTimeout(function () { var f = S.$('sciFxS'); if (f) { f.style.top = p.fy + '%'; if (k !== 3) { f.style.opacity = '0.2'; } } }, 40);
+      S.fb(p.say, true);
+      if (!seen[k]) { seen[k] = 1; n++; }
+      if (n === parts.length && !seen[5]) {
+        seen[5] = 1;
+        S.ask(B('Now you know every part of the plant!', 'Kilala mo na ang bawat bahagi ng halaman!'));
+        S.fin(partsGame.note, true);
       }
     });
   }, ['parts', B('Roots, stem, leaves, flower, fruit: each part has a job.', 'Ugat, tangkay, dahon, bulaklak, bunga: may trabaho ang bawat isa.')]);
@@ -104,10 +104,10 @@
     id: 'plants',
     title: B('What a Plant Needs', 'Ang Kailangan ng Halaman'),
     scenes: [
-      S.story('Lola Ising', A.lola, 'The garden is awake, but my plants are thin and droopy. What do plants need?', 'Gising na ang hardin, pero payat at lanta ang mga halaman ko. Ano kaya ang kailangan nila?'),
+      S.story('Lola Ising', A.lola, 'My plants are thin and droopy. What do plants need?', 'Payat at lanta ang mga halaman ko. Ano kaya ang kailangan nila?'),
 
       S.lab({
-        ask: B('Two munggo seeds. Only one pot gets water. Which seed will grow?', 'Dalawang buto ng munggo. Isang paso lang ang didiligan. Aling buto ang tutubo?'),
+        ask: B('Only one pot gets water. Which munggo seed will grow?', 'Isang paso lang ang didiligan. Aling buto ng munggo ang tutubo?'),
         opts: [B('With water', 'May tubig'), B('No water', 'Walang tubig'), B('Both', 'Pareho')], right: 0,
         tryLabel: B('Wait three days', 'Maghintay ng tatlong araw'),
         view: function () {
@@ -122,7 +122,7 @@
       }),
 
       S.lab({
-        ask: B('Both plants get water. One stays in a dark box for a week. How will it look?', 'Parehong may tubig. Isang linggo sa madilim na kahon ang isa. Ano ang magiging itsura nito?'),
+        ask: B('One plant stays in a dark box for a week. How will it look?', 'Isang linggo sa madilim na kahon ang isang halaman. Ano ang magiging itsura nito?'),
         opts: [B('Green and strong', 'Berde at malakas'), B('Pale and thin', 'Maputla at payat'), B('Just the same', 'Ganoon pa rin')], right: 1,
         tryLabel: B('Wait one week', 'Maghintay ng isang linggo'),
         view: function () {
@@ -133,10 +133,10 @@
         },
         wait: 3000,
         see: B('The plant from the dark box is pale, thin and bending.', 'Maputla, payat at nakayuko ang halamang galing sa madilim na kahon.'),
-        note: ['sun', B('Leaves need sunlight to make food for the plant.', 'Kailangan ng dahon ang sikat ng araw para gumawa ng pagkain ng halaman.')]
+        note: ['sun', B('Leaves use sunlight to make food.', 'Gumagamit ng sikat ng araw ang dahon para gumawa ng pagkain.')]
       }),
 
-      S.story('Tala', null, 'Listen! Four plants are calling for help. Give each one what it needs.', 'Makinig ka! Apat na halaman ang humihingi ng tulong. Ibigay ang kailangan ng bawat isa.'),
+      S.story('Tala', null, 'Four plants are calling for help! Give each one what it needs.', 'Apat na halaman ang humihingi ng tulong! Ibigay ang kailangan ng bawat isa.'),
       rescue,
 
       S.lab({
@@ -184,12 +184,12 @@
 
       S.imagine(A.e('&#127793;'), 'Imagine you are a little plant inside a dark cabinet. What would you do?', 'Isipin mong isa kang munting halaman sa loob ng madilim na aparador. Ano ang gagawin mo?', [
         ['Reach for the light', 'Aabutin ang liwanag', 'Yes! Real plants bend toward the light.', 'Oo! Talagang yumuyuko ang halaman papunta sa liwanag.'],
-        ['Feel weak and hungry', 'Manghihina at magugutom', 'Yes. Without light, leaves cannot make food.', 'Oo. Kung walang liwanag, hindi makagagawa ng pagkain ang dahon.'],
+        ['Feel weak and hungry', 'Manghihina at magugutom', 'Yes. Without light, leaves cannot make food.', 'Oo. Kung walang liwanag, hindi makakagawa ng pagkain ang dahon.'],
         ['Call for help', 'Hihingi ng tulong', 'A drooping plant is asking for help!', 'Humihingi ng tulong ang halamang lanta!']
       ]),
 
       S.story('Lola Ising', A.lola, 'My garden is green again! Thank you, {name}.', 'Berde na ulit ang hardin ko! Salamat, {name}.'),
-      S.story('Ulap', A.ulap(0, false), 'Mmm, I smell flowers... But it is so quiet. Where did the animals go?', 'Mmm, amoy bulaklak... Pero ang tahimik. Nasaan na ang mga hayop?')
+      S.story('Ulap', A.ulap(0, false), 'I smell flowers! But where did the animals go?', 'Amoy bulaklak! Pero nasaan na ang mga hayop?')
     ]
   });
 }());

@@ -17,8 +17,7 @@
     name: B('Garden and Sky', 'Hardin at Langit'),
     icon: '🌱',
     color: '#3fa66b',
-    intro: B('The garden is wilted and the sky is gray. Be the island\'s young scientist and fill your notebook!',
-      'Lanta ang hardin at kulay-abo ang langit. Maging batang siyentipiko ng isla at punuin ang iyong kuwaderno!'),
+    intro: B('The garden is wilted and the sky is gray. Be the island\'s young scientist!', 'Lanta ang hardin at kulay-abo ang langit. Ikaw ang batang siyentipiko ng isla!'),
     chapters: []
   };
   I.registerArea(area);
@@ -164,13 +163,17 @@
     var sc = { type: 'custom', render: function (el, api) {
       api.on('say', function (b) { S.speak(b.getAttribute('data-s')); });
       api.on('next', function () { api.done(); });
+      spoken = '';
       fn(el, api);
     } };
     if (note) { sc.note = note; }
     return sc;
   };
   // The usual layout: words on top, a stage to play on, controls, feedback, Next.
+  // The instruction is read aloud when it first appears (the tap that opened the scene allows it).
+  var spoken = '';
   function shell(el, askText, inner, bg, ctlHtml, h) {
+    if (T(askText) !== spoken) { spoken = T(askText); S.speak(spoken); }
     el.innerHTML = '<div class="bubble sci-b" id="sciAsk">' + line(askText) + '</div>' +
       '<div class="sci-stage" id="sciStage" style="background:' + (bg || S.BG.garden) + ';' + (h ? 'height:' + h + 'px' : '') + '">' + inner + '</div>' +
       '<div class="sci-ctl" id="sciCtl">' + (ctlHtml || '') + '</div><div class="sci-fb" id="sciFb"></div>' +
@@ -197,6 +200,11 @@
       $('sciFb').innerHTML = (keepFb ? $('sciFb').innerHTML : '') + noteCard(note[1]);
     }
   }
+  // A gentle "tap me" pulse on the things to tap, so the game is clear without reading.
+  S.pulse = function (root, sel, on) {
+    var l = root.querySelectorAll(sel), i;
+    for (i = 0; i < l.length; i++) { l[i].className = l[i].className.replace(/ sci-pulse/g, '') + (on ? ' sci-pulse' : ''); }
+  };
   function wiggle(b, cls) {
     b.className = b.className.replace(/ sci-(no|yay)/g, '');
     window.setTimeout(function () { b.className += ' ' + cls; }, 20);
@@ -241,8 +249,10 @@
         h += sp(c.items[i].ch, c.items[i].x, c.items[i].y, { s: c.items[i].s || 54, act: 'hit', i: i, cls: 'sci-tap' + (c.gray ? ' sci-gray' : '') + (c.items[i].cls ? ' ' + c.items[i].cls : ''), tag: c.items[i].tag });
       }
       shell(el, c.ask, (c.extra || '') + h, c.bg, '', c.h);
+      S.pulse(el, '.sci-tap', true);
       api.on('hit', function (b) {
         var it = c.items[+b.getAttribute('data-i')];
+        S.pulse(el, '.sci-tap', false);
         if (it.ok) {
           if (b.className.indexOf('sci-found') < 0) {
             left--;
@@ -313,8 +323,11 @@
         h += sp(c.movers[i].ch, c.movers[i].x, c.movers[i].y, { s: c.movers[i].s || 48, act: 'mov', i: i, id: 'sciM' + i, cls: 'sci-tap sci-mov', tag: c.movers[i].tag });
       }
       shell(el, c.ask, h, c.bg, '', c.h);
+      var taught = false;
+      S.pulse(el, '.sci-mov', true);
       function pick(n) {
         var j, b;
+        if (!taught) { S.pulse(el, '.sci-mov', false); S.pulse(el, '.sci-tgt', n >= 0); }
         for (j = 0; j < c.movers.length; j++) { b = $('sciM' + j); b.className = b.className.replace(' sci-sel', ''); }
         sel = n;
         if (n >= 0) { $('sciM' + n).className += ' sci-sel'; }
@@ -334,7 +347,8 @@
           load[j]++;
           mb.disabled = true;
           mb.className = mb.className.replace(' sci-sel', '') + ' sci-home';
-          sel = -1; left--;
+          sel = -1; left--; taught = true;
+          S.pulse(el, '.sci-tgt', false);
           fb(m.say || W.yes, true);
           if (left === 0) {
             if (c.end) { ask(c.end); }

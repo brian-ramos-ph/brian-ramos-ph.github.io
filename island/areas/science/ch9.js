@@ -42,10 +42,10 @@
     id: 'rainbow',
     title: B('The Rainbow Returns', 'Ang Pagbabalik ng Bahaghari'),
     scenes: [
-      S.story('Lola Ising', A.lola, 'The typhoon has passed. But look! Trash is everywhere, and it fills the canal.', 'Lumipas na ang bagyo. Pero tingnan mo! Nagkalat ang basura, at puno nito ang kanal.'),
+      S.story('Lola Ising', A.lola, 'The typhoon has passed. But trash fills the canal!', 'Lumipas na ang bagyo. Pero puno ng basura ang kanal!'),
 
       S.lab({
-        ask: B('Trash blocks the canal. More rain falls. What will happen to the street?', 'Barado ng basura ang kanal. Umulan pa. Ano ang mangyayari sa kalsada?'),
+        ask: B('Trash blocks the canal, and more rain falls. What will happen to the street?', 'Barado ng basura ang kanal, at umulan pa. Ano ang mangyayari sa kalsada?'),
         opts: [B('It will flood', 'Babaha'), B('It will stay dry', 'Mananatiling tuyo'), B('The trash will melt', 'Matutunaw ang basura')], right: 0,
         bg: 'linear-gradient(#aeb9c2 0,#aeb9c2 55%,#8d9499 55%)', tryLabel: B('Let it rain', 'Paulanin'),
         view: function () {
@@ -59,8 +59,8 @@
       }),
 
       S.sort({
-        ask: B('Clean the canal! Will it rot back into soil, or not? Tap the right bin.', 'Linisin ang kanal! Mabubulok ba ito at magiging lupa, o hindi? Pindutin ang tamang basurahan.'),
-        end: B('The canal is clear. The water can flow again!', 'Malinis na ang kanal. Makadadaloy na ulit ang tubig!'),
+        ask: B('Clean the canal! Will it rot into soil, or not?', 'Linisin ang kanal! Mabubulok ba ito at magiging lupa, o hindi?'),
+        end: B('The canal is clear. The water can flow again!', 'Malinis na ang kanal. Makakadaloy na ulit ang tubig!'),
         bins: [{ ch: '&#127810;', name: B('Rots', 'Nabubulok') }, { ch: '&#9851;&#65039;', name: B('Does not rot', 'Di-nabubulok') }],
         items: [
           { ch: '&#127820;', name: B('banana peel', 'balat ng saging'), bin: 0, hint: B('A peel rots and feeds the soil.', 'Nabubulok ang balat at nagiging pataba sa lupa.') },
@@ -71,11 +71,11 @@
           { ch: bag, name: B('plastic bag', 'supot na plastik'), bin: 1, hint: B('A plastic bag does not rot. Use it again.', 'Hindi nabubulok ang supot na plastik. Gamitin ulit.') },
           { ch: '&#127852;', name: B('candy wrapper', 'balat ng kendi'), bin: 1, hint: B('A candy wrapper is plastic. It does not rot.', 'Plastik ang balat ng kendi. Hindi ito nabubulok.') }
         ],
-        note: ['trash', B('Sort trash. Things that rot feed the soil. Plastic does not rot.', 'Ihiwalay ang basura. Nagiging pataba ang nabubulok. Hindi nabubulok ang plastik.')]
+        note: ['trash', B('Things that rot feed the soil. Plastic does not rot.', 'Nagiging pataba ang nabubulok. Hindi nabubulok ang plastik.')]
       }),
 
       S.lab({
-        ask: B('Rain falls on two hills. One has trees. One is bare. Which hill will lose more soil?', 'Umulan sa dalawang burol. May mga puno ang isa. Kalbo ang isa. Aling burol ang mas maraming lupang maaanod?'),
+        ask: B('Rain falls on a hill with trees and a bare hill. Which will lose more soil?', 'Umulan sa burol na may puno at sa kalbong burol. Alin ang mas maraming lupang maaanod?'),
         opts: [B('The bare hill', 'Ang kalbong burol'), B('The hill with trees', 'Ang may mga puno'), B('The same', 'Pareho')], right: 0, bg: RAINY,
         tryLabel: B('Let it rain', 'Paulanin'),
         view: function () {
@@ -85,11 +85,11 @@
         },
         wait: 3200,
         see: B('Mud slid down the bare hill. Tree roots held the soil on the other.', 'Dumausdos ang putik sa kalbong burol. Hinawakan ng mga ugat ng puno ang lupa sa kabila.'),
-        note: ['roots', B('Tree roots hold the soil. Trees protect us from floods and landslides.', 'Hinahawakan ng ugat ng puno ang lupa. Panangga ang mga puno sa baha at pagguho.')]
+        note: ['roots', B('Tree roots hold the soil. Trees help stop floods.', 'Hinahawakan ng ugat ng puno ang lupa. Nakakatulong ang mga puno laban sa baha.')]
       }),
 
       S.find({
-        ask: B('Be a helper of nature. Tap what wastes water or power, or hurts the island.', 'Maging katulong ng kalikasan. Pindutin ang nagsasayang ng tubig o kuryente, o nakasisira sa isla.'),
+        ask: B('Be a helper of nature! Tap the things that need fixing.', 'Maging katulong ng kalikasan! Pindutin ang mga dapat ayusin.'),
         end: B('The island thanks you, nature helper!', 'Salamat sa iyo, katulong ng kalikasan!'),
         h: 250,
         items: [
@@ -100,13 +100,13 @@
           { ch: '&#128038;', x: 76, y: 30, s: 50, tag: B('bird', 'ibon'), say: B('The bird is happy. Nothing to fix here.', 'Masaya ang ibon. Walang aayusin dito.') },
           { ch: mound, x: 90, y: 78, s: 64, ok: true, swap: '&#127795;', tag: B('bare soil', 'kalbong lupa'), say: B('You planted a tree. Its roots will hold the soil.', 'Nagtanim ka ng puno. Hahawakan ng ugat nito ang lupa.') }
         ],
-        note: ['care', B('Save water and power. Put trash in the bin. Plant trees.', 'Magtipid ng tubig at kuryente. Itapon sa basurahan ang basura. Magtanim ng puno.')]
+        note: ['care', B('Save water and power. Put trash in the bin, and plant trees.', 'Magtipid ng tubig at kuryente. Itapon nang tama ang basura, at magtanim ng puno.')]
       }),
 
-      S.story('Tala', A.ulap(3, true), 'The island is clean! Ulap sends a soft, gentle rain. And look who is peeking out...', 'Malinis na ang isla! Mahinang ambon ang padala ni Ulap. At tingnan mo kung sino ang sumisilip...'),
+      S.story('Tala', A.ulap(3, true), 'The island is clean, and Ulap sends a soft rain. Look who is peeking out...', 'Malinis na ang isla, at umaambon si Ulap. Tingnan mo kung sino ang sumisilip...'),
 
       S.lab({
-        ask: B('Soft rain is falling, and Araw shines at the same time. What will we see in the sky?', 'Umaambon, at sabay na sumisikat si Araw. Ano ang makikita natin sa langit?'),
+        ask: B('Soft rain falls while Araw shines. What will we see in the sky?', 'Umaambon habang sumisikat si Araw. Ano ang makikita natin sa langit?'),
         opts: [B('A rainbow', 'Bahaghari'), B('Lightning', 'Kidlat'), B('Snow', 'Niyebe')], right: 0,
         tryLabel: B('Look up!', 'Tumingala!'),
         view: function () {
@@ -126,8 +126,8 @@
         ['Full of animals', 'Maraming hayop', 'Yes! Animals stay where their homes are safe.', 'Oo! Nananatili ang mga hayop kung ligtas ang kanilang tirahan.']
       ]),
 
-      S.story('Ulap', A.ulap(3, true), 'Sun and rain together! We made a rainbow, {name}. I will never forget how to rain again.', 'Araw at ulan nang sabay! Nakagawa tayo ng bahaghari, {name}. Hindi ko na malilimutan kung paano umulan.'),
-      S.story('Lola Ising', A.lola, 'The garden blooms and the sky is bright. Thank you, our island scientist. Keep asking why!', 'Namumulaklak ang hardin at maaliwalas ang langit. Salamat, siyentipiko ng ating isla. Patuloy kang magtanong kung bakit!')
+      S.story('Ulap', A.ulap(3, true), 'Sun and rain together! We made a rainbow, {name}.', 'Araw at ulan nang sabay! Nakagawa tayo ng bahaghari, {name}.'),
+      S.story('Lola Ising', A.lola, 'The garden blooms and the sky is bright. Thank you, our island scientist!', 'Namumulaklak ang hardin at maaliwalas ang langit. Salamat, siyentipiko ng ating isla!')
     ]
   });
 }());

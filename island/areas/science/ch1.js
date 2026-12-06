@@ -7,9 +7,9 @@
     id: 'alive',
     title: B('The Sleeping Garden', 'Ang Natutulog na Hardin'),
     scenes: [
-      S.story('Tala', A.e('&#127807;'), 'This is the garden, {name}. Oh no! It is all gray and sleepy.', 'Ito ang hardin, {name}. Naku! Kulay-abo ito at inaantok.'),
-      S.story('Lola Ising', A.lola, 'I am Lola Ising. My garden will not wake up. Can a young scientist help me?', 'Ako si Lola Ising. Ayaw gumising ng hardin ko. Matutulungan ba ako ng isang batang siyentipiko?'),
-      S.story('Tala', A.book, 'A scientist guesses, tries, looks, and tells why. Here is your notebook!', 'Ang siyentipiko ay humuhula, sumusubok, tumitingin, at nagsasabi kung bakit. Heto ang kuwaderno mo!'),
+      S.story('Tala', A.e('&#127807;'), 'This is the garden, {name}. It is all gray and sleepy!', 'Ito ang hardin, {name}. Kulay-abo at inaantok ito!'),
+      S.story('Lola Ising', A.lola, 'I am Lola Ising. Please help me wake my garden!', 'Ako si Lola Ising. Tulungan mo akong gisingin ang hardin ko!'),
+      S.story('Tala', A.book, 'A scientist guesses first, then tries. Here is your notebook!', 'Humuhula muna ang siyentipiko, tapos sumusubok. Heto ang kuwaderno mo!'),
 
       S.find({
         ask: B('Tap everything that is ALIVE to wake it up.', 'Pindutin ang lahat ng MAY BUHAY para gisingin ito.'),
@@ -38,7 +38,7 @@
             sp('&#128167;', 30, 8, { s: 34, to: 'top:58%;opacity:0' }) + sp('&#128167;', 70, 8, { s: 34, to: 'top:58%;opacity:0' });
         },
         wait: 2800,
-        see: B('Look! The seed grew. The stone stayed the same.', 'Tingnan mo! Tumubo ang buto. Hindi nagbago ang bato.'),
+        see: B('The seed grew. The stone stayed the same.', 'Tumubo ang buto. Ganoon pa rin ang bato.'),
         note: ['grow', B('Living things grow. Non-living things do not.', 'Lumalaki ang mga may buhay. Ang mga walang buhay ay hindi.')]
       }),
 
@@ -53,7 +53,7 @@
         },
         wait: 3000,
         see: B('The snail went to eat. The toy car did not move.', 'Pumunta ang suso para kumain. Hindi gumalaw ang laruang kotse.'),
-        note: ['move', B('Living things need food. They can move by themselves.', 'Kailangan ng pagkain ang mga may buhay. Kaya nilang gumalaw nang kusa.')]
+        note: ['move', B('Living things need food. They can move by themselves.', 'Kailangan ng pagkain ang mga may buhay. Kusa silang gumagalaw.')]
       }),
 
       S.story('Lola Ising', A.lola, 'My baskets are mixed up! Help me sort: alive, or not alive?', 'Nagkahalo ang mga basket ko! Tulungan mo akong ayusin: may buhay o walang buhay?'),
@@ -80,8 +80,8 @@
         ['A safe home', 'Ligtas na tirahan', 'Yes! Living things need a place to live.', 'Oo! Kailangan ng tirahan ang mga may buhay.']
       ]),
 
-      S.story('Ulap', A.ulap(0, false), 'Yawn... I am Ulap, the little cloud. I am too sleepy to make rain.', 'Haay... Ako si Ulap, ang munting ulap. Antok na antok ako para magpaulan.'),
-      S.story('Tala', null, 'Fill your notebook, {name}! Your discoveries will give the sky the colors of the rainbow.', 'Punuin mo ang kuwaderno, {name}! Ibabalik ng mga natuklasan mo ang mga kulay ng bahaghari sa langit.')
+      S.story('Ulap', A.ulap(0, false), 'I am Ulap, the little cloud. I am too sleepy to rain.', 'Ako si Ulap, ang munting ulap. Antok na antok ako, kaya hindi ako makaulan.'),
+      S.story('Tala', null, 'Fill your notebook, {name}! Each page brings back a rainbow color.', 'Punuin ang kuwaderno mo, {name}! Bawat pahina, may kulay ng bahaghari na babalik.')
     ]
   });
 }());

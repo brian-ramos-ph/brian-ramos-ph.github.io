@@ -21,7 +21,7 @@
 
   /* Push or pull the cart to the flag. */
   var levels = [
-    { c: 2, f: 5, ask: B('The cart must reach the flag. Will you PUSH it away from you, or PULL it to you?', 'Dapat makarating ang kariton sa bandila. ITUTULAK mo ba palayo, o HIHILAHIN palapit?') },
+    { c: 2, f: 5, ask: B('Move the cart to the flag. Will you PUSH or PULL?', 'Dalhin ang kariton sa bandila. TULAK ba o HILA?') },
     { c: 5, f: 2, ask: B('Now the flag is behind you! How will you move the cart?', 'Nasa likod mo na ang bandila! Paano mo igagalaw ang kariton?') },
     { c: 3, f: 6, ask: B('One more trip. Push or pull?', 'Isa pang biyahe. Tulak o hila?') }
   ];
@@ -93,11 +93,11 @@
     id: 'forces',
     title: B('Push and Pull', 'Tulak at Hila'),
     scenes: [
-      S.story('Kiko', A.kiko, 'Ungaa! The cart of water jars is stuck. The far garden is so thirsty!', 'Ungaa! Hindi umuusad ang kariton ng mga banga ng tubig. Uhaw na uhaw ang malayong hardin!'),
+      S.story('Kiko', A.kiko, 'The cart of water jars is stuck! The far garden is so thirsty.', 'Hindi umuusad ang kariton ng tubig! Uhaw na uhaw ang malayong hardin.'),
       pushPull,
 
       S.lab({
-        ask: B('Same push for both carts. One is empty. One is full of coconuts. Which rolls farther?', 'Parehong lakas ng tulak. Walang laman ang isa. Puno ng niyog ang isa. Alin ang mas malayo ang mararating?'),
+        ask: B('Same push for an empty cart and a full cart. Which rolls farther?', 'Parehong tulak sa kariton na walang laman at sa punong kariton. Alin ang mas malayo ang mararating?'),
         opts: [B('Empty cart', 'Walang laman'), B('Full cart', 'Punong kariton'), B('The same', 'Pareho')], right: 0,
         tryLabel: B('Push!', 'Itulak!'), bg: 'linear-gradient(#cfe9f5 0,#cfe9f5 20%,#d9c9a3 20%)',
         view: function () {
@@ -108,7 +108,7 @@
         note: ['heavy', B('Heavy things need a bigger push to move.', 'Kailangan ng mas malakas na tulak ang mabibigat na bagay.')]
       }),
 
-      S.story('Lola Ising', A.lola, 'Oh dear! My sewing things fell in the grass. Tala says a magnet can pull without touching!', 'Naku! Nahulog sa damuhan ang mga gamit ko sa pananahi. Sabi ni Tala, kayang humila ng magnet kahit hindi dumidikit!'),
+      S.story('Lola Ising', A.lola, 'My sewing things fell in the grass! A magnet can pull them without touching.', 'Nahulog sa damuhan ang mga gamit ko sa pananahi! Kaya silang hilahin ng magnet kahit hindi dumidikit.'),
 
       S.find({
         ask: B('Hold the magnet over the grass. Tap the things you think it will pull.', 'Itapat ang magnet sa damuhan. Pindutin ang mga bagay na sa tingin mo ay hihilahin nito.'),
@@ -125,11 +125,11 @@
         note: ['magnet', B('A magnet pulls things made of iron and steel.', 'Hinihila ng magnet ang mga bagay na gawa sa bakal.')]
       }),
 
-      S.story('Buboy', A.buboy, 'Break time! Let us play volleyball. Tala will catch.', 'Pahinga muna! Mag-volleyball tayo. Si Tala ang sasalo.'),
+      S.story('Buboy', A.buboy, 'Break time! Let us play volleyball with Tala.', 'Pahinga muna! Mag-volleyball tayo kasama si Tala.'),
       serve,
 
       S.lab({
-        ask: B('Same push. One skateboard rolls on smooth cement. One rolls on grass. Which goes farther?', 'Parehong tulak. Sa makinis na semento ang isang skateboard. Sa damuhan ang isa. Alin ang mas malayo?'),
+        ask: B('Same push on smooth cement and on grass. Which skateboard goes farther?', 'Parehong tulak sa makinis na semento at sa damuhan. Aling skateboard ang mas malayo?'),
         opts: [B('On cement', 'Sa semento'), B('On grass', 'Sa damuhan'), B('The same', 'Pareho')], right: 0, bg: lanes,
         tryLabel: B('Push!', 'Itulak!'),
         view: function () {
@@ -137,7 +137,7 @@
         },
         wait: 2800,
         see: B('The one on cement went far. The grass slowed the wheels.', 'Malayo ang narating sa semento. Pinabagal ng damo ang mga gulong.'),
-        note: ['rough', B('Rough ground slows things down. Smooth ground lets them roll.', 'Pinababagal ng magaspang na daan ang takbo. Mabilis sa makinis na daan.')]
+        note: ['rough', B('Rough ground slows things down. Smooth ground lets them roll.', 'Pinapabagal ng magaspang na daan ang takbo. Mabilis sa makinis na daan.')]
       }),
 
       S.lab({
@@ -170,11 +170,11 @@
 
       S.imagine(A.e('&#127880;'), 'Imagine there was no gravity in the garden. What would happen?', 'Isipin mong walang grabidad sa hardin. Ano ang mangyayari?', [
         ['The water would float away', 'Lulutang palayo ang tubig', 'Yes! Nothing would pull the water down.', 'Oo! Walang hihila sa tubig pababa.'],
-        ['I could jump very high', 'Makatatalon ako nang napakataas', 'Yes! And you would not come back down.', 'Oo! At hindi ka na bababa.'],
+        ['I could jump very high', 'Makakatalon ako nang napakataas', 'Yes! And you would not come back down.', 'Oo! At hindi ka na bababa.'],
         ['The ball would never land', 'Hindi na babagsak ang bola', 'Yes! Gravity is what brings the ball down.', 'Oo! Grabidad ang nagpapabagsak sa bola.']
       ]),
 
-      S.story('Ulap', A.ulap(2, true), 'Whee! The wind pushes me across the sky. Oh! Something bright is hiding behind me...', 'Yehey! Itinutulak ako ng hangin sa langit. Aba! May maliwanag na nagtatago sa likod ko...')
+      S.story('Ulap', A.ulap(2, true), 'Whee, the wind pushes me across the sky! Something bright is hiding behind me...', 'Yehey, itinutulak ako ng hangin! May maliwanag na nagtatago sa likod ko...')
     ]
   });
 }());
