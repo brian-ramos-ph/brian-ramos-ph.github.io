@@ -1,0 +1,70 @@
+/* Isla Liwanag - reading, English track. Old iPad Safari: no variables, grid or gap. */
+.re-say { display: block; width: 100%; min-height: 60px; border: 0; background: none; padding: 0; font-weight: normal; }
+.re-spk { font-size: 17px; opacity: 0.55; }
+.re-hear { font-size: 22px !important; padding: 14px 26px !important; min-height: 60px; }
+
+/* the path with the hero on it */
+.re-track { position: relative; height: 72px; margin: 2px 24px 8px; border-bottom: 6px dotted #9cc7df; }
+.re-go { position: absolute; bottom: -4px; left: 0; -webkit-transition: left 0.7s; transition: left 0.7s; }
+.re-goal { position: absolute; right: 0; bottom: 0; font-size: 50px; line-height: 1.15; }
+.re-sk8:after { content: ""; display: block; height: 9px; margin: -4px 2px 0; border-radius: 6px; background: #e05a7a; border-bottom: 5px dotted #24323d; }
+
+/* word things to tap */
+.re-items { padding: 6px 0; }
+.btn.re-it { font-size: 36px; min-width: 180px; min-height: 88px; padding: 16px 20px; margin: 10px 12px; }
+.re-it.good, .re-pop { background: #58c47a !important; color: #fff; }
+.re-it.bad { background: #f1b8b8 !important; }
+.re-stones .re-it { background: #c3ccd1; border-radius: 50%; }
+.re-planks .re-it { background: #e2b27c; border-radius: 8px; border-bottom: 7px solid #a8703f; }
+.re-pages .re-it { background: #fffdf2; border: 2px solid #d8cfa8; border-radius: 4px 26px 4px 4px; }
+.re-bells .re-it { background: #ffd84d; border-radius: 60px 60px 14px 14px; }
+.re-ramps .re-it { background: #9be0d0; border-radius: 60px 10px 10px 10px; }
+.re-gusts .re-it { background: #dff1ff; border-radius: 44px; }
+.re-pages .re-it, .re-gusts .re-it { -webkit-animation: re-bob 2.6s ease-in-out infinite; animation: re-bob 2.6s ease-in-out infinite; }
+.re-pages .re-it + .re-it, .re-gusts .re-it + .re-it { -webkit-animation-delay: 0.5s; animation-delay: 0.5s; }
+.re-pages .re-it + .re-it + .re-it, .re-gusts .re-it + .re-it + .re-it { -webkit-animation-delay: 1s; animation-delay: 1s; }
+@-webkit-keyframes re-bob { 0%, 100% { -webkit-transform: translateY(0) rotate(-2deg); } 50% { -webkit-transform: translateY(-9px) rotate(2deg); } }
+@keyframes re-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+.re-shake { -webkit-animation: re-shake 0.4s; animation: re-shake 0.4s; }
+@-webkit-keyframes re-shake { 25% { -webkit-transform: translateX(-8px); } 75% { -webkit-transform: translateX(8px); } }
+@keyframes re-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* sorting */
+.btn.re-card { font-size: 46px; min-width: 220px; min-height: 90px; background: #fffdf2; border: 3px solid #e2b27c; }
+.re-bins { padding: 4px 0; }
+.btn.re-bin { min-width: 250px; min-height: 120px; margin: 8px 12px; padding: 12px; vertical-align: top; background: #fff3cf; border: 4px solid #d6a62f; }
+.re-bin b { display: block; font-size: 38px; }
+.re-got { display: block; font-size: 20px; font-weight: normal; max-width: 240px; margin: 0 auto; color: #24804a; }
+
+/* missing sound */
+.re-pic { border: 0; background: none; font-size: 84px; line-height: 1.1; min-height: 96px; padding: 0 12px; }
+.re-word { font-size: 60px; font-weight: bold; margin: 2px 0 8px; color: #1f4f6e; letter-spacing: 2px; }
+.re-word.re-sen { font-size: 36px; letter-spacing: 0; margin: 12px 10px; }
+.re-blank { display: inline-block; min-width: 76px; border-bottom: 6px solid #ffb629; color: #24804a; }
+.re-sen .re-blank { min-width: 56px; }
+
+/* read it and do it */
+.re-note { display: inline-block; min-height: 76px; min-width: 300px; max-width: 94%; margin: 4px auto 8px; padding: 14px 24px; font-size: 38px; font-weight: bold; color: #1f4f6e; background: #fffdf2; border: 3px solid #d8cfa8; border-radius: 6px 30px 6px 6px; }
+.re-things { padding: 4px 0; }
+.btn.re-th { width: 112px; height: 104px; padding: 0; margin: 8px; font-size: 58px; line-height: 104px; overflow: hidden; }
+.re-th span { display: inline-block; }
+.re-thin span { -webkit-transform: scaleX(0.4); transform: scaleX(0.4); }
+.re-thick span { -webkit-transform: scaleX(1.5); transform: scaleX(1.5); }
+.re-long span { -webkit-transform: scaleX(1.6) scaleY(0.6); transform: scaleX(1.6) scaleY(0.6); }
+.re-far { opacity: 0.75; -webkit-transform: scale(0.6); transform: scale(0.6); }
+
+/* the book page */
+.re-page { position: relative; max-width: 660px; margin: 6px auto 4px; padding: 26px 16px 10px; text-align: left; background: #fffdf2; border: 3px solid #d8cfa8; border-left: 14px solid #7b5cc4; border-radius: 6px 18px 18px 6px; }
+.re-pn { position: absolute; top: 4px; right: 12px; font-size: 15px; color: #8a7f5a; }
+.re-pl { display: block; width: 100%; min-height: 60px; padding: 4px 8px; border: 0; border-bottom: 2px dashed #e6dfc0; background: none; text-align: left; font-size: 31px; font-weight: bold; color: #1f4f6e; }
+.btn.re-o { font-size: 27px; min-height: 64px; padding: 14px 18px; }
+.re-tight .bubble { margin: 4px auto; padding: 6px 16px 2px; }
+.re-tight .line { font-size: 24px; margin: 2px 0; }
+
+@media (max-width: 600px) {
+  .btn.re-it { font-size: 26px; min-width: 110px; }
+  .re-word { font-size: 42px; }
+  .re-word.re-sen, .re-note { font-size: 26px; }
+  .re-pl { font-size: 23px; }
+  .btn.re-bin { min-width: 130px; }
+}
