@@ -34,6 +34,7 @@
     pages: B('Notebook pages', 'Mga pahina ng kuwaderno'),
     color: B('New rainbow color', 'Bagong kulay ng bahaghari'),
     full: B('The rainbow is complete!', 'Buo na ang bahaghari!'),
+    rain: B('All seven colors! Now the sky needs rain and sun together.', 'Pitong kulay na! Ulan at araw na lang nang sabay ang kailangan ng langit.'),
     first: B('Not yet. What comes before that?', 'Hindi pa. Ano ang nauuna riyan?')
   };
   S.W = W;
@@ -247,6 +248,7 @@
             left--;
             b.className = b.className.replace(' sci-gray', '') + ' sci-found';
             if (it.to) { b.style.cssText += ';' + it.to; }
+            if (it.swap) { b.firstChild.innerHTML = it.swap; }
           }
           wiggle(b, 'sci-yay');
           fb(it.say || W.yes, true);
@@ -403,8 +405,8 @@
       for (k in (d.n || {})) { if (d.n.hasOwnProperty(k)) { total++; } }
       el.innerHTML = '<div class="sci-book"><h2 class="sci-bt">&#128211; ' + E(T(W.book)) + '</h2>' + h +
         '<p class="sci-q">' + E(T(W.pages)) + ': <b>' + total + '</b></p></div>' +
-        '<div class="sci-bow">' + S.rainbow(Math.min(idx + 1, 7), 210) + '</div>' +
-        (idx < 7 ? line(T(W.color) + ': ' + T(RNAME[idx]), 'sci-good') : line(W.full, 'sci-good')) +
+        '<div class="sci-bow">' + S.rainbow(Math.min(idx + 1, 7), 170) + '</div>' +
+        (idx < 7 ? line(T(W.color) + ': ' + T(RNAME[idx]), 'sci-good') : line(idx === 7 ? W.rain : W.full, 'sci-good')) +
         '<div class="row"><button class="btn big go" data-act="next">' + E(T(I.L.next)) + ' &#9654;</button></div>';
       if (idx < 7) { $('custom').querySelector('.sci-good').style.color = RAIN[idx]; }
     });

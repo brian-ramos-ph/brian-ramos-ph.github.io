@@ -1,6 +1,8 @@
 /* Isla Liwanag - Garden and Sky (science). Old iPad Safari: no variables, grid or gap. */
 .sci-b { display: block; max-width: 720px; min-width: 0; margin: 0 auto 8px; padding: 8px 14px 2px; }
-.custom .sci-b .sci-l { font-size: 26px; }
+.custom { padding: 6px 12px; }
+.custom .sci-b .sci-l { font-size: 25px; }
+.custom .row { padding: 2px 0; }
 .sci-l { display: block; width: 100%; border: 0; background: none; padding: 4px 6px; margin: 0 0 6px; font-weight: normal; text-align: center; line-height: 1.3; min-height: 44px; }
 .sci-l:active { opacity: 0.6; }
 .sci-spk { font-size: 0.7em; opacity: 0.7; white-space: nowrap; }
@@ -24,12 +26,12 @@ button.sci-sp { min-width: 64px; min-height: 64px; }
 .sci-q { margin: 4px 0; font-size: 20px; color: #4c6375; }
 .btn.sci-o { font-size: 24px; min-width: 150px; padding: 16px 18px; min-height: 64px; margin: 6px; }
 .sci-fb { max-width: 720px; margin: 0 auto; min-height: 30px; }
-.sci-fb .sci-l { font-size: 23px; font-weight: bold; margin: 4px 0 0; }
+.sci-fb .sci-l { font-size: 22px; font-weight: bold; margin: 2px 0 0; }
 .sci-good { color: #24804a; }
 .sci-hint { color: #b0552b; }
 .sci-note { margin: 6px auto 0; padding: 8px 12px 2px; max-width: 640px; background: #fffbe6; border: 3px solid #f0d77a; border-radius: 6px 18px 18px 6px; border-left: 12px solid #e8853a; text-align: center; }
 .sci-note b { display: block; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #a9713d; }
-.sci-note .sci-l { font-size: 23px; font-weight: normal; color: #24323d; margin: 0; }
+.sci-note .sci-l { font-size: 22px; font-weight: normal; color: #24323d; margin: 0; }
 .btn.sci-bin { font-size: 22px; min-width: 210px; min-height: 84px; padding: 10px 14px; vertical-align: top; }
 .sci-binic { font-size: 34px; vertical-align: middle; }
 .sci-got { display: block; font-size: 20px; min-height: 26px; letter-spacing: 2px; }
@@ -40,10 +42,10 @@ button.sci-sp { min-width: 64px; min-height: 64px; }
 .sci-cardic { display: block; font-size: 40px; line-height: 1.15; }
 .sci-used { opacity: 0.3; }
 .sci-num { display: inline-block; width: 1.2em; height: 1.2em; line-height: 1.2em; border-radius: 50%; border: 3px dashed #c9a66b; color: #c9a66b; font-size: 0.6em; }
-.sci-book { max-width: 640px; margin: 4px auto; padding: 8px 14px; background: #fffbe6; border: 3px solid #f0d77a; border-left: 14px solid #e8853a; border-radius: 6px 20px 20px 6px; }
+.sci-book { max-width: 700px; margin: 4px auto; padding: 8px 14px; background: #fffbe6; border: 3px solid #f0d77a; border-left: 14px solid #e8853a; border-radius: 6px 20px 20px 6px; }
 .sci-bt { margin: 0 0 4px; font-size: 22px; color: #a9713d; }
 .sci-page { border-top: 2px dashed #ecd9a0; }
-.sci-page .sci-l { font-size: 20px; margin: 0; padding: 2px 6px; min-height: 30px; }
+.sci-page .sci-l { font-size: 18px; margin: 0; padding: 2px 6px; min-height: 30px; }
 .sci-bow { padding-top: 6px; }
 @-webkit-keyframes sciPop { 0% { -webkit-transform: scale(0.3); } 70% { -webkit-transform: scale(1.25); } 100% { -webkit-transform: scale(1); } }
 @keyframes sciPop { 0% { transform: scale(0.3); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
@@ -81,3 +83,8 @@ button.sci-sp { min-width: 64px; min-height: 64px; }
 @keyframes sciKnock { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .sci-arc { animation: sciArc 1s ease-out; }
 @keyframes sciArc { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-80px); } }
+.sci-rain .sci-in { animation: sciRain 0.9s linear infinite; }
+.sci-wind .sci-in { animation: sciWind 1.6s linear infinite; }
+@keyframes sciRain { 0% { transform: translateY(-30px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(110px); opacity: 0; } }
+@keyframes sciWind { 0% { transform: translateX(-60px) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateX(200px) rotate(300deg); opacity: 0; } }
+.sci-mov[disabled] .sci-tag { display: none; }

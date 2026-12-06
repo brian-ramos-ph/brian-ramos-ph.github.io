@@ -14,6 +14,7 @@
   var magnet = S.svg('40 40', 1, 1, '<path d="M6 4 V22 Q6 36 20 36 Q34 36 34 22 V4 H25 V22 Q25 27 20 27 Q15 27 15 22 V4 Z" fill="#e5484d"/><rect x="6" y="4" width="9" height="8" fill="#d5d9dc"/><rect x="25" y="4" width="9" height="8" fill="#d5d9dc"/>');
   var needle = S.svg('40 10', 1, 0.25, '<path d="M2 5 H36" stroke="#8d9499" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="35" cy="5" rx="3.5" ry="2" fill="none" stroke="#8d9499" stroke-width="1.5"/>');
   var nail = S.svg('40 12', 1, 0.3, '<path d="M4 6 H36 L39 6" stroke="#6f777d" stroke-width="3.5" stroke-linecap="round"/><path d="M4 1 V11" stroke="#6f777d" stroke-width="3.5" stroke-linecap="round"/>');
+  var vball = S.svg('30 30', 1, 1, '<circle cx="15" cy="15" r="13" fill="#fff" stroke="#2f8fd6" stroke-width="2"/><path d="M4 9 Q15 14 26 9 M15 2 Q10 15 15 28 M5 22 Q16 16 27 20" stroke="#f2c81d" stroke-width="2" fill="none"/>');
   function tri(w, h) { return '<i style="display:block;width:0;height:0;border-left:' + w + 'px solid #b08d57;border-top:' + h + 'px solid transparent"></i>'; }
   function blob(w, css) { return '<i style="display:block;width:' + w + 'px;height:' + w + 'px;border-radius:50%;' + css + '"></i>'; }
   var tala = '<span style="display:inline-block;width:1em;height:1em">' + Island.art.tala.replace('width="150" height="150"', 'style="width:1em;height:1em"') + '</span>';
@@ -61,7 +62,7 @@
     for (i = 0; i < 3; i++) { c += '<button class="btn opt sci-o" data-act="hit" data-i="' + i + '">' + E(T(POW[i])) + '</button>'; }
     S.shell(el, B('Hit the ball to Tala. How hard a push does it need?', 'Ihampas ang bola kay Tala. Gaano kalakas na tulak ang kailangan?'),
       sp(Island.heroSvg(Island.state.hero, 80), 8, 70, { s: 20 }) + sp(tala, PX[spots[0]], 70, { s: 76, id: 'sciTa', st: quick }) +
-      sp('&#127952;', 16, 62, { s: 40, id: 'sciBall', st: '-webkit-transition:left 1s linear;transition:left 1s linear;' }), null, c);
+      sp(vball, 16, 62, { s: 40, id: 'sciBall', st: '-webkit-transition:left 1s linear;transition:left 1s linear;' }), null, c);
     api.on('hit', function (b) {
       var n = +b.getAttribute('data-i'), ball = S.$('sciBall'), want = spots[r];
       if (busy) { return; }
