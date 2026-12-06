@@ -4,13 +4,15 @@ Please read this before your child plays. It lists, chapter by chapter, what eac
 The Village teaches and every sentence your child can read or hear, in English and Filipino, so
 you can check that the words match what you want her to learn. If you would word something
 differently at home, change the sentence in the chapter file named in each section
-(`island/areas/village/c1.js` to `c10.js`), or tell her your family's words when you play together.
+(`island/areas/village/c1.js` to `c14.js`), or tell her your family's words when you play together.
 
 ## How the area works
 
 - The villagers lost their colors when they stopped understanding their feelings and each other.
   Lola Sinag, the lantern keeper, asks the player to help one villager per chapter. Each villager
   helped lights one lantern for the Festival of Lanterns. Chapter 10 is the festival.
+  Chapters 11 to 14 come after the festival and deepen the same themes: mistakes and honesty,
+  teasing and bullying, sadness and comfort, and being prepared.
 - Most scenes are small games: tapping spots on a body to find where a feeling lives, a breathing
   guide, counting on a drum, sorting, building kind sentences, crossing a road step by step.
 - "Imagine what would happen if..." scenes let her look at each choice, see what happens to the
@@ -31,7 +33,8 @@ differently at home, change the sentence in the chapter file named in each secti
 - The game never asks her to type or store anyone's name. For trusted adults she picks roles
   (Mama or Nanay, Lolo, a teacher, Tita...).
 - What is saved, on this device only: her calm-down kit, what she likes, what she is good at, what is
-  hard for her, her banner colors, and the roles on her helping hand. Nothing is sent anywhere.
+  hard for her, her banner colors, the roles on her helping hand, what helps her when she is
+  sad, and what she is thankful for. Nothing is sent anywhere.
   "Erase all progress" in the grown-ups corner removes it.
 
 ## Things to do together afterwards
@@ -40,6 +43,8 @@ differently at home, change the sentence in the chapter file named in each secti
 - Chapter 5: tell her the words your family uses for private parts, and that she can always tell you.
 - Chapter 6: ask who is on her helping hand. Tell those grown-ups, so they know to listen and believe.
 - Chapter 7: practice one grown-up's phone number by heart, and agree on a meeting plan for crowded places.
+- Chapter 14: practice duck, cover and hold at home, show her the family go-bag, and agree on the
+  "check first" rule.
 - Chapter 9: agree on your family's screen rules, and promise she will not be in trouble for showing
   you something that felt wrong.
 
@@ -953,6 +958,396 @@ The written Filipino is what to rely on; reading those lines aloud with her is t
 | Touching the candle inside a lantern | Paghawak sa kandila sa loob ng parol |
 | Hot things are for grown-ups only. | Para sa matatanda lang ang maiinit na bagay. |
 | You helped every one of us understand our feelings and each other. The village will always be your home, (name). | Tinulungan mo ang bawat isa sa amin na maunawaan ang aming damdamin at ang isa't isa. Tahanan mo na ang nayon magpakailanman, (name). |
+
+## Chapter 11. Luz and the Spilled Paint
+
+**Story:** Luz spills paint on Tinay's banner when nobody is looking.
+
+**What it teaches**
+
+- Naming feelings: guilty, embarrassed, honest, forgiven.
+- A mistake does not make you bad. Tell the truth, then help make it right.
+- "Imagine what would happen if..." Luz hides it, blames someone else, or tells the truth.
+- Kind words to myself after a mistake, instead of harsh ones.
+- Helping a friend through an embarrassing moment instead of laughing.
+- Mini-games: body map, build honest words, turn paint splats into flowers, sort self-talk.
+
+**Every sentence the child can read or hear** (in the order written in the chapter file)
+
+| English | Filipino |
+|---|---|
+| Help Luz and Tinay fix the banner. Tap each paint splat to turn it into a flower. | Tulungan sina Luz at Tinay na ayusin ang bandila. Pindutin ang bawat mantsa ng pintura para gawing bulaklak. |
+| The mistake became a garden! Making it right feels good. | Naging hardin ang pagkakamali! Masarap sa pakiramdam ang pagtatama ng mali. |
+| Luz and the Spilled Paint | Si Luz at ang Natapong Pintura |
+| The festival is over, (name), but feelings keep coming. Each one we understand makes the lanterns shine brighter. Look, Luz is hiding behind the stage. | Tapos na ang pista, (name), pero tuloy ang pagdating ng mga damdamin. Lalong lumiliwanag ang mga parol sa bawat damdaming nauunawaan natin. Tingnan mo, nagtatago si Luz sa likod ng entablado. |
+| I spilled paint on Tinay's banner. Nobody saw me. My face feels so hot. | Natapunan ko ng pintura ang bandila ni Tinay. Walang nakakita sa akin. Ang init ng mukha ko. |
+| Tap the glowing spots. What is Luz's body telling her? | Pindutin ang mga umiilaw. Ano ang sinasabi ng katawan ni Luz? |
+| Her cheeks burn. | Nag-iinit ang mga pisngi niya. |
+| Her tummy feels heavy. | Mabigat ang tiyan niya. |
+| Her legs want to run and hide. | Gustong tumakbo at magtago ng mga binti niya. |
+| Her body is saying: I did something I wish I had not done. | Sinasabi ng katawan niya: may nagawa akong sana ay hindi ko ginawa. |
+| Luz knows she did something wrong, and she wishes she could undo it. What is this feeling called? | Alam ni Luz na may nagawa siyang mali, at gusto niya itong mabawi. Ano ang tawag sa damdaming ito? |
+| guilty | nakokonsensiya |
+| Yes. Guilty is the feeling that says: I did something wrong, and I want to make it right. | Tama. Nakokonsensiya ka kapag sinasabi ng loob mo: may nagawa akong mali, at gusto ko itong itama. |
+| proud | ipinagmamalaki ang sarili |
+| Proud is feeling good about what you did. Look at Luz again. | Masaya ka sa nagawa mo kapag ganoon. Tingnan ulit si Luz. |
+| bored | naiinip |
+| Bored is when there is nothing to do. Look at Luz again. | Naiinip ka kapag walang magawa. Tingnan ulit si Luz. |
+| Everyone makes mistakes. A mistake does not make you bad. It is a chance to make things right. | Lahat ay nagkakamali. Hindi ka nagiging masama dahil sa pagkakamali. Pagkakataon ito para itama ang mali. |
+| Nobody saw Luz spill the paint. | Walang nakakita nang matapon ni Luz ang pintura. |
+| What should Luz do? | Ano ang dapat gawin ni Luz? |
+| Luz hides it and says nothing. | Itatago ito ni Luz at walang sasabihin. |
+| Tinay finds her banner and cries. Luz's tummy feels worse every hour. | Nakita ni Tinay ang bandila at umiyak siya. Lalong bumibigat ang tiyan ni Luz bawat oras. |
+| Luz says, "Benjie did it." | Sasabihin ni Luz, "Si Benjie ang may gawa." |
+| Benjie gets blamed for something he did not do. Now two friends are hurt. | Nasisi si Benjie sa hindi niya ginawa. Dalawang kaibigan na ang nasaktan. |
+| Luz tells Tinay the truth. | Sasabihin ni Luz kay Tinay ang totoo. |
+| Tinay is sad about the banner. But she says, "Thank you for telling me." | Malungkot si Tinay dahil sa bandila. Pero sabi niya, "Salamat sa pagsasabi mo sa akin." |
+| Telling the truth is hard for a moment. Hiding it is hard for a long time. | Mahirap sandali ang pagsasabi ng totoo. Mas matagal na mahirap ang pagtatago nito. |
+| Help Luz tell the truth. Build her words. | Tulungan si Luz na sabihin ang totoo. Buuin ang sasabihin niya. |
+| I made a mistake. | Nagkamali ako. |
+| I spilled paint on your banner. | Natapunan ko ng pintura ang bandila mo. |
+| I want to help fix it. | Gusto kong tumulong na ayusin ito. |
+| Benjie did it! | Si Benjie ang may gawa! |
+| That is not true, and it would hurt Benjie. Try again. | Hindi iyan totoo, at masasaktan si Benjie. Subukan ulit. |
+| It is no big deal. | Maliit na bagay lang 'yan. |
+| It is a big deal to Tinay. Try honest words. | Mahalaga iyon kay Tinay. Subukan ang tapat na salita. |
+| Honest words: what happened, and how you will help. | Tapat na salita: kung ano ang nangyari, at paano ka tutulong. |
+| I feel sad about my banner. But I am glad you told me the truth. Let us fix it together. | Nalulungkot ako sa bandila ko. Pero natutuwa akong sinabi mo ang totoo. Ayusin natin ito nang magkasama. |
+| After a mistake, what do we say to ourselves? Where does this one go? | Pagkatapos magkamali, ano ang sinasabi natin sa sarili? Saan ito ilalagay? |
+| kind words to myself | mabait na salita sa sarili |
+| harsh words to myself | malupit na salita sa sarili |
+| Would you say this to a friend who made a mistake? | Sasabihin mo ba ito sa kaibigang nagkamali? |
+| "I am so stupid." | "Ang tanga-tanga ko." |
+| You would not say that to a friend. Be just as kind to yourself. | Hindi mo iyan sasabihin sa kaibigan. Maging mabait ka rin sa sarili mo. |
+| "Everyone makes mistakes." | "Lahat ay nagkakamali." |
+| True, and kind. | Totoo, at mabait. |
+| "I can make it right." | "Kaya ko itong itama." |
+| That helps you take the next step. | Tinutulungan ka niyan sa susunod na hakbang. |
+| "I always ruin everything." | "Lagi ko na lang sinisira ang lahat." |
+| "Always" is not true. One mistake is just one mistake. | Hindi totoo ang "lagi." Ang isang pagkakamali ay isa lang. |
+| "Next time I will be more careful." | "Sa susunod, mag-iingat na ako." |
+| That is how we learn. | Ganyan tayo natututo. |
+| Later, Luz trips on the stage steps. Everybody turns to look. What is this feeling called? | Maya-maya, natisod si Luz sa hagdan ng entablado. Napatingin ang lahat. Ano ang tawag sa damdaming ito? |
+| embarrassed | napahiya |
+| Yes. Embarrassed is when it feels like everyone is looking at you. It passes quickly. | Tama. Napapahiya ka kapag parang nakatingin sa iyo ang lahat. Mabilis din itong lumilipas. |
+| jealous | naiinggit |
+| Jealous is wishing for what others have. Try again. | Naiinggit ka kapag gusto mo ang mayroon ang iba. Subukan ulit. |
+| relieved | nakahinga nang maluwag |
+| Relieved is when a worry is over. Try again. | Ganoon kapag tapos na ang kaba. Subukan ulit. |
+| You saw Luz trip. She looks embarrassed. | Nakita mong natisod si Luz. Mukhang napahiya siya. |
+| What will you do? | Ano ang gagawin mo? |
+| I laugh and point. | Tatawa ako at ituturo siya. |
+| Luz wants to disappear. The feeling gets bigger. | Gusto nang maglaho ni Luz. Lalong lumaki ang hiya niya. |
+| I help her up and say, "That happens to me too." | Tutulungan ko siyang tumayo at sasabihing, "Nangyayari din sa akin iyan." |
+| Luz smiles. The feeling gets small and floats away. | Ngumiti si Luz. Lumiit ang hiya at naglaho. |
+| A kind friend makes embarrassing moments shrink. | Pinaliliit ng mabait na kaibigan ang nakakahiyang sandali. |
+| Tap the lantern to make it shine brighter! | Pindutin ang parol para lalo itong lumiwanag! |
+| honest | tapat |
+| forgiven | pinatawad |
+| Luz's lantern shines brighter! Mistakes happen. Tell the truth, make it right, and be kind to yourself. | Lalong lumiwanag ang parol ni Luz! Nangyayari ang pagkakamali. Sabihin ang totoo, itama ito, at maging mabait sa sarili. |
+
+## Chapter 12. Sol and the Teasing
+
+**Story:** A boy called Rico teases Sol every day and the others laugh.
+
+**What it teaches**
+
+- Naming feelings: hurt, not alone, brave, forgiving.
+- The difference between a joke that is fun for both and teasing that hurts. Hurting someone again and again on purpose is bullying, and it is never the fault of the one who is hurt.
+- Standing up for a friend in a strong and kind voice; not hitting or name-calling back.
+- Telling a trusted adult when it does not stop (telling to keep someone safe is not tattling).
+- Rico says sorry and explains he felt left out. Sol may forgive now, later, or simply ask him to stop: all three answers are accepted.
+- Mini-games: sort jokes and teasing, build upstander words, find the helpful ways.
+
+**Every sentence the child can read or hear** (in the order written in the chapter file)
+
+| English | Filipino |
+|---|---|
+| Sol and the Teasing | Si Sol at ang Panunukso |
+| One lantern is flickering. Sol does not want to come out and play anymore. | May parol na kumukurap. Ayaw nang lumabas at maglaro ni Sol. |
+| Rico calls me "Slowpoke" every day. He hides my slippers. The others laugh. | Araw-araw akong tinatawag ni Rico na "Pagong." Itinatago niya ang tsinelas ko. Tumatawa ang iba. |
+| Rico's words make Sol's heart ache. What is this feeling called? | Sumasakit ang loob ni Sol dahil sa mga salita ni Rico. Ano ang tawag sa damdaming ito? |
+| hurt | nasasaktan |
+| Yes. Hurt is when someone's words or actions make your heart ache. | Tama. Nasasaktan ka kapag sumasakit ang loob mo dahil sa salita o gawa ng iba. |
+| excited | sabik |
+| Excited is a happy, bouncy feeling. Look at Sol again. | Masaya at masigla ang sabik. Tingnan ulit si Sol. |
+| sleepy | inaantok |
+| Sleepy feels slow and heavy. Look at Sol again. | Mabagal at mabigat ang antok. Tingnan ulit si Sol. |
+| Is it a joke that is fun for both, or teasing that hurts? | Biro ba itong masaya para sa dalawa, o panunuksong nakakasakit? |
+| fun for both | masaya para sa dalawa |
+| it hurts: not okay | nakakasakit: hindi tama |
+| Is it fun for BOTH? Does it stop when someone says stop? | Masaya ba ito para sa DALAWA? Tumitigil ba kapag may nagsabing tama na? |
+| Both friends are laughing. | Parehong tumatawa ang magkaibigan. |
+| A good joke is fun for everyone. | Masaya para sa lahat ang mabuting biro. |
+| Someone says stop, and it stops. | May nagsabing tama na, at tumigil ito. |
+| Friends listen when you say stop. | Nakikinig ang kaibigan kapag sinabi mong tama na. |
+| Only one person is laughing. | Isa lang ang tumatawa. |
+| If it is not fun for both, it is not a joke. | Kung hindi masaya para sa dalawa, hindi iyon biro. |
+| It happens again and again. | Paulit-ulit itong nangyayari. |
+| Hurting someone again and again is bullying. | Pambu-bully ang paulit-ulit na pananakit sa iba. |
+| Making fun of how someone looks or talks. | Pangungutya sa itsura o pananalita ng iba. |
+| Everyone looks and talks in their own way. That is never something to laugh at. | May kani-kaniyang itsura at pananalita ang bawat isa. Hindi iyon dapat pagtawanan. |
+| Hiding or breaking someone's things. | Pagtatago o pagsira sa gamit ng iba. |
+| That is unkind, and not a joke. | Hindi iyon mabait, at hindi biro. |
+| Hurting someone again and again, on purpose, is called bullying. It is never the fault of the one who is hurt. | Pambu-bully ang tawag sa sadyang pananakit sa iba nang paulit-ulit. Hindi ito kailanman kasalanan ng sinasaktan. |
+| Rico is teasing Sol again. You are right there. | Tinutukso na naman ni Rico si Sol. Nandoon ka mismo. |
+| What will you do? | Ano ang gagawin mo? |
+| I laugh along with Rico. | Makikitawa ako kay Rico. |
+| Sol feels all alone. Rico thinks it is okay to go on. | Pakiramdam ni Sol, nag-iisa siya. Akala ni Rico, ayos lang na ituloy ito. |
+| I watch and say nothing. | Manonood lang ako at walang sasabihin. |
+| Nothing changes. Sol still feels alone. | Walang nagbago. Nag-iisa pa rin ang pakiramdam ni Sol. |
+| I stand beside Sol and say, "That is not kind. Stop." | Tatabi ako kay Sol at sasabihing, "Hindi iyan mabait. Tama na." |
+| Sol is not alone anymore. Rico goes quiet. | Hindi na nag-iisa si Sol. Natahimik si Rico. |
+| One kind voice can change everything. | Kayang baguhin ng isang mabait na boses ang lahat. |
+| Use your strong, kind voice for Sol. Build your words. | Gamitin ang matatag at mabait mong boses para kay Sol. Buuin ang sasabihin mo. |
+| Stop. | Tama na. |
+| That is not kind. | Hindi iyan mabait. |
+| Sol, come play with us. | Sol, halika, laro tayo. |
+| You are stupid, Rico! | Ang tanga mo, Rico! |
+| Calling names back makes it bigger. Stay strong AND kind. | Lalo lang lalaki ang gulo kapag gumanti ng pang-aasar. Maging matatag AT mabait. |
+| Strong and kind at the same time. Well done! | Matatag at mabait nang sabay. Ang galing! |
+| How can we help a friend who is being teased? Tap the helpful ways. | Paano natin matutulungan ang kaibigang tinutukso? Pindutin ang mga makakatulong. |
+| stand next to them | tumabi sa kanila |
+| Yes. Then they are not alone. | Tama. Hindi na sila nag-iisa. |
+| say "Stop" | sabihing "Tama na" |
+| Yes. A calm, strong "Stop." | Tama. Isang kalmado at matatag na "Tama na." |
+| invite them to play | yayain silang maglaro |
+| Yes. Walk away together and play. | Tama. Umalis nang magkasama at maglaro. |
+| tell a trusted adult | magsabi sa nakatatanda |
+| Yes. Grown-ups can help it stop. | Tama. Matutulungan ng nakatatanda na matigil ito. |
+| hit the teaser | saktan ang nanunukso |
+| Hitting hurts and makes things worse. | Nakakasakit ang pananakit at lalo lang lalala. |
+| laugh too | makitawa rin |
+| Laughing tells the teaser to go on. | Kapag tumawa ka, itutuloy lang ng nanunukso. |
+| You found four ways to stand up for a friend. | Nahanap mo ang apat na paraan para ipagtanggol ang kaibigan. |
+| The next day, Rico teases Sol again. It did not stop. What now? | Kinabukasan, tinukso ulit ni Rico si Sol. Hindi ito tumigil. Ano na ang gagawin? |
+| Tell a trusted adult. | Magsabi sa pinagkakatiwalaang nakatatanda. |
+| Yes. Telling to keep someone safe is not tattling. Keep telling until someone helps. | Tama. Hindi sumbong ang pagsasabi para maging ligtas ang iba. Magsabi hanggang may tumulong. |
+| Tease Rico back. | Tuksuhin din si Rico. |
+| Then two people are teasing. Try again. | Dalawa na ang nanunukso kung ganoon. Subukan ulit. |
+| Give up. | Sumuko na lang. |
+| Sol still needs help. Try again. | Kailangan pa rin ni Sol ng tulong. Subukan ulit. |
+| Thank you for telling me. I will talk with Rico, and I will keep Sol safe. | Salamat sa pagsasabi mo sa akin. Kakausapin ko si Rico, at babantayan ko si Sol. |
+| I felt left out, so I made others feel small. That was wrong. I am sorry, Sol. | Pakiramdam ko, hindi ako kasali, kaya minaliit ko ang iba. Mali iyon. Patawad, Sol. |
+| Imagine you are Sol. Rico said sorry. What would you say? | Isipin mong ikaw si Sol. Humingi ng tawad si Rico. Ano ang sasabihin mo? |
+| "I forgive you." | "Pinapatawad na kita." |
+| That is Sol's choice, and a kind one. | Pasya iyon ni Sol, at mabait na pasya. |
+| "I need some time." | "Kailangan ko muna ng panahon." |
+| That is okay. Forgiving can take time. | Ayos lang iyon. Nangangailangan ng panahon ang pagpapatawad. |
+| "Okay. Please do not do it again." | "Sige. Huwag mo nang uulitin." |
+| Clear and fair. Sol says what she needs. | Malinaw at patas. Sinabi ni Sol ang kailangan niya. |
+| Tap the lantern to make it shine brighter! | Pindutin ang parol para lalo itong lumiwanag! |
+| not alone | hindi nag-iisa |
+| brave | matapang |
+| forgiving | mapagpatawad |
+| Sol's lantern shines brighter! Stand beside a friend, say stop, and tell a grown-up. | Lalong lumiwanag ang parol ni Sol! Tumabi sa kaibigan, sabihing tama na, at magsabi sa nakatatanda. |
+
+## Chapter 13. Nene's Rainy Day
+
+**Story:** The picnic is rained out and Nene misses her Papa, who works on a ship.
+
+**What it teaches**
+
+- Naming feelings: disappointed, sad, missing someone, comforted, thankful.
+- It is okay to cry, for girls, boys and grown-ups.
+- Comforting a friend: stay close, listen, ask what they need, ask before hugging.
+- What helps ME when I am sad (she picks; saved on the device only).
+- When a plan changes, we can feel sad and make a new plan.
+- Noticing good things (she picks what she is thankful for; saved on the device only).
+- Mini-games: body map, find the kind things, make a card with stickers, two pickers.
+- Note: Nene's Papa works far away on a ship. If a parent working away is a tender subject at home, play this one together.
+
+**Every sentence the child can read or hear** (in the order written in the chapter file)
+
+| English | Filipino |
+|---|---|
+| Help Nene make a card for Papa. Tap three or more stickers. | Tulungan si Nene na gumawa ng kard para kay Papa. Pumindot ng tatlo o higit pang sticker. |
+| Making something for a person you miss helps your heart. | Gumagaan ang loob kapag may ginawa ka para sa taong nami-miss mo. |
+| Nene's Rainy Day | Ang Maulang Araw ni Nene |
+| Rain, rain, rain. The beach picnic is canceled. And look, Nene is sitting all alone by the window. | Ulan nang ulan. Hindi na tuloy ang piknik sa dalampasigan. At tingnan mo, mag-isang nakaupo si Nene sa may bintana. |
+| Nene waited all week for the picnic. Now it cannot happen. What is this feeling called? | Buong linggong hinintay ni Nene ang piknik. Ngayon, hindi na ito matutuloy. Ano ang tawag sa damdaming ito? |
+| disappointed | nadismaya |
+| Yes. Disappointed is when something you hoped for does not happen. | Tama. Nadidismaya ka kapag hindi nangyari ang inaasahan mo. |
+| scared | natatakot |
+| Scared is when something feels unsafe. Look at Nene again. | Natatakot ka kapag parang hindi ka ligtas. Tingnan ulit si Nene. |
+| proud | ipinagmamalaki ang sarili |
+| Proud is feeling good about what you did. Look at Nene again. | Masaya ka sa nagawa mo kapag ganoon. Tingnan ulit si Nene. |
+| And Papa was going to call today from his ship. But the storm cut the signal. I miss him. | At tatawag sana si Papa ngayon mula sa barko niya. Pero nawalan ng signal dahil sa bagyo. Nami-miss ko siya. |
+| Tap the glowing spots. What is Nene's body telling her? | Pindutin ang mga umiilaw. Ano ang sinasabi ng katawan ni Nene? |
+| Her chest aches. | Parang kumikirot ang dibdib niya. |
+| Tears want to come out. | Gusto nang tumulo ng luha niya. |
+| Her body feels slow and heavy. | Mabagal at mabigat ang katawan niya. |
+| Sad feels slow and heavy. Missing someone means you love them. | Mabagal at mabigat ang lungkot. Nami-miss mo ang isang tao dahil mahal mo siya. |
+| It is okay to cry. Tears help the sadness come out. Girls, boys and grown-ups all cry sometimes. | Ayos lang umiyak. Tinutulungan ng luha na lumabas ang lungkot. Umiiyak din minsan ang mga babae, lalaki, at matatanda. |
+| Nene is crying. You want to help. | Umiiyak si Nene. Gusto mong tumulong. |
+| What will you do? | Ano ang gagawin mo? |
+| I say, "Stop crying. It is nothing." | Sasabihin kong, "Tahan na. Wala lang 'yan." |
+| Nene hides her tears. She feels more alone. | Itinago ni Nene ang luha niya. Lalo siyang nakaramdam ng pag-iisa. |
+| I sit with her and ask, "Do you want a hug, or just company?" | Tatabi ako at itatanong, "Gusto mo ba ng yakap, o samahan lang kita?" |
+| Nene leans on you. She still feels sad, but not alone. | Sumandal si Nene sa iyo. Malungkot pa rin siya, pero hindi na nag-iisa. |
+| We do not have to fix a sad feeling. We can just stay close. | Hindi natin kailangang alisin ang lungkot. Puwedeng samahan lang natin. |
+| What helps a sad friend? Tap the kind things. | Ano ang nakakatulong sa malungkot na kaibigan? Pindutin ang mga mabait na gawain. |
+| sit with them | samahan sila |
+| Yes. Just being there helps. | Tama. Nakakatulong na ang pagsama mo. |
+| listen | makinig |
+| Yes. Listening is a gift. | Tama. Regalo ang pakikinig. |
+| ask what they need | itanong kung ano ang kailangan nila |
+| Yes. Everyone needs something different. | Tama. Iba-iba ang kailangan ng bawat isa. |
+| offer a hug, and ask first | mag-alok ng yakap, at magtanong muna |
+| Yes. Ask first, then hug. | Tama. Magtanong muna, saka yumakap. |
+| say "big kids do not cry" | sabihing "hindi umiiyak ang malaki na" |
+| Everyone cries. Those words make sad feelings hide. | Lahat ay umiiyak. Itinatago lang ang lungkot kapag ganyan ang sinabi. |
+| tell everyone about it | ikuwento sa lahat |
+| Her feelings are hers to share. | Siya ang magpapasya kung kanino niya sasabihin ang nararamdaman niya. |
+| You know how to comfort a friend. | Marunong kang umaliw ng kaibigan. |
+| What helps YOU when you feel sad? Pick 2 or more. | Ano ang nakakatulong sa IYO kapag malungkot ka? Pumili ng 2 o higit pa. |
+| a good cry | umiyak |
+| a hug | yakap |
+| talking to someone | makipag-usap |
+| drawing | gumuhit |
+| music | musika |
+| quiet time | tahimik na sandali |
+| time with a pet | makasama ang alaga |
+| going outside | lumabas |
+| Now you know what your heart needs. | Alam mo na ang kailangan ng puso mo. |
+| The picnic is rained out. | Hindi natuloy ang piknik dahil sa ulan. |
+| What should the friends do? | Ano ang dapat gawin ng magkakaibigan? |
+| Sulk all day. | Magmukmok buong araw. |
+| The whole day feels gray and long. | Parang kulay-abo at mahaba ang buong araw. |
+| Make an indoor picnic. | Magpiknik sa loob ng bahay. |
+| A blanket on the floor, rice and laughter. A different kind of fun! | Banig sa sahig, kanin, at tawanan. Ibang klaseng saya! |
+| When a plan changes, we can feel sad AND make a new plan. | Kapag nagbago ang plano, puwede tayong malungkot AT gumawa ng bagong plano. |
+| At the indoor picnic, everyone shares good things. What are you thankful for? Pick 3 or more. | Sa piknik sa loob, nagbahagi ang lahat ng mabubuting bagay. Ano ang ipinagpapasalamat mo? Pumili ng 3 o higit pa. |
+| my family | pamilya ko |
+| my friends | mga kaibigan ko |
+| good food | masarap na pagkain |
+| my home | tahanan ko |
+| time to play | oras ng laro |
+| music and art | musika at sining |
+| my strong body | malakas kong katawan |
+| learning new things | pagkatuto ng bago |
+| Noticing good things lights small lanterns inside you. | Nagsisindi ng maliliit na parol sa loob mo ang pagpansin sa mabubuting bagay. |
+| The phone is ringing! The signal is back. It is Papa! I will tell him about my card. | Tumutunog ang telepono! May signal na ulit. Si Papa! Ikukuwento ko sa kanya ang kard ko. |
+| Tap the lantern to make it shine brighter! | Pindutin ang parol para lalo itong lumiwanag! |
+| missing someone | nangungulila |
+| comforted | naaliw |
+| thankful | nagpapasalamat |
+| Nene's lantern shines brighter! Sad feelings are okay. Stay close, make a new plan, and notice the good. | Lalong lumiwanag ang parol ni Nene! Ayos lang malungkot. Samahan ang isa't isa, gumawa ng bagong plano, at pansinin ang mabuti. |
+
+## Chapter 14. Ready Day
+
+**Story:** The village holds a safety drill.
+
+**What it teaches**
+
+- Earthquake: duck, cover, hold (dapa, kubli, kapit); safe spots; walk out calmly in a line.
+- Typhoon: the family go-bag; stay inside, listen to grown-ups, leave when told; never play in flood water or touch fallen wires.
+- Emergency calls: 911 is for real emergencies only. Say what happened and where you are.
+- The "uh-oh" feeling as the body's alarm.
+- Check first with your grown-up before going anywhere, getting into a car, taking a gift or keeping a secret, even with people you know.
+- Naming feelings: startled, alert, prepared, calm.
+- Mini-games: order the earthquake steps, find safe spots, pack the go-bag, two sorting games, breathing.
+- Please check: 911 is the national emergency number in the Philippines. Add your local barangay or family numbers when you talk about it.
+
+**Every sentence the child can read or hear** (in the order written in the chapter file)
+
+| English | Filipino |
+|---|---|
+| Ready Day | Araw ng Paghahanda |
+| Today is Ready Day! The whole village practices what to do if something big happens. | Araw ng Paghahanda ngayon! Nagsasanay ang buong nayon kung ano ang gagawin kapag may malaking pangyayari. |
+| When we practice, our body remembers. Then we feel less scared, and we can think. | Kapag nagsasanay tayo, natatandaan ng katawan natin. Hindi tayo gaanong natatakot, at nakakapag-isip tayo. |
+| Earthquake drill! The ground shakes. Put the three steps in order. | Pagsasanay sa lindol! Yumayanig ang lupa. Ayusin ang tatlong hakbang. |
+| DUCK down low. | DAPA. Yumuko nang mababa. |
+| COVER your head under a strong table. | KUBLI. Takpan ang ulo sa ilalim ng matibay na mesa. |
+| HOLD on until the shaking stops. | KAPIT hanggang tumigil ang yanig. |
+| Duck, cover, and hold. Your body will remember! | Dapa, kubli, kapit. Matatandaan ito ng katawan mo! |
+| The ground is shaking. Where is a safe spot? Tap the safe places. | Yumayanig ang lupa. Saan ang ligtas na puwesto? Pindutin ang mga ligtas na lugar. |
+| under a strong table | sa ilalim ng matibay na mesa |
+| Yes. A strong table protects you from falling things. | Tama. Pinoprotektahan ka ng matibay na mesa sa mga nahuhulog. |
+| an open space, if you are outside | bukas na lugar, kung nasa labas ka |
+| Yes. Outside, stay away from buildings, trees and wires. | Tama. Sa labas, lumayo sa gusali, puno, at kawad. |
+| next to the window | sa tabi ng bintana |
+| Glass can break. Move away from windows. | Puwedeng mabasag ang salamin. Lumayo sa bintana. |
+| beside a tall cabinet | sa tabi ng mataas na aparador |
+| Tall things can fall. Move away. | Puwedeng matumba ang matataas na bagay. Lumayo. |
+| on the stairs | sa hagdan |
+| Stairs are not safe while the ground shakes. | Hindi ligtas sa hagdan habang yumayanig. |
+| You know the safe spots! | Alam mo na ang mga ligtas na puwesto! |
+| The shaking has stopped. Time to go outside. | Tumigil na ang yanig. Oras nang lumabas. |
+| How should everyone go out? | Paano dapat lumabas ang lahat? |
+| Run and push to the door. | Tumakbo at makipagtulakan sa pinto. |
+| Children bump into each other and fall down. | Nagkabanggaan ang mga bata at natumba. |
+| Walk out in a line with Teacher. | Lumabas nang nakapila kasama si Titser. |
+| Everyone gets outside safely, and Teacher counts each child. | Ligtas na nakalabas ang lahat, at binilang ni Titser ang bawat bata. |
+| Stay calm, stay together, and follow the grown-up. | Manatiling kalmado, magkakasama, at sumunod sa nakatatanda. |
+| A typhoon may come. Help pack the family go-bag. Tap what we need. | Baka may dumating na bagyo. Tulungang ihanda ang go-bag ng pamilya. Pindutin ang mga kailangan. |
+| drinking water | inuming tubig |
+| Yes. Clean water comes first. | Tama. Malinis na tubig ang una. |
+| food that keeps | pagkaing hindi agad napapanis |
+| Yes. Canned food and biscuits keep well. | Tama. Matagal masira ang de-lata at biskwit. |
+| a flashlight | flashlight |
+| Yes. For when the lights go out. | Tama. Para kapag nawalan ng kuryente. |
+| medicine | gamot |
+| Yes. Grown-ups pack the medicine. | Tama. Ang matatanda ang maghahanda ng gamot. |
+| a radio | radyo |
+| Yes. The radio tells us the news. | Tama. Sa radyo natin maririnig ang balita. |
+| the television | telebisyon |
+| Too big for a bag! Look for small, useful things. | Masyadong malaki para sa bag! Hanapin ang maliliit at mahalagang bagay. |
+| all my toys | lahat ng laruan ko |
+| Maybe one small toy for comfort, but not all of them. | Puwede ang isang maliit na laruan para sa ginhawa, pero hindi lahat. |
+| The go-bag is ready by the door. | Handa na ang go-bag sa may pinto. |
+| The typhoon is here. Is this safe, or not safe? | Narito na ang bagyo. Ligtas ba ito, o hindi? |
+| safe | ligtas |
+| not safe | hindi ligtas |
+| Staying inside with your family | Pananatili sa loob kasama ang pamilya |
+| Inside and together is safest. | Pinakaligtas sa loob at magkakasama. |
+| Listening to grown-ups and the radio | Pakikinig sa matatanda at sa radyo |
+| They know when to stay and when to go. | Alam nila kung kailan mananatili at kailan aalis. |
+| Going to higher ground when told to leave | Paglikas sa mataas na lugar kapag sinabihang umalis |
+| When grown-ups say go, we go together. | Kapag sinabi ng matatanda na umalis, sabay-sabay tayong aalis. |
+| Playing in the flood water | Paglalaro sa baha |
+| Flood water is dirty and can hide deep holes. | Marumi ang baha at puwedeng may nakatagong malalim na butas. |
+| Touching a fallen wire | Paghawak sa nahulog na kawad |
+| Wires can hurt you. Stay far away and tell a grown-up. | Makakasakit ang kawad. Lumayo at magsabi sa nakatatanda. |
+| Going out to watch the big waves | Paglabas para panoorin ang malalaking alon |
+| Big waves and wind are strong. Stay inside. | Malakas ang malalaking alon at hangin. Manatili sa loob. |
+| Grown-ups call 911 in an emergency. If you are alone, you can call too. When do we call? | Tumatawag ang matatanda sa 911 kapag may emergency. Kung mag-isa ka, puwede ka ring tumawag. Kailan tayo tumatawag? |
+| In a real emergency: a fire, or someone badly hurt. | Sa totoong emergency: may sunog, o may malubhang nasaktan. |
+| Yes. Say what happened and where you are. Stay on the phone. | Tama. Sabihin kung ano ang nangyari at kung nasaan ka. Huwag ibaba ang telepono. |
+| For fun. | Para lang maglaro. |
+| A prank call can keep real help from reaching someone. Try again. | Dahil sa birong tawag, puwedeng hindi makarating ang tulong sa nangangailangan. Subukan ulit. |
+| When I am bored. | Kapag naiinip ako. |
+| 911 is only for real emergencies. Try again. | Para lang sa totoong emergency ang 911. Subukan ulit. |
+| Your body has an alarm too: the uh-oh feeling. A tight tummy, a fast heart, wanting to leave. Listen to it. | May alarma rin ang katawan mo: ang pakiramdam na "naku." Masikip na tiyan, mabilis na puso, gustong umalis. Pakinggan mo ito. |
+| Before you say yes, do you need to CHECK FIRST with your grown-up? | Bago ka pumayag, kailangan mo bang MAGPAALAM MUNA sa nakatatanda mo? |
+| okay, go ahead | sige, puwede |
+| check first | magpaalam muna |
+| Going somewhere, getting into a car, taking a gift, or keeping a secret? Check first. | Pupunta kung saan, sasakay, tatanggap ng regalo, o maglilihim? Magpaalam muna. |
+| A neighbor says, "Come inside and see my puppies." | Sabi ng kapitbahay, "Pasok ka, tingnan mo ang mga tuta ko." |
+| Going into someone's house? Check first. | Papasok sa bahay ng iba? Magpaalam muna. |
+| Your friend's mom offers to drive you home. | Inalok ka ng nanay ng kaibigan mo na ihatid pauwi. |
+| Even with people you know, check first. | Kahit kilala mo, magpaalam muna. |
+| Someone gives you a gift and says to keep it secret. | May nagbigay ng regalo at sinabing ilihim ito. |
+| A gift with a secret is a warning sign. Check first. | Babala ang regalong may kasamang lihim. Magpaalam muna. |
+| Someone online wants a video call. | May gustong makipag-video call sa iyo online. |
+| Check first, every time. | Magpaalam muna, sa bawat pagkakataon. |
+| Your teacher asks the class to line up. | Pinapila ng guro ang klase. |
+| That is a normal school rule. | Karaniwang tuntunin iyan sa paaralan. |
+| Lola asks you to wash your hands. | Pinaghugas ka ni Lola ng kamay. |
+| That is everyday care. | Pang-araw-araw na pag-aalaga iyan. |
+| Drills can make our heart beat fast. Let your body settle. Breathe slowly. | Bumibilis ang tibok ng puso kapag may pagsasanay. Pakalmahin ang katawan. Huminga nang mabagal. |
+| Calm again. A calm body remembers the plan. | Kalmado na ulit. Natatandaan ng kalmadong katawan ang plano. |
+| Ready Day is done. You know the plans now. How do you feel? | Tapos na ang Araw ng Paghahanda. Alam mo na ang mga plano. Ano ang nararamdaman mo? |
+| prepared | handa |
+| Prepared! Knowing what to do makes big things less scary. | Handa! Hindi na gaanong nakakatakot ang malaking pangyayari kapag alam mo ang gagawin. |
+| calm | kalmado |
+| Calm! Practice helps your body stay steady. | Kalmado! Nakakatulong ang pagsasanay para manatiling panatag. |
+| brave | matapang |
+| Brave! You can feel a little scared and still know the plan. | Matapang! Puwede kang matakot nang kaunti at alam pa rin ang plano. |
+| Tap the lantern to make it shine brighter! | Pindutin ang parol para lalo itong lumiwanag! |
+| startled | nagulat |
+| alert | alisto |
+| The village lanterns shine brighter! Practice the plan, listen to your body, and check first. | Lalong lumiwanag ang mga parol ng nayon! Sanayin ang plano, pakinggan ang katawan, at magpaalam muna. |
 
 ## Shared prompts used in many chapters
 

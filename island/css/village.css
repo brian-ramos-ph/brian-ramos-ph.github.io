@@ -162,3 +162,10 @@
 .v-sun { display: inline-block; width: 60px; height: 60px; margin: 2px 4px; border-radius: 50%; background: #fff; border: 4px dashed #e6c65c; font-size: 30px; line-height: 50px; opacity: 0.6; }
 .v-sun.on { border-style: solid; border-color: #ffb629; background: #fff6c9; opacity: 1; }
 .v-fig > span { display: block; }
+
+/* chapters 11 and 13: banner cloth and card */
+.v-cloth { display: inline-block; width: 330px; padding: 10px; background: #e8853a; border-radius: 14px 14px 80px 80px; }
+.v-splat { width: 84px; height: 76px; margin: 6px; padding: 0; border: 0; border-radius: 46% 54% 60% 40%; background: #4a3a6b; font-size: 44px; line-height: 70px; }
+.v-splat.on { background: none; }
+.v-card2 { width: 240px; min-height: 200px; margin: 6px 14px; padding: 10px; background: #fff; border: 5px solid #f08fb0; border-radius: 16px; }
+.v-stk span { font-size: 34px; margin: 2px; }
