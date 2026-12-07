@@ -170,3 +170,4 @@
 .v-card2 { width: 240px; min-height: 200px; margin: 6px 14px; padding: 10px; background: #fff; border: 5px solid #f08fb0; border-radius: 16px; }
 .v-stk span { font-size: 34px; margin: 2px; }
 .v-how { display: block; font-size: 18px; font-weight: normal; color: #5b7284; }
+.v-dark { background: #3c3f58; color: #fff; }
